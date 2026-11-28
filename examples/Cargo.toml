@@ -12,12 +12,12 @@ crate-type = ["cdylib", "rlib"]
 path = "wasm.rs"
 
 [dependencies]
-pdfium-render = { path = "../", features = ["pdfium_latest", "image_latest", "console_log"] }
-image = "^0"
-js-sys = "^0"
-log = "^0"
-console_log = "^1"
-once_cell = "^1"
+pdfium-render = { path = "../", features = ["pdfium_latest", "image_latest", "dates", "console_log"] }
+image = "0"
+js-sys = "0"
+log = "0"
+console_log = "1"
+once_cell = "1"
 wasm-bindgen = "^0"
-wasm-bindgen-futures = "^0"
-web-sys = { version = "^0", features = ["ImageData", "console"] }
+wasm-bindgen-futures = "0"
+web-sys = { version = "0", features = ["ImageData", "console"] }
