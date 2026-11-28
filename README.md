@@ -75,7 +75,7 @@ Short, commented examples that demonstrate all the major Pdfium document handlin
 The Minimum Supported Rust Version will bump to 1.70 as part of this migration.
 </em>
 
-Release 0.9.7 begins the process of migrating away from the `chrono` dependency to `jiff` in response to advisory <https://rustsec.org/advisories/RUSTSEC-2026-0543.html> by introducing a new optional `dates` crate feature and gating all date-related functionality behind the feature, thanks to an excellent contribution from <https://github.com/fjtrujy>.
+Release 0.9.7 increments the `pdfium_latest` feature to `pdfium_8179` to match new Pdfium release 8179 at <https://github.com/bblanchon/pdfium-binaries>, and begins the process of migrating away from the `chrono` dependency to `jiff` in response to advisory <https://rustsec.org/advisories/RUSTSEC-2026-0543.html> by introducing a new optional `dates` crate feature and gating all date-related functionality behind the feature, thanks to an excellent contribution from <https://github.com/fjtrujy>.
 
 Release 0.9.6 adds support for the `Pdfium::load_pdf_from_reader()` function to the WASM bindings implementation thanks to an excellent contribution from <https://github.com/rriski>, adds support for the `PdfFont::load_cid_type2_from_bytes()`, `PdfPageTextObject::set_charcodes()`, and `PdfPageTextObject::set_positions()` functions and a new <https://github.com/ajrcarey/pdfium-render/blob/master/examples/shaped_text.rs> example demonstrating how to use the new functions to customize text shaping and kerning thanks to an excellent contribution from <https://github.com/kateinoigakukun>, and adds the new `PdfPageTextChar::has_unicode_map_error()` function for retrieving the status of a Unicode character lookup thanks to an excellent contribution from <https://github.com/GitPusher99>.
 
@@ -270,7 +270,7 @@ The `pdfium_latest`, `image_latest`, and `thread_safe` features are enabled by d
 
 ## Minimum supported Rust version
 
-With the `image` feature enabled, the minimum supported Rust version of `pdfium-render` will align with the minimum supported Rust version of `image` (at the time of writing, Rust 1.80.1 for `image` version 0.25). With the `image` feature disabled, the minimum supported Rust version of `pdfium-render` is 1.61.
+With the `image` feature enabled, the minimum supported Rust version of `pdfium-render` will align with the minimum supported Rust version of `image` (at the time of writing, Rust 1.80.1 for `image` version 0.25). With the `image` feature disabled, the minimum supported Rust version of `pdfium-render` is 1.70.
 
 ## Porting existing Pdfium code from other languages
 

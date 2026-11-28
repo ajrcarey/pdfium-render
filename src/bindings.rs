@@ -65,6 +65,7 @@ pub use crate::bindgen::{
 
 #[cfg(any(
     feature = "pdfium_future",
+    feature = "pdfium_8179",
     feature = "pdfium_8125",
     feature = "pdfium_7881",
     feature = "pdfium_7763",
@@ -93,7 +94,11 @@ pub use crate::bindgen::FPDF_STRUCTELEMENT_ATTR_VALUE;
 ))]
 use crate::bindgen::FPDF_BYTESTRING;
 
-#[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+#[cfg(any(
+    feature = "pdfium_future",
+    feature = "pdfium_8179",
+    feature = "pdfium_8125"
+))]
 use crate::bindgen::FPDF_TEXT_DIRECTION;
 
 #[cfg(feature = "pdfium_use_skia")]
@@ -176,7 +181,7 @@ fn bitmap_buffer_len(stride: std::os::raw::c_int, height: std::os::raw::c_int) -
 ///   to WASM. Use the globally-available [PdfiumLibraryBindings::FPDFBitmap_GetBuffer_as_vec]
 ///   or the WASM-specific [PdfiumLibraryBindings::FPDFBitmap_GetBuffer_as_array] functions instead.
 #[allow(drop_bounds)] // We want every bindings implementation to also provide a Drop implementation.
-pub trait PdfiumLibraryBindings: Send + Sync {
+pub trait PdfiumLibraryBindings: Send + Sync + Drop {
     /// Returns the canonical C-style boolean integer value 1, indicating `true`.
     #[inline]
     #[allow(non_snake_case)]
@@ -938,6 +943,7 @@ pub trait PdfiumLibraryBindings: Send + Sync {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -1582,6 +1588,7 @@ pub trait PdfiumLibraryBindings: Send + Sync {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763"
@@ -1695,7 +1702,11 @@ pub trait PdfiumLibraryBindings: Send + Sync {
         struct_element: FPDF_STRUCTELEMENT,
     ) -> c_int;
 
-    #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
     /// Gets the raw value of the `/S` entry for a given element.
     ///
     ///    `struct_element` -   Handle to the struct element.
@@ -1816,6 +1827,7 @@ pub trait PdfiumLibraryBindings: Send + Sync {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -1947,6 +1959,7 @@ pub trait PdfiumLibraryBindings: Send + Sync {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -2008,6 +2021,7 @@ pub trait PdfiumLibraryBindings: Send + Sync {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -2070,6 +2084,7 @@ pub trait PdfiumLibraryBindings: Send + Sync {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -2137,6 +2152,7 @@ pub trait PdfiumLibraryBindings: Send + Sync {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -2215,6 +2231,7 @@ pub trait PdfiumLibraryBindings: Send + Sync {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -2301,6 +2318,7 @@ pub trait PdfiumLibraryBindings: Send + Sync {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -2342,6 +2360,7 @@ pub trait PdfiumLibraryBindings: Send + Sync {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -2370,6 +2389,7 @@ pub trait PdfiumLibraryBindings: Send + Sync {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -2467,6 +2487,7 @@ pub trait PdfiumLibraryBindings: Send + Sync {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -3158,6 +3179,7 @@ pub trait PdfiumLibraryBindings: Send + Sync {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -4393,6 +4415,7 @@ pub trait PdfiumLibraryBindings: Send + Sync {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -4592,6 +4615,7 @@ pub trait PdfiumLibraryBindings: Send + Sync {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -4628,6 +4652,7 @@ pub trait PdfiumLibraryBindings: Send + Sync {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -4825,6 +4850,7 @@ pub trait PdfiumLibraryBindings: Send + Sync {
     /// Returns the handle to the attachment object, or `NULL` on failure.
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -4857,6 +4883,7 @@ pub trait PdfiumLibraryBindings: Send + Sync {
     /// See [PdfiumLibraryBindings::FPDFAnnot_AddFileAttachment_str].
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -4892,6 +4919,7 @@ pub trait PdfiumLibraryBindings: Send + Sync {
     /// Returns a handle to the new attachment object, or `NULL` on failure.
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -5735,7 +5763,11 @@ pub trait PdfiumLibraryBindings: Send + Sync {
         index: c_int,
     ) -> FPDF_BOOL;
 
-    #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
     /// Returns the text direction of the given form field annotation.
     ///
     ///    `handle`      -   Handle to the form fill module. Returned by
@@ -5752,7 +5784,11 @@ pub trait PdfiumLibraryBindings: Send + Sync {
         annot: FPDF_ANNOTATION,
     ) -> FPDF_TEXT_DIRECTION;
 
-    #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
     /// Sets the text direction of the given form field annotation.
     ///
     ///    `handle`      -   Handle to the form fill module. Returned by
@@ -5862,6 +5898,7 @@ pub trait PdfiumLibraryBindings: Send + Sync {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -5881,6 +5918,7 @@ pub trait PdfiumLibraryBindings: Send + Sync {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -6090,7 +6128,11 @@ pub trait PdfiumLibraryBindings: Send + Sync {
     #[allow(non_snake_case)]
     unsafe fn FPDFBookmark_GetAction(&self, bookmark: FPDF_BOOKMARK) -> FPDF_ACTION;
 
-    #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
     /// Gets the color of a bookmark.
     ///
     ///    `bookmark` - handle to a bookmark.
@@ -6113,7 +6155,11 @@ pub trait PdfiumLibraryBindings: Send + Sync {
         B: *mut c_float,
     ) -> FPDF_BOOL;
 
-    #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
     /// Gets the text style of a bookmark.
     ///
     ///    `bookmark` - handle to a bookmark.
@@ -6661,6 +6707,7 @@ pub trait PdfiumLibraryBindings: Send + Sync {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -6704,6 +6751,7 @@ pub trait PdfiumLibraryBindings: Send + Sync {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -7462,6 +7510,7 @@ pub trait PdfiumLibraryBindings: Send + Sync {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -7599,6 +7648,7 @@ pub trait PdfiumLibraryBindings: Send + Sync {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881"
     ))]
@@ -7677,7 +7727,11 @@ pub trait PdfiumLibraryBindings: Send + Sync {
         y3: c_float,
     ) -> FPDF_BOOL;
 
-    #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
     /// Gets the two control points of a cubic Bezier segment in `path` at `index`.
     ///
     ///    `path`                 - handle to a path.
@@ -7815,6 +7869,7 @@ pub trait PdfiumLibraryBindings: Send + Sync {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881"
     ))]
@@ -7884,6 +7939,7 @@ pub trait PdfiumLibraryBindings: Send + Sync {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -7935,6 +7991,7 @@ pub trait PdfiumLibraryBindings: Send + Sync {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881"
     ))]
@@ -7988,6 +8045,7 @@ pub trait PdfiumLibraryBindings: Send + Sync {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -8082,6 +8140,7 @@ pub trait PdfiumLibraryBindings: Send + Sync {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -8113,6 +8172,7 @@ pub trait PdfiumLibraryBindings: Send + Sync {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -8180,6 +8240,7 @@ pub trait PdfiumLibraryBindings: Send + Sync {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -8268,6 +8329,7 @@ pub trait PdfiumLibraryBindings: Send + Sync {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -8332,6 +8394,7 @@ pub trait PdfiumLibraryBindings: Send + Sync {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881"
     ))]
@@ -8370,6 +8433,7 @@ pub trait PdfiumLibraryBindings: Send + Sync {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -8456,6 +8520,7 @@ pub trait PdfiumLibraryBindings: Send + Sync {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -8573,6 +8638,7 @@ pub trait PdfiumLibraryBindings: Send + Sync {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -8600,6 +8666,7 @@ pub trait PdfiumLibraryBindings: Send + Sync {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -8683,6 +8750,7 @@ pub trait PdfiumLibraryBindings: Send + Sync {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -8791,6 +8859,7 @@ pub trait PdfiumLibraryBindings: Send + Sync {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -8848,6 +8917,7 @@ pub trait PdfiumLibraryBindings: Send + Sync {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -9208,6 +9278,7 @@ pub trait PdfiumLibraryBindings: Send + Sync {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -9582,7 +9653,11 @@ pub trait PdfiumLibraryBindings: Send + Sync {
         phase: c_float,
     ) -> FPDF_BOOL;
 
-    #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
     /// Gets a bitmap rasterization of the stroke pattern of `page_object`.
     /// To render correctly, the caller must provide the `document` associated with `page_object`.
     /// The returned bitmap will be owned by the caller, and [PdfiumLibraryBindings::FPDFBitmap_Destroy]
@@ -9600,7 +9675,11 @@ pub trait PdfiumLibraryBindings: Send + Sync {
         page_object: FPDF_PAGEOBJECT,
     ) -> FPDF_BITMAP;
 
-    #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
     /// Gets a bitmap rasterization of the fill pattern of `page_object`.
     /// To render correctly, the caller must provide the `document` associated with `page_object`.
     /// The returned bitmap will be owned by the caller, and [PdfiumLibraryBindings::FPDFBitmap_Destroy]
@@ -9679,6 +9758,7 @@ pub trait PdfiumLibraryBindings: Send + Sync {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -9715,6 +9795,7 @@ pub trait PdfiumLibraryBindings: Send + Sync {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -10307,7 +10388,11 @@ pub trait PdfiumLibraryBindings: Send + Sync {
         buflen: c_ulong,
     ) -> c_ulong;
 
-    #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
     /// Sets the string value corresponding to `/Desc` in the file specification dictionary
     /// (ISO 32000-1:2008 section 7.11.3) of the embedded file `attachment` to the given value.
     ///
@@ -10323,7 +10408,11 @@ pub trait PdfiumLibraryBindings: Send + Sync {
         value: FPDF_WIDESTRING,
     ) -> FPDF_BOOL;
 
-    #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
     /// A [&str]-friendly helper function for [PdfiumLibraryBindings::FPDFAttachment_SetDescription].
     ///
     /// Sets the string value corresponding to `/Desc` in the file specification dictionary
@@ -10347,7 +10436,11 @@ pub trait PdfiumLibraryBindings: Send + Sync {
         )
     }
 
-    #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
     /// Gets the string value corresponding to `/Desc` in the file specification dictionary
     /// (ISO 32000-1:2008 section 7.11.3) of the embedded file `attachment`.
     /// `buffer` is only modified if `buflen` is longer than the length of the string's value.
@@ -10422,6 +10515,7 @@ pub trait PdfiumLibraryBindings: Send + Sync {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -10449,7 +10543,11 @@ pub trait PdfiumLibraryBindings: Send + Sync {
         buflen: c_ulong,
     ) -> c_ulong;
 
-    #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
     /// Gets the associated file relationship string (the `/AFRelationship` entry in
     /// the file specification dictionary of the embedded file `attachment`; PDF 2.0,
     /// ISO 32000-2:2020, Table 43), e.g. `Source`, `Data`, `Alternative`, `Supplement`,
@@ -10486,6 +10584,7 @@ pub trait PdfiumLibraryBindings: Send + Sync {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763"
@@ -10517,6 +10616,7 @@ pub trait PdfiumLibraryBindings: Send + Sync {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -10560,6 +10660,7 @@ pub trait PdfiumLibraryBindings: Send + Sync {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",

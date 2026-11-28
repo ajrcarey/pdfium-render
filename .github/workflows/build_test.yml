@@ -12,7 +12,7 @@ on:
 
 env:
   CARGO_TERM_COLOR: always
-  PDFIUM_RELEASE_TAG: 8125 # October 2026, https://github.com/bblanchon/pdfium-binaries/releases/tag/chromium%2F8125
+  PDFIUM_RELEASE_TAG: 8179 # November 2026, https://github.com/bblanchon/pdfium-binaries/releases/tag/chromium%2F8179
 
 jobs:
   build:

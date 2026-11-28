@@ -1110,8 +1110,6 @@ pub const _FPDF_DUPLEXTYPE__DuplexFlipShortEdge: _FPDF_DUPLEXTYPE_ = 2;
 pub const _FPDF_DUPLEXTYPE__DuplexFlipLongEdge: _FPDF_DUPLEXTYPE_ = 3;
 #[doc = " Duplex types"]
 pub type _FPDF_DUPLEXTYPE_ = ::std::os::raw::c_uint;
-use std::ffi::c_float;
-
 #[doc = " Duplex types"]
 pub use self::_FPDF_DUPLEXTYPE_ as FPDF_DUPLEXTYPE;
 #[doc = " String types"]
@@ -1743,9 +1741,9 @@ unsafe extern "C" {
     #[doc = " Experimental API.\n Get the color of a bookmark.\n\n bookmark - handle to a bookmark.\n R        - pointer to a float to receive the red component [0.0 - 1.0].\n G        - pointer to a float to receive the green component [0.0 - 1.0].\n B        - pointer to a float to receive the blue component [0.0 - 1.0].\n\n Returns TRUE on success, in which case |R|, |G|, and |B| are updated.\n Returns FALSE on failure, if the bookmark is invalid, output for R, G and B\n aren't in the range or if the bookmark does not specify a color."]
     pub fn FPDFBookmark_GetColor(
         bookmark: FPDF_BOOKMARK,
-        R: *mut c_float,
-        G: *mut c_float,
-        B: *mut c_float,
+        R: *mut f32,
+        G: *mut f32,
+        B: *mut f32,
     ) -> FPDF_BOOL;
 }
 unsafe extern "C" {

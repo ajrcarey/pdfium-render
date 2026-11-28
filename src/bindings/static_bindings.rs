@@ -14,6 +14,7 @@ use crate::bindgen::{
 
 #[cfg(any(
     feature = "pdfium_future",
+    feature = "pdfium_8179",
     feature = "pdfium_8125",
     feature = "pdfium_7881",
     feature = "pdfium_7763",
@@ -42,7 +43,11 @@ use crate::bindgen::FPDF_STRUCTELEMENT_ATTR_VALUE;
 ))]
 use crate::bindgen::FPDF_BYTESTRING;
 
-#[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+#[cfg(any(
+    feature = "pdfium_future",
+    feature = "pdfium_8179",
+    feature = "pdfium_8125"
+))]
 use crate::bindgen::FPDF_TEXT_DIRECTION;
 
 #[cfg(feature = "pdfium_use_skia")]
@@ -328,6 +333,7 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -689,6 +695,7 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763"
@@ -754,7 +761,11 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
         crate::bindgen::FPDF_StructElement_GetMarkedContentID(struct_element)
     }
 
-    #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
     #[inline]
     #[allow(non_snake_case)]
     unsafe fn FPDF_StructElement_GetRawType(
@@ -817,6 +828,7 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -908,6 +920,7 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -962,6 +975,7 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -1018,6 +1032,7 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -1075,6 +1090,7 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -1136,6 +1152,7 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -1199,6 +1216,7 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -1228,6 +1246,7 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -1254,6 +1273,7 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -1318,6 +1338,7 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -1715,6 +1736,7 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -2214,6 +2236,7 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -2323,6 +2346,7 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -2344,6 +2368,7 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -2457,6 +2482,7 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -2482,6 +2508,7 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -2932,7 +2959,11 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
         crate::bindgen::FORM_IsIndexSelected(form, page, index)
     }
 
-    #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
     #[inline]
     #[allow(non_snake_case)]
     unsafe fn FORM_GetTextDirection(
@@ -2943,7 +2974,11 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
         crate::bindgen::FORM_GetTextDirection(handle, annot)
     }
 
-    #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
     #[inline]
     #[allow(non_snake_case)]
     unsafe fn FORM_SetTextDirection(
@@ -3013,6 +3048,7 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -3034,6 +3070,7 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -3142,7 +3179,11 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
         crate::bindgen::FPDFBookmark_GetAction(bookmark)
     }
 
-    #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
     #[inline]
     #[allow(non_snake_case)]
     unsafe fn FPDFBookmark_GetColor(
@@ -3155,7 +3196,11 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
         crate::bindgen::FPDFBookmark_GetColor(bookmark, R, G, B)
     }
 
-    #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
     #[inline]
     #[allow(non_snake_case)]
     unsafe fn FPDFBookmark_GetStyle(&self, bookmark: FPDF_BOOKMARK) -> c_int {
@@ -3443,6 +3488,7 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -3473,6 +3519,7 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -3861,6 +3908,7 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -3947,6 +3995,7 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881"
     ))]
@@ -3989,7 +4038,11 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
         crate::bindgen::FPDFPath_BezierTo(path, x1, y1, x2, y2, x3, y3)
     }
 
-    #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
     #[inline]
     #[allow(non_snake_case)]
     unsafe fn FPDFPath_GetBezierControlPoints(
@@ -4071,6 +4124,7 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881"
     ))]
@@ -4108,6 +4162,7 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -4151,6 +4206,7 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881"
     ))]
@@ -4197,6 +4253,7 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -4256,6 +4313,7 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -4277,6 +4335,7 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -4313,6 +4372,7 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -4363,6 +4423,7 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -4411,6 +4472,7 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881"
     ))]
@@ -4436,6 +4498,7 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -4496,6 +4559,7 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -4577,6 +4641,7 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -4597,6 +4662,7 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -4669,6 +4735,7 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -4762,6 +4829,7 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -4813,6 +4881,7 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -5032,6 +5101,7 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -5262,7 +5332,11 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
         crate::bindgen::FPDFPageObj_SetDashArray(page_object, dash_array, dash_count, phase)
     }
 
-    #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
     #[inline]
     #[allow(non_snake_case)]
     unsafe fn FPDFPageObj_GetRenderedStrokePattern(
@@ -5273,7 +5347,11 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
         crate::bindgen::FPDFPageObj_GetRenderedStrokePattern(document, page_object)
     }
 
-    #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
     #[inline]
     #[allow(non_snake_case)]
     unsafe fn FPDFPageObj_GetRenderedFillPattern(
@@ -5325,6 +5403,7 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -5349,6 +5428,7 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -5678,7 +5758,11 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
         crate::bindgen::FPDFAttachment_GetStringValue(attachment, c_key.as_ptr(), buffer, buflen)
     }
 
-    #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
     #[inline]
     #[allow(non_snake_case)]
     unsafe fn FPDFAttachment_SetDescription(
@@ -5689,7 +5773,11 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
         crate::bindgen::FPDFAttachment_SetDescription(attachment, value)
     }
 
-    #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
     #[inline]
     #[allow(non_snake_case)]
     unsafe fn FPDFAttachment_GetDescription(
@@ -5727,6 +5815,7 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -5744,7 +5833,11 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
         crate::bindgen::FPDFAttachment_GetSubtype(attachment, buffer, buflen)
     }
 
-    #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
     #[inline]
     #[allow(non_snake_case)]
     unsafe fn FPDFAttachment_GetAFRelationship(
@@ -5764,6 +5857,7 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763"
@@ -5781,6 +5875,7 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -5812,5 +5907,13 @@ impl PdfiumLibraryBindings for StaticPdfiumBindings {
         language: FPDF_BYTESTRING,
     ) -> FPDF_BOOL {
         crate::bindgen::FPDFCatalog_SetLanguage(document, language)
+    }
+}
+
+impl Drop for StaticPdfiumBindings {
+    fn drop(&mut self) {
+        unsafe {
+            self.FPDF_DestroyLibrary();
+        }
     }
 }

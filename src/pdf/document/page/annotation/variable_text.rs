@@ -6,6 +6,7 @@ use std::os::raw::c_float;
 
 #[cfg(any(
     feature = "pdfium_future",
+    feature = "pdfium_8179",
     feature = "pdfium_8125",
     feature = "pdfium_7881",
     feature = "pdfium_7763",
@@ -60,6 +61,7 @@ pub trait PdfPageAnnotationVariableText<'a> {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -79,6 +81,7 @@ pub trait PdfPageAnnotationVariableText<'a> {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -126,6 +129,7 @@ where
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -164,6 +168,7 @@ where
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",

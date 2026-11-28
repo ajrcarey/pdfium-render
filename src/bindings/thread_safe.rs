@@ -21,6 +21,7 @@ use crate::bindgen::{
 
 #[cfg(any(
     feature = "pdfium_future",
+    feature = "pdfium_8179",
     feature = "pdfium_8125",
     feature = "pdfium_7881",
     feature = "pdfium_7763",
@@ -49,7 +50,11 @@ pub use crate::bindgen::FPDF_STRUCTELEMENT_ATTR_VALUE;
 ))]
 use crate::bindgen::FPDF_BYTESTRING;
 
-#[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+#[cfg(any(
+    feature = "pdfium_future",
+    feature = "pdfium_8179",
+    feature = "pdfium_8125"
+))]
 use crate::bindgen::FPDF_TEXT_DIRECTION;
 
 #[cfg(feature = "pdfium_use_skia")]
@@ -402,6 +407,7 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -807,6 +813,7 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763"
@@ -883,7 +890,11 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
         })
     }
 
-    #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
     #[inline]
     #[allow(non_snake_case)]
     unsafe fn FPDF_StructElement_GetRawType(
@@ -964,6 +975,7 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -1069,6 +1081,7 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -1123,6 +1136,7 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -1174,6 +1188,7 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -1229,6 +1244,7 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -1291,6 +1307,7 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -1357,6 +1374,7 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -1389,6 +1407,7 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -1415,6 +1434,7 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -1491,6 +1511,7 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -1951,6 +1972,7 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -2508,6 +2530,7 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -2632,6 +2655,7 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881"
     ))]
@@ -2642,6 +2666,7 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -2663,6 +2688,7 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -2783,6 +2809,7 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -2808,6 +2835,7 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -3308,7 +3336,11 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
         PdfiumThreadMarshall::lock(|_| self.bindings.FORM_IsIndexSelected(form, page, index))
     }
 
-    #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
     #[inline]
     #[allow(non_snake_case)]
     unsafe fn FORM_GetTextDirection(
@@ -3319,7 +3351,11 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
         PdfiumThreadMarshall::lock(|_| self.bindings.FORM_GetTextDirection(handle, annot))
     }
 
-    #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
     #[inline]
     #[allow(non_snake_case)]
     unsafe fn FORM_SetTextDirection(
@@ -3398,6 +3434,7 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -3419,6 +3456,7 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -3531,7 +3569,11 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
         PdfiumThreadMarshall::lock(|_| self.bindings.FPDFBookmark_GetAction(bookmark))
     }
 
-    #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
     #[inline]
     #[allow(non_snake_case)]
     unsafe fn FPDFBookmark_GetColor(
@@ -3544,7 +3586,11 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
         PdfiumThreadMarshall::lock(|_| self.bindings.FPDFBookmark_GetColor(bookmark, R, G, B))
     }
 
-    #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
     #[inline]
     #[allow(non_snake_case)]
     unsafe fn FPDFBookmark_GetStyle(&self, bookmark: FPDF_BOOKMARK) -> c_int {
@@ -3865,6 +3911,7 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -3895,6 +3942,7 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -4329,6 +4377,7 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -4464,7 +4513,11 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
         })
     }
 
-    #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
     #[inline]
     #[allow(non_snake_case)]
     unsafe fn FPDFPath_GetBezierControlPoints(
@@ -4552,6 +4605,7 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881"
     ))]
@@ -4592,6 +4646,7 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -4635,6 +4690,7 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881"
     ))]
@@ -4679,6 +4735,7 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -4741,6 +4798,7 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -4762,6 +4820,7 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -4801,6 +4860,7 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -4851,6 +4911,7 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -4897,6 +4958,7 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881"
     ))]
@@ -4921,6 +4983,7 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -4987,6 +5050,7 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -5073,6 +5137,7 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -5095,6 +5160,7 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -5157,6 +5223,7 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -5235,6 +5302,7 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -5275,6 +5343,7 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -5526,6 +5595,7 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -5786,7 +5856,11 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
         })
     }
 
-    #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
     #[inline]
     #[allow(non_snake_case)]
     unsafe fn FPDFPageObj_GetRenderedStrokePattern(
@@ -5800,7 +5874,11 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
         })
     }
 
-    #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
     #[inline]
     #[allow(non_snake_case)]
     unsafe fn FPDFPageObj_GetRenderedFillPattern(
@@ -5855,6 +5933,7 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -5879,6 +5958,7 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -6225,7 +6305,11 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
         })
     }
 
-    #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
     #[inline]
     #[allow(non_snake_case)]
     unsafe fn FPDFAttachment_SetDescription(
@@ -6239,7 +6323,11 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
         })
     }
 
-    #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
     #[inline]
     #[allow(non_snake_case)]
     unsafe fn FPDFAttachment_GetDescription(
@@ -6286,6 +6374,7 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -6306,7 +6395,11 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
         })
     }
 
-    #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
     #[inline]
     #[allow(non_snake_case)]
     unsafe fn FPDFAttachment_GetAFRelationship(
@@ -6329,6 +6422,7 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763"
@@ -6349,6 +6443,7 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -6380,5 +6475,54 @@ impl<T: PdfiumLibraryBindings> PdfiumLibraryBindings for ThreadSafePdfiumBinding
         language: FPDF_BYTESTRING,
     ) -> FPDF_BOOL {
         PdfiumThreadMarshall::lock(|_| self.bindings.FPDFCatalog_SetLanguage(document, language))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use crate::prelude::*;
+    use std::sync::Arc;
+    use std::thread;
+
+    #[test]
+    fn test_concurrent_thread_render_shared_pdfium_races() {
+        // Test Pdfium bind and detach across multiple threads. This exercises the reference
+        // counting mechanism used in the thread-safe implementations of FPDF_InitLibrary*()
+        // and FPDF_DestroyLibrary().
+
+        let pdfium = Arc::new(Pdfium::default());
+
+        let handles: Vec<_> = (0..8)
+            .map(|_| {
+                let pdfium = Arc::clone(&pdfium);
+
+                thread::spawn(move || {
+                    let config = PdfRenderConfig::new().set_target_width(300);
+
+                    for _ in 0..200 {
+                        let doc = pdfium
+                            .load_pdf_from_file("test/export-test.pdf", None)
+                            .expect("load document");
+
+                        for page in doc.pages().iter() {
+                            let _ = page.render_with_config(&config).expect("render page");
+                        }
+                    }
+                })
+            })
+            .collect();
+
+        for handle in handles {
+            handle.join().expect("worker thread panicked");
+        }
+    }
+}
+
+impl<T: PdfiumLibraryBindings> Drop for ThreadSafePdfiumBindings<T> {
+    fn drop(&mut self) {
+        // The PdfiumLibraryBindings trait requires all trait implementions to
+        // also implement the Drop trait. In this case, however, since the wrapped
+        // implementation's Drop trait will be called when it is disposed, we do not
+        // need to take any special action.
     }
 }

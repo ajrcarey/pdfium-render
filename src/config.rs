@@ -17,6 +17,7 @@ use std::os::raw::c_void;
 
 #[cfg(any(
     feature = "pdfium_future",
+    feature = "pdfium_8179",
     feature = "pdfium_8125",
     feature = "pdfium_7881",
     feature = "pdfium_7763",
@@ -42,6 +43,7 @@ pub struct PdfiumLibraryConfig {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -70,6 +72,7 @@ impl PdfiumLibraryConfig {
 
             #[cfg(any(
                 feature = "pdfium_future",
+                feature = "pdfium_8179",
                 feature = "pdfium_8125",
                 feature = "pdfium_7881",
                 feature = "pdfium_7763",
@@ -203,6 +206,7 @@ impl PdfiumLibraryConfig {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -216,6 +220,7 @@ impl PdfiumLibraryConfig {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -227,7 +232,11 @@ impl PdfiumLibraryConfig {
         self
     }
 
-    #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
     /// Instructs Pdfium to use a separate isolate for each loaded document.
     #[inline]
     pub unsafe fn set_v8_isolate_per_document(mut self) -> Self {
@@ -238,7 +247,11 @@ impl PdfiumLibraryConfig {
     /// Returns a `FPDF_LIBRARY_CONFIG` instance from this [PdfiumLibraryConfig] instance
     /// that can be passed to Pdfium's `FPDF_FPDF_InitLibraryWithConfig()` function.
     pub(crate) fn as_pdfium(&mut self) -> FPDF_LIBRARY_CONFIG {
-        #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+        #[cfg(any(
+            feature = "pdfium_future",
+            feature = "pdfium_8179",
+            feature = "pdfium_8125"
+        ))]
         let enable_brotli = 0;
 
         #[cfg(feature = "pdfium_enable_brotli")]
@@ -270,16 +283,25 @@ impl PdfiumLibraryConfig {
 
             #[cfg(any(
                 feature = "pdfium_future",
+                feature = "pdfium_8179",
                 feature = "pdfium_8125",
                 feature = "pdfium_7881",
                 feature = "pdfium_7763",
             ))]
             m_FontLibraryType: self.font_library_type,
 
-            #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+            #[cfg(any(
+                feature = "pdfium_future",
+                feature = "pdfium_8179",
+                feature = "pdfium_8125"
+            ))]
             m_BrotliEnabled: enable_brotli,
 
-            #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+            #[cfg(any(
+                feature = "pdfium_future",
+                feature = "pdfium_8179",
+                feature = "pdfium_8125"
+            ))]
             m_IsolatePerDocument: self.v8_isolate_per_document,
         };
 

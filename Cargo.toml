@@ -100,7 +100,7 @@ image_api = [] # A feature shared by all image versions, indicating that image-b
 # To explicitly bind against an older version, select one of the feature flags below when
 # taking pdfium-render as a dependency in your project's Cargo.toml.
 
-pdfium_latest = ["pdfium_8125"]
+pdfium_latest = ["pdfium_8179"]
 pdfium_future = [
     # For testing changes in Pdfium source control that are yet to be released.
     "pdfium_use_skia",
@@ -108,6 +108,7 @@ pdfium_future = [
     "pdfium_enable_v8",
     "pdfium_enable_brotli",
 ]
+pdfium_8179 = []
 pdfium_8125 = []
 pdfium_7881 = []
 pdfium_7763 = []

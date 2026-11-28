@@ -14,6 +14,7 @@ use crate::bindgen::{
 
 #[cfg(any(
     feature = "pdfium_future",
+    feature = "pdfium_8179",
     feature = "pdfium_8125",
     feature = "pdfium_7881",
     feature = "pdfium_7763",
@@ -31,7 +32,11 @@ use crate::bindgen::{
 ))]
 use crate::bindgen::FPDF_STRUCTELEMENT_ATTR_VALUE;
 
-#[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+#[cfg(any(
+    feature = "pdfium_future",
+    feature = "pdfium_8179",
+    feature = "pdfium_8125"
+))]
 use crate::bindgen::FPDF_TEXT_DIRECTION;
 
 #[cfg(feature = "pdfium_use_skia")]
@@ -155,6 +160,7 @@ pub(crate) struct DynamicPdfiumBindings {
     extern_FPDF_GetDocPermissions: unsafe extern "C" fn(document: FPDF_DOCUMENT) -> c_ulong,
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -342,6 +348,7 @@ pub(crate) struct DynamicPdfiumBindings {
     ) -> c_ulong,
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763"
@@ -369,7 +376,11 @@ pub(crate) struct DynamicPdfiumBindings {
     ) -> c_ulong,
     extern_FPDF_StructElement_GetMarkedContentID:
         unsafe extern "C" fn(struct_element: FPDF_STRUCTELEMENT) -> c_int,
-    #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
     extern_FPDF_StructElement_GetRawType: unsafe extern "C" fn(
         struct_element: FPDF_STRUCTELEMENT,
         buffer: *mut FPDF_WCHAR,
@@ -398,6 +409,7 @@ pub(crate) struct DynamicPdfiumBindings {
     ) -> FPDF_STRUCTELEMENT,
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -443,6 +455,7 @@ pub(crate) struct DynamicPdfiumBindings {
     ) -> FPDF_BOOL,
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -482,6 +495,7 @@ pub(crate) struct DynamicPdfiumBindings {
     ) -> FPDF_OBJECT_TYPE,
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -519,6 +533,7 @@ pub(crate) struct DynamicPdfiumBindings {
     ) -> FPDF_BOOL,
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -558,6 +573,7 @@ pub(crate) struct DynamicPdfiumBindings {
     ) -> FPDF_BOOL,
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -599,6 +615,7 @@ pub(crate) struct DynamicPdfiumBindings {
     ) -> FPDF_BOOL,
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -642,6 +659,7 @@ pub(crate) struct DynamicPdfiumBindings {
     ) -> FPDF_BOOL,
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -665,6 +683,7 @@ pub(crate) struct DynamicPdfiumBindings {
     ) -> FPDF_BOOL,
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -684,6 +703,7 @@ pub(crate) struct DynamicPdfiumBindings {
         unsafe extern "C" fn(value: FPDF_STRUCTELEMENT_ATTR_VALUE) -> c_int,
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -717,6 +737,7 @@ pub(crate) struct DynamicPdfiumBindings {
     extern_FPDFPage_Delete: unsafe extern "C" fn(document: FPDF_DOCUMENT, page_index: c_int),
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -911,6 +932,7 @@ pub(crate) struct DynamicPdfiumBindings {
     ),
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -1106,6 +1128,7 @@ pub(crate) struct DynamicPdfiumBindings {
         unsafe extern "C" fn(handle: FPDF_FORMHANDLE, annot: FPDF_ANNOTATION) -> c_int,
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -1157,6 +1180,7 @@ pub(crate) struct DynamicPdfiumBindings {
     ) -> FPDF_BOOL,
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -1172,6 +1196,7 @@ pub(crate) struct DynamicPdfiumBindings {
     ) -> FPDF_BOOL,
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -1222,6 +1247,7 @@ pub(crate) struct DynamicPdfiumBindings {
         unsafe extern "C" fn(annot: FPDF_ANNOTATION, uri: *const c_char) -> FPDF_BOOL,
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -1243,6 +1269,7 @@ pub(crate) struct DynamicPdfiumBindings {
         unsafe extern "C" fn(annot: FPDF_ANNOTATION) -> FPDF_ATTACHMENT,
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -1432,12 +1459,20 @@ pub(crate) struct DynamicPdfiumBindings {
     ) -> FPDF_BOOL,
     extern_FORM_IsIndexSelected:
         unsafe extern "C" fn(hHandle: FPDF_FORMHANDLE, page: FPDF_PAGE, index: c_int) -> FPDF_BOOL,
-    #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
     extern_FORM_GetTextDirection: unsafe extern "C" fn(
         handle: FPDF_FORMHANDLE,
         annot: FPDF_ANNOTATION,
     ) -> FPDF_TEXT_DIRECTION,
-    #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
     extern_FORM_SetTextDirection: unsafe extern "C" fn(
         handle: FPDF_FORMHANDLE,
         annot: FPDF_ANNOTATION,
@@ -1461,6 +1496,7 @@ pub(crate) struct DynamicPdfiumBindings {
     extern_FPDF_GetDefaultTTFMap: unsafe extern "C" fn() -> *const FPDF_CharsetFontMap,
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -1477,6 +1513,7 @@ pub(crate) struct DynamicPdfiumBindings {
     extern_FPDF_GetDefaultTTFMapCount: unsafe extern "C" fn() -> usize,
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -1512,14 +1549,22 @@ pub(crate) struct DynamicPdfiumBindings {
     extern_FPDFBookmark_GetDest:
         unsafe extern "C" fn(document: FPDF_DOCUMENT, bookmark: FPDF_BOOKMARK) -> FPDF_DEST,
     extern_FPDFBookmark_GetAction: unsafe extern "C" fn(bookmark: FPDF_BOOKMARK) -> FPDF_ACTION,
-    #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
     extern_FPDFBookmark_GetColor: unsafe extern "C" fn(
         bookmark: FPDF_BOOKMARK,
         R: *mut c_float,
         G: *mut c_float,
         B: *mut c_float,
     ) -> FPDF_BOOL,
-    #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
     extern_FPDFBookmark_GetStyle: unsafe extern "C" fn(bookmark: FPDF_BOOKMARK) -> c_int,
     extern_FPDFAction_GetType: unsafe extern "C" fn(action: FPDF_ACTION) -> c_ulong,
     extern_FPDFAction_GetDest:
@@ -1579,6 +1624,7 @@ pub(crate) struct DynamicPdfiumBindings {
         unsafe extern "C" fn(text_page: FPDF_TEXTPAGE, index: c_int) -> c_uint,
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -1597,6 +1643,7 @@ pub(crate) struct DynamicPdfiumBindings {
         unsafe extern "C" fn(text_page: FPDF_TEXTPAGE, index: c_int) -> c_int,
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -1775,6 +1822,7 @@ pub(crate) struct DynamicPdfiumBindings {
         unsafe extern "C" fn(form_object: FPDF_PAGEOBJECT, index: c_ulong) -> FPDF_PAGEOBJECT,
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -1812,6 +1860,7 @@ pub(crate) struct DynamicPdfiumBindings {
         unsafe extern "C" fn(text: FPDF_PAGEOBJECT, size: *mut c_float) -> FPDF_BOOL,
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881"
     ))]
@@ -1831,6 +1880,7 @@ pub(crate) struct DynamicPdfiumBindings {
     ) -> FPDF_BOOL,
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881"
     ))]
@@ -1850,6 +1900,7 @@ pub(crate) struct DynamicPdfiumBindings {
         unsafe extern "C" fn(document: FPDF_DOCUMENT, font: FPDF_BYTESTRING) -> FPDF_FONT,
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -1890,7 +1941,11 @@ pub(crate) struct DynamicPdfiumBindings {
         x3: c_float,
         y3: c_float,
     ) -> FPDF_BOOL,
-    #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
     extern_FPDFPath_GetBezierControlPoints: unsafe extern "C" fn(
         path: FPDF_PAGEOBJECT,
         index: usize,
@@ -1910,6 +1965,7 @@ pub(crate) struct DynamicPdfiumBindings {
     ) -> FPDF_BOOL,
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881"
     ))]
@@ -1943,6 +1999,7 @@ pub(crate) struct DynamicPdfiumBindings {
     extern_FPDFPage_InsertObject: unsafe extern "C" fn(page: FPDF_PAGE, page_obj: FPDF_PAGEOBJECT),
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -1965,6 +2022,7 @@ pub(crate) struct DynamicPdfiumBindings {
     extern_FPDFPageObj_GetType: unsafe extern "C" fn(page_object: FPDF_PAGEOBJECT) -> c_int,
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -1978,6 +2036,7 @@ pub(crate) struct DynamicPdfiumBindings {
         unsafe extern "C" fn(page_object: FPDF_PAGEOBJECT, active: *mut FPDF_BOOL) -> FPDF_BOOL,
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -2000,6 +2059,7 @@ pub(crate) struct DynamicPdfiumBindings {
     ),
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -2022,6 +2082,7 @@ pub(crate) struct DynamicPdfiumBindings {
         unsafe extern "C" fn(document: FPDF_DOCUMENT) -> FPDF_PAGEOBJECT,
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -2045,6 +2106,7 @@ pub(crate) struct DynamicPdfiumBindings {
     ) -> FPDF_PAGEOBJECTMARK,
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881"
     ))]
@@ -2054,6 +2116,7 @@ pub(crate) struct DynamicPdfiumBindings {
         unsafe extern "C" fn(page_object: FPDF_PAGEOBJECT, mark: FPDF_PAGEOBJECTMARK) -> FPDF_BOOL,
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -2097,6 +2160,7 @@ pub(crate) struct DynamicPdfiumBindings {
     extern_FPDFPageObjMark_CountParams: unsafe extern "C" fn(mark: FPDF_PAGEOBJECTMARK) -> c_int,
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -2148,6 +2212,7 @@ pub(crate) struct DynamicPdfiumBindings {
     ) -> FPDF_BOOL,
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -2160,6 +2225,7 @@ pub(crate) struct DynamicPdfiumBindings {
     ) -> FPDF_BOOL,
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -2204,6 +2270,7 @@ pub(crate) struct DynamicPdfiumBindings {
     ) -> FPDF_BOOL,
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -2255,6 +2322,7 @@ pub(crate) struct DynamicPdfiumBindings {
     ) -> FPDF_BOOL,
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -2276,6 +2344,7 @@ pub(crate) struct DynamicPdfiumBindings {
     ) -> FPDF_BOOL,
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -2389,6 +2458,7 @@ pub(crate) struct DynamicPdfiumBindings {
     ) -> FPDF_BOOL,
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -2476,10 +2546,18 @@ pub(crate) struct DynamicPdfiumBindings {
         dash_count: size_t,
         phase: c_float,
     ) -> FPDF_BOOL,
-    #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
     extern_FPDFPageObj_GetRenderedStrokePattern:
         unsafe extern "C" fn(document: FPDF_DOCUMENT, page_object: FPDF_PAGEOBJECT) -> FPDF_BITMAP,
-    #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
     extern_FPDFPageObj_GetRenderedFillPattern:
         unsafe extern "C" fn(document: FPDF_DOCUMENT, page_object: FPDF_PAGEOBJECT) -> FPDF_BITMAP,
     extern_FPDFPath_CountSegments: unsafe extern "C" fn(path: FPDF_PAGEOBJECT) -> c_int,
@@ -2494,6 +2572,7 @@ pub(crate) struct DynamicPdfiumBindings {
     extern_FPDFPathSegment_GetClose: unsafe extern "C" fn(segment: FPDF_PATHSEGMENT) -> FPDF_BOOL,
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -2509,6 +2588,7 @@ pub(crate) struct DynamicPdfiumBindings {
         unsafe extern "C" fn(font: FPDF_FONT, buffer: *mut c_char, length: usize) -> usize,
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -2630,10 +2710,18 @@ pub(crate) struct DynamicPdfiumBindings {
         buffer: *mut FPDF_WCHAR,
         buflen: c_ulong,
     ) -> c_ulong,
-    #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
     extern_FPDFAttachment_SetDescription:
         unsafe extern "C" fn(attachment: FPDF_ATTACHMENT, value: FPDF_WIDESTRING) -> FPDF_BOOL,
-    #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
     extern_FPDFAttachment_GetDescription: unsafe extern "C" fn(
         attachment: FPDF_ATTACHMENT,
         buffer: *mut FPDF_WCHAR,
@@ -2653,6 +2741,7 @@ pub(crate) struct DynamicPdfiumBindings {
     ) -> FPDF_BOOL,
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -2664,7 +2753,11 @@ pub(crate) struct DynamicPdfiumBindings {
         buffer: *mut FPDF_WCHAR,
         buflen: c_ulong,
     ) -> c_ulong,
-    #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
     extern_FPDFAttachment_GetAFRelationship: unsafe extern "C" fn(
         attachment: FPDF_ATTACHMENT,
         buffer: *mut FPDF_WCHAR,
@@ -2673,6 +2766,7 @@ pub(crate) struct DynamicPdfiumBindings {
     extern_FPDFCatalog_IsTagged: unsafe extern "C" fn(document: FPDF_DOCUMENT) -> FPDF_BOOL,
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -2684,6 +2778,7 @@ pub(crate) struct DynamicPdfiumBindings {
     ) -> c_ulong,
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -2758,6 +2853,7 @@ impl DynamicPdfiumBindings {
             extern_FPDF_GetDocPermissions: *(Self::bind(&library, "FPDF_GetDocPermissions")?),
             #[cfg(any(
                 feature = "pdfium_future",
+                feature = "pdfium_8179",
                 feature = "pdfium_8125",
                 feature = "pdfium_7881",
                 feature = "pdfium_7763",
@@ -2891,6 +2987,7 @@ impl DynamicPdfiumBindings {
             )?),
             #[cfg(any(
                 feature = "pdfium_future",
+                feature = "pdfium_8179",
                 feature = "pdfium_8125",
                 feature = "pdfium_7881",
                 feature = "pdfium_7763"
@@ -2912,7 +3009,11 @@ impl DynamicPdfiumBindings {
                 &library,
                 "FPDF_StructElement_GetMarkedContentID",
             )?),
-            #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+            #[cfg(any(
+                feature = "pdfium_future",
+                feature = "pdfium_8179",
+                feature = "pdfium_8125"
+            ))]
             extern_FPDF_StructElement_GetRawType: *(Self::bind(
                 &library,
                 "FPDF_StructElement_GetRawType",
@@ -2943,6 +3044,7 @@ impl DynamicPdfiumBindings {
             )?),
             #[cfg(any(
                 feature = "pdfium_future",
+                feature = "pdfium_8179",
                 feature = "pdfium_8125",
                 feature = "pdfium_7881",
                 feature = "pdfium_7763",
@@ -2992,6 +3094,7 @@ impl DynamicPdfiumBindings {
             )?),
             #[cfg(any(
                 feature = "pdfium_future",
+                feature = "pdfium_8179",
                 feature = "pdfium_8125",
                 feature = "pdfium_7881",
                 feature = "pdfium_7763",
@@ -3033,6 +3136,7 @@ impl DynamicPdfiumBindings {
             )?),
             #[cfg(any(
                 feature = "pdfium_future",
+                feature = "pdfium_8179",
                 feature = "pdfium_8125",
                 feature = "pdfium_7881",
                 feature = "pdfium_7763",
@@ -3054,6 +3158,7 @@ impl DynamicPdfiumBindings {
             )?),
             #[cfg(any(
                 feature = "pdfium_future",
+                feature = "pdfium_8179",
                 feature = "pdfium_8125",
                 feature = "pdfium_7881",
                 feature = "pdfium_7763",
@@ -3085,6 +3190,7 @@ impl DynamicPdfiumBindings {
             extern_FPDFPage_Delete: *(Self::bind(&library, "FPDFPage_Delete")?),
             #[cfg(any(
                 feature = "pdfium_future",
+                feature = "pdfium_8179",
                 feature = "pdfium_8125",
                 feature = "pdfium_7881",
                 feature = "pdfium_7763",
@@ -3240,6 +3346,7 @@ impl DynamicPdfiumBindings {
             )?),
             #[cfg(any(
                 feature = "pdfium_future",
+                feature = "pdfium_8179",
                 feature = "pdfium_8125",
                 feature = "pdfium_7881",
                 feature = "pdfium_7763",
@@ -3275,6 +3382,7 @@ impl DynamicPdfiumBindings {
             extern_FPDFAnnot_GetFontSize: *(Self::bind(&library, "FPDFAnnot_GetFontSize")?),
             #[cfg(any(
                 feature = "pdfium_future",
+                feature = "pdfium_8179",
                 feature = "pdfium_8125",
                 feature = "pdfium_7881",
                 feature = "pdfium_7763",
@@ -3284,6 +3392,7 @@ impl DynamicPdfiumBindings {
             extern_FPDFAnnot_SetFontColor: *(Self::bind(&library, "FPDFAnnot_SetFontColor")?),
             #[cfg(any(
                 feature = "pdfium_future",
+                feature = "pdfium_8179",
                 feature = "pdfium_8125",
                 feature = "pdfium_7881",
                 feature = "pdfium_7763",
@@ -3328,6 +3437,7 @@ impl DynamicPdfiumBindings {
             extern_FPDFAnnot_SetURI: *(Self::bind(&library, "FPDFAnnot_SetURI")?),
             #[cfg(any(
                 feature = "pdfium_future",
+                feature = "pdfium_8179",
                 feature = "pdfium_8125",
                 feature = "pdfium_7881",
                 feature = "pdfium_7763",
@@ -3351,6 +3461,7 @@ impl DynamicPdfiumBindings {
             )?),
             #[cfg(any(
                 feature = "pdfium_future",
+                feature = "pdfium_8179",
                 feature = "pdfium_8125",
                 feature = "pdfium_7881",
                 feature = "pdfium_7763",
@@ -3440,9 +3551,17 @@ impl DynamicPdfiumBindings {
             extern_FPDF_GetFormType: *(Self::bind(&library, "FPDF_GetFormType")?),
             extern_FORM_SetIndexSelected: *(Self::bind(&library, "FORM_SetIndexSelected")?),
             extern_FORM_IsIndexSelected: *(Self::bind(&library, "FORM_IsIndexSelected")?),
-            #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+            #[cfg(any(
+                feature = "pdfium_future",
+                feature = "pdfium_8179",
+                feature = "pdfium_8125"
+            ))]
             extern_FORM_GetTextDirection: *(Self::bind(&library, "FORM_GetTextDirection")?),
-            #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+            #[cfg(any(
+                feature = "pdfium_future",
+                feature = "pdfium_8179",
+                feature = "pdfium_8125"
+            ))]
             extern_FORM_SetTextDirection: *(Self::bind(&library, "FORM_SetTextDirection")?),
             extern_FPDF_LoadXFA: *(Self::bind(&library, "FPDF_LoadXFA")?),
             extern_FPDFDoc_GetJavaScriptActionCount: *(Self::bind(
@@ -3468,6 +3587,7 @@ impl DynamicPdfiumBindings {
             extern_FPDF_GetDefaultTTFMap: *(Self::bind(&library, "FPDF_GetDefaultTTFMap")?),
             #[cfg(any(
                 feature = "pdfium_future",
+                feature = "pdfium_8179",
                 feature = "pdfium_8125",
                 feature = "pdfium_7881",
                 feature = "pdfium_7763",
@@ -3487,6 +3607,7 @@ impl DynamicPdfiumBindings {
             )?),
             #[cfg(any(
                 feature = "pdfium_future",
+                feature = "pdfium_8179",
                 feature = "pdfium_8125",
                 feature = "pdfium_7881",
                 feature = "pdfium_7763",
@@ -3527,9 +3648,17 @@ impl DynamicPdfiumBindings {
             extern_FPDFBookmark_Find: *(Self::bind(&library, "FPDFBookmark_Find")?),
             extern_FPDFBookmark_GetDest: *(Self::bind(&library, "FPDFBookmark_GetDest")?),
             extern_FPDFBookmark_GetAction: *(Self::bind(&library, "FPDFBookmark_GetAction")?),
-            #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+            #[cfg(any(
+                feature = "pdfium_future",
+                feature = "pdfium_8179",
+                feature = "pdfium_8125"
+            ))]
             extern_FPDFBookmark_GetColor: *(Self::bind(&library, "FPDFBookmark_GetColor")?),
-            #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+            #[cfg(any(
+                feature = "pdfium_future",
+                feature = "pdfium_8179",
+                feature = "pdfium_8125"
+            ))]
             extern_FPDFBookmark_GetStyle: *(Self::bind(&library, "FPDFBookmark_GetStyle")?),
             extern_FPDFAction_GetType: *(Self::bind(&library, "FPDFAction_GetType")?),
             extern_FPDFAction_GetDest: *(Self::bind(&library, "FPDFAction_GetDest")?),
@@ -3560,6 +3689,7 @@ impl DynamicPdfiumBindings {
             extern_FPDFText_GetUnicode: *(Self::bind(&library, "FPDFText_GetUnicode")?),
             #[cfg(any(
                 feature = "pdfium_future",
+                feature = "pdfium_8179",
                 feature = "pdfium_8125",
                 feature = "pdfium_7881",
                 feature = "pdfium_7763",
@@ -3576,6 +3706,7 @@ impl DynamicPdfiumBindings {
             extern_FPDFText_IsGenerated: *(Self::bind(&library, "FPDFText_IsGenerated")?),
             #[cfg(any(
                 feature = "pdfium_future",
+                feature = "pdfium_8179",
                 feature = "pdfium_8125",
                 feature = "pdfium_7881",
                 feature = "pdfium_7763",
@@ -3676,6 +3807,7 @@ impl DynamicPdfiumBindings {
             extern_FPDFFormObj_GetObject: *(Self::bind(&library, "FPDFFormObj_GetObject")?),
             #[cfg(any(
                 feature = "pdfium_future",
+                feature = "pdfium_8179",
                 feature = "pdfium_8125",
                 feature = "pdfium_7881",
                 feature = "pdfium_7763",
@@ -3702,6 +3834,7 @@ impl DynamicPdfiumBindings {
             extern_FPDFTextObj_GetFontSize: *(Self::bind(&library, "FPDFTextObj_GetFontSize")?),
             #[cfg(any(
                 feature = "pdfium_future",
+                feature = "pdfium_8179",
                 feature = "pdfium_8125",
                 feature = "pdfium_7881"
             ))]
@@ -3711,6 +3844,7 @@ impl DynamicPdfiumBindings {
             extern_FPDFText_SetCharcodes: *(Self::bind(&library, "FPDFText_SetCharcodes")?),
             #[cfg(any(
                 feature = "pdfium_future",
+                feature = "pdfium_8179",
                 feature = "pdfium_8125",
                 feature = "pdfium_7881"
             ))]
@@ -3719,6 +3853,7 @@ impl DynamicPdfiumBindings {
             extern_FPDFText_LoadStandardFont: *(Self::bind(&library, "FPDFText_LoadStandardFont")?),
             #[cfg(any(
                 feature = "pdfium_future",
+                feature = "pdfium_8179",
                 feature = "pdfium_8125",
                 feature = "pdfium_7881",
                 feature = "pdfium_7763",
@@ -3742,7 +3877,11 @@ impl DynamicPdfiumBindings {
             extern_FPDFPath_MoveTo: *(Self::bind(&library, "FPDFPath_MoveTo")?),
             extern_FPDFPath_LineTo: *(Self::bind(&library, "FPDFPath_LineTo")?),
             extern_FPDFPath_BezierTo: *(Self::bind(&library, "FPDFPath_BezierTo")?),
-            #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+            #[cfg(any(
+                feature = "pdfium_future",
+                feature = "pdfium_8179",
+                feature = "pdfium_8125"
+            ))]
             extern_FPDFPath_GetBezierControlPoints: *(Self::bind(
                 &library,
                 "FPDFPath_GetBezierControlPoints",
@@ -3753,6 +3892,7 @@ impl DynamicPdfiumBindings {
             extern_FPDFPage_InsertObject: *(Self::bind(&library, "FPDFPage_InsertObject")?),
             #[cfg(any(
                 feature = "pdfium_future",
+                feature = "pdfium_8179",
                 feature = "pdfium_8125",
                 feature = "pdfium_7881",
                 feature = "pdfium_7763",
@@ -3774,6 +3914,7 @@ impl DynamicPdfiumBindings {
             extern_FPDFPageObj_GetType: *(Self::bind(&library, "FPDFPageObj_GetType")?),
             #[cfg(any(
                 feature = "pdfium_future",
+                feature = "pdfium_8179",
                 feature = "pdfium_8125",
                 feature = "pdfium_7881",
                 feature = "pdfium_7763",
@@ -3786,6 +3927,7 @@ impl DynamicPdfiumBindings {
             extern_FPDFPageObj_GetIsActive: *(Self::bind(&library, "FPDFPageObj_GetIsActive")?),
             #[cfg(any(
                 feature = "pdfium_future",
+                feature = "pdfium_8179",
                 feature = "pdfium_8125",
                 feature = "pdfium_7881",
                 feature = "pdfium_7763",
@@ -3799,6 +3941,7 @@ impl DynamicPdfiumBindings {
             extern_FPDFPageObj_Transform: *(Self::bind(&library, "FPDFPageObj_Transform")?),
             #[cfg(any(
                 feature = "pdfium_future",
+                feature = "pdfium_8179",
                 feature = "pdfium_8125",
                 feature = "pdfium_7881",
                 feature = "pdfium_7763",
@@ -3817,6 +3960,7 @@ impl DynamicPdfiumBindings {
             extern_FPDFPageObj_NewImageObj: *(Self::bind(&library, "FPDFPageObj_NewImageObj")?),
             #[cfg(any(
                 feature = "pdfium_future",
+                feature = "pdfium_8179",
                 feature = "pdfium_8125",
                 feature = "pdfium_7881",
                 feature = "pdfium_7763",
@@ -3838,6 +3982,7 @@ impl DynamicPdfiumBindings {
             extern_FPDFPageObj_AddMark: *(Self::bind(&library, "FPDFPageObj_AddMark")?),
             #[cfg(any(
                 feature = "pdfium_future",
+                feature = "pdfium_8179",
                 feature = "pdfium_8125",
                 feature = "pdfium_7881"
             ))]
@@ -3865,6 +4010,7 @@ impl DynamicPdfiumBindings {
             )?),
             #[cfg(any(
                 feature = "pdfium_future",
+                feature = "pdfium_8179",
                 feature = "pdfium_8125",
                 feature = "pdfium_7881",
                 feature = "pdfium_7763",
@@ -3888,6 +4034,7 @@ impl DynamicPdfiumBindings {
             )?),
             #[cfg(any(
                 feature = "pdfium_future",
+                feature = "pdfium_8179",
                 feature = "pdfium_8125",
                 feature = "pdfium_7881",
                 feature = "pdfium_7763",
@@ -3947,6 +4094,7 @@ impl DynamicPdfiumBindings {
             )?),
             #[cfg(any(
                 feature = "pdfium_future",
+                feature = "pdfium_8179",
                 feature = "pdfium_8125",
                 feature = "pdfium_7881",
                 feature = "pdfium_7763",
@@ -3995,12 +4143,20 @@ impl DynamicPdfiumBindings {
             extern_FPDFPageObj_GetDashCount: *(Self::bind(&library, "FPDFPageObj_GetDashCount")?),
             extern_FPDFPageObj_GetDashArray: *(Self::bind(&library, "FPDFPageObj_GetDashArray")?),
             extern_FPDFPageObj_SetDashArray: *(Self::bind(&library, "FPDFPageObj_SetDashArray")?),
-            #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+            #[cfg(any(
+                feature = "pdfium_future",
+                feature = "pdfium_8179",
+                feature = "pdfium_8125"
+            ))]
             extern_FPDFPageObj_GetRenderedStrokePattern: *(Self::bind(
                 &library,
                 "FPDFPageObj_GetRenderedStrokePattern",
             )?),
-            #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+            #[cfg(any(
+                feature = "pdfium_future",
+                feature = "pdfium_8179",
+                feature = "pdfium_8125"
+            ))]
             extern_FPDFPageObj_GetRenderedFillPattern: *(Self::bind(
                 &library,
                 "FPDFPageObj_GetRenderedFillPattern",
@@ -4012,6 +4168,7 @@ impl DynamicPdfiumBindings {
             extern_FPDFPathSegment_GetClose: *(Self::bind(&library, "FPDFPathSegment_GetClose")?),
             #[cfg(any(
                 feature = "pdfium_future",
+                feature = "pdfium_8179",
                 feature = "pdfium_8125",
                 feature = "pdfium_7881",
                 feature = "pdfium_7763",
@@ -4026,6 +4183,7 @@ impl DynamicPdfiumBindings {
             extern_FPDFFont_GetBaseFontName: *(Self::bind(&library, "FPDFFont_GetBaseFontName")?),
             #[cfg(any(
                 feature = "pdfium_future",
+                feature = "pdfium_8179",
                 feature = "pdfium_8125",
                 feature = "pdfium_7881",
                 feature = "pdfium_7763",
@@ -4119,12 +4277,20 @@ impl DynamicPdfiumBindings {
                 &library,
                 "FPDFAttachment_GetStringValue",
             )?),
-            #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+            #[cfg(any(
+                feature = "pdfium_future",
+                feature = "pdfium_8179",
+                feature = "pdfium_8125"
+            ))]
             extern_FPDFAttachment_SetDescription: *(Self::bind(
                 &library,
                 "FPDFAttachment_SetDescription",
             )?),
-            #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+            #[cfg(any(
+                feature = "pdfium_future",
+                feature = "pdfium_8179",
+                feature = "pdfium_8125"
+            ))]
             extern_FPDFAttachment_GetDescription: *(Self::bind(
                 &library,
                 "FPDFAttachment_GetDescription",
@@ -4133,6 +4299,7 @@ impl DynamicPdfiumBindings {
             extern_FPDFAttachment_GetFile: *(Self::bind(&library, "FPDFAttachment_GetFile")?),
             #[cfg(any(
                 feature = "pdfium_future",
+                feature = "pdfium_8179",
                 feature = "pdfium_8125",
                 feature = "pdfium_7881",
                 feature = "pdfium_7763",
@@ -4140,7 +4307,11 @@ impl DynamicPdfiumBindings {
                 feature = "pdfium_7350"
             ))]
             extern_FPDFAttachment_GetSubtype: *(Self::bind(&library, "FPDFAttachment_GetSubtype")?),
-            #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+            #[cfg(any(
+                feature = "pdfium_future",
+                feature = "pdfium_8179",
+                feature = "pdfium_8125"
+            ))]
             extern_FPDFAttachment_GetAFRelationship: *(Self::bind(
                 &library,
                 "FPDFAttachment_GetAFRelationship",
@@ -4148,6 +4319,7 @@ impl DynamicPdfiumBindings {
             extern_FPDFCatalog_IsTagged: *(Self::bind(&library, "FPDFCatalog_IsTagged")?),
             #[cfg(any(
                 feature = "pdfium_future",
+                feature = "pdfium_8179",
                 feature = "pdfium_8125",
                 feature = "pdfium_7881",
                 feature = "pdfium_7763",
@@ -4155,6 +4327,7 @@ impl DynamicPdfiumBindings {
             extern_FPDFCatalog_GetLanguage: *(Self::bind(&library, "FPDFCatalog_GetLanguage")?),
             #[cfg(any(
                 feature = "pdfium_future",
+                feature = "pdfium_8179",
                 feature = "pdfium_8125",
                 feature = "pdfium_7881",
                 feature = "pdfium_7763",
@@ -4448,6 +4621,7 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -4895,6 +5069,7 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763"
@@ -4960,7 +5135,11 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
         (self.extern_FPDF_StructElement_GetMarkedContentID)(struct_element)
     }
 
-    #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
     #[inline]
     #[allow(non_snake_case)]
     unsafe fn FPDF_StructElement_GetRawType(
@@ -5023,6 +5202,7 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -5114,6 +5294,7 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -5168,6 +5349,7 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -5224,6 +5406,7 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -5281,6 +5464,7 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -5340,6 +5524,7 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -5403,6 +5588,7 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -5432,6 +5618,7 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -5458,6 +5645,7 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -5520,6 +5708,7 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -5917,6 +6106,7 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -6415,6 +6605,7 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -6524,6 +6715,7 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -6545,6 +6737,7 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -6658,6 +6851,7 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -6683,6 +6877,7 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -7132,7 +7327,11 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
         (self.extern_FORM_IsIndexSelected)(form, page, index)
     }
 
-    #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
     #[inline]
     #[allow(non_snake_case)]
     unsafe fn FORM_GetTextDirection(
@@ -7143,7 +7342,11 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
         (self.extern_FORM_GetTextDirection)(handle, annot)
     }
 
-    #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
     #[inline]
     #[allow(non_snake_case)]
     unsafe fn FORM_SetTextDirection(
@@ -7213,6 +7416,7 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -7234,6 +7438,7 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -7342,7 +7547,11 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
         (self.extern_FPDFBookmark_GetAction)(bookmark)
     }
 
-    #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
     #[inline]
     #[allow(non_snake_case)]
     unsafe fn FPDFBookmark_GetColor(
@@ -7355,7 +7564,11 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
         (self.extern_FPDFBookmark_GetColor)(bookmark, R, G, B)
     }
 
-    #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
     #[inline]
     #[allow(non_snake_case)]
     unsafe fn FPDFBookmark_GetStyle(&self, bookmark: FPDF_BOOKMARK) -> c_int {
@@ -7540,6 +7753,7 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -7570,6 +7784,7 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -7956,6 +8171,7 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -8042,6 +8258,7 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881"
     ))]
@@ -8087,6 +8304,7 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881"
     ))]
@@ -8124,6 +8342,7 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -8198,7 +8417,11 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
         (self.extern_FPDFPath_BezierTo)(path, x1, y1, x2, y2, x3, y3)
     }
 
-    #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
     #[inline]
     #[allow(non_snake_case)]
     unsafe fn FPDFPath_GetBezierControlPoints(
@@ -8246,6 +8469,7 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881"
     ))]
@@ -8292,6 +8516,7 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -8351,6 +8576,7 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -8372,6 +8598,7 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -8408,6 +8635,7 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -8458,6 +8686,7 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -8506,6 +8735,7 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881"
     ))]
@@ -8531,6 +8761,7 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -8591,6 +8822,7 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -8672,6 +8904,7 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -8692,6 +8925,7 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -8764,6 +8998,7 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -8857,6 +9092,7 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -8908,6 +9144,7 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -9127,6 +9364,7 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -9357,7 +9595,11 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
         (self.extern_FPDFPageObj_SetDashArray)(page_object, dash_array, dash_count, phase)
     }
 
-    #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
     #[inline]
     #[allow(non_snake_case)]
     unsafe fn FPDFPageObj_GetRenderedStrokePattern(
@@ -9368,7 +9610,11 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
         (self.extern_FPDFPageObj_GetRenderedStrokePattern)(document, page_object)
     }
 
-    #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
     #[inline]
     #[allow(non_snake_case)]
     unsafe fn FPDFPageObj_GetRenderedFillPattern(
@@ -9420,6 +9666,7 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -9444,6 +9691,7 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -9772,7 +10020,11 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
         (self.extern_FPDFAttachment_GetStringValue)(attachment, c_key.as_ptr(), buffer, buflen)
     }
 
-    #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
     #[inline]
     #[allow(non_snake_case)]
     unsafe fn FPDFAttachment_SetDescription(
@@ -9783,7 +10035,11 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
         (self.extern_FPDFAttachment_SetDescription)(attachment, value)
     }
 
-    #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
     #[inline]
     #[allow(non_snake_case)]
     unsafe fn FPDFAttachment_GetDescription(
@@ -9821,6 +10077,7 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -9838,7 +10095,11 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
         (self.extern_FPDFAttachment_GetSubtype)(attachment, buffer, buflen)
     }
 
-    #[cfg(any(feature = "pdfium_future", feature = "pdfium_8125"))]
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
     #[inline]
     #[allow(non_snake_case)]
     unsafe fn FPDFAttachment_GetAFRelationship(
@@ -9858,6 +10119,7 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763"
@@ -9875,6 +10137,7 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
 
     #[cfg(any(
         feature = "pdfium_future",
+        feature = "pdfium_8179",
         feature = "pdfium_8125",
         feature = "pdfium_7881",
         feature = "pdfium_7763",
@@ -9906,5 +10169,13 @@ impl PdfiumLibraryBindings for DynamicPdfiumBindings {
         language: FPDF_BYTESTRING,
     ) -> FPDF_BOOL {
         (self.extern_FPDFCatalog_SetLanguage)(document, language)
+    }
+}
+
+impl Drop for DynamicPdfiumBindings {
+    fn drop(&mut self) {
+        unsafe {
+            self.FPDF_DestroyLibrary();
+        }
     }
 }
