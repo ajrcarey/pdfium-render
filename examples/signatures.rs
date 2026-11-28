@@ -26,6 +26,14 @@ pub fn main() -> Result<(), PdfiumError> {
 
         println!("Content length: {} bytes", contents.len());
         println!("Content: {:?}", contents);
+
+        if let Ok(encoding) = signature.encoding() {
+            println!("Encoding: {:?}", encoding);
+        }
+
+        if let Ok(byte_range) = signature.byte_range() {
+            println!("Byte range: {:?}", byte_range);
+        }
     }
 
     Ok(())

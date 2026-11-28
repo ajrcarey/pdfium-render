@@ -110,6 +110,8 @@ pub enum PdfiumError {
     UnknownPdfColorSpace,
     InvalidTransformationMatrix,
     SignatureIndexOutOfBounds,
+    SignatureEncodingError,
+    SignatureByteRangeError,
     AttachmentIndexOutOfBounds,
     NoDataInAttachment,
     FontGlyphIndexOutOfBounds,

@@ -116,6 +116,7 @@ use crate::pdf::document::form::PdfForm;
 use crate::pdf::document::page::object::private::internal::PdfPageObjectPrivate;
 use crate::pdf::document::page::object::PdfPageObject;
 use crate::pdf::document::page::PdfPage;
+use crate::pdf::document::signature::PdfSignature;
 use crate::pdf::document::PdfDocument;
 use crate::pdf::matrix::PdfMatrix;
 use crate::pdf::rect::PdfRect;
@@ -300,6 +301,12 @@ pub trait PdfiumLibraryBindings: Send + Sync + Drop {
     #[inline]
     fn get_handle_from_bitmap(&self, bitmap: &PdfBitmap) -> FPDF_BITMAP {
         bitmap.handle()
+    }
+
+    /// Returns Pdfium's internal `FPDF_SIGNATURE` handle for the given [PdfSignature].
+    #[inline]
+    fn get_handle_from_signature(&self, signature: &PdfSignature) -> FPDF_SIGNATURE {
+        signature.handle()
     }
 
     /// Returns Pdfium's internal `FS_MATRIX` struct representation for the given [PdfMatrix].
@@ -1424,7 +1431,7 @@ pub trait PdfiumLibraryBindings: Send + Sync + Drop {
     /// Returns the number of bytes in the encoding name (including the trailing `NUL` character)
     /// on success, or `0` on error. The `buffer` is always encoded in 7-bit ASCII.
     /// If `length` is less than the returned length, or `buffer` is `NULL`, `buffer` will
-    // not be modified.
+    /// not be modified.
     #[allow(non_snake_case)]
     unsafe fn FPDFSignatureObj_GetSubFilter(
         &self,
