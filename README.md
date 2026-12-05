@@ -68,9 +68,9 @@ Short, commented examples that demonstrate all the major Pdfium document handlin
 ## What's new
 
 <em>Note: in response to advisory <https://rustsec.org/advisories/RUSTSEC-2026-0543>, `pdfium-render` is migrating away from the `chrono` dependency to `jiff`. This will take place in three steps:
-* Release 0.9.7: gates all date-related functionality behind a new optional `dates` crate feature. The existing `chrono` dependency is only used if the consumer opts in to the `dates` feature.
-* Release 0.9.8: introduces a new `PdfDate` type, with `::from` and `::into` implementations for `chrono` and `jiff`. All date-related functionality will be rewritten terms of `PdfDate` instead of `chrono`-based types.
-* Release 0.9.9: the `PdfDate::from` and `PdfDate::into` implementations for `chrono` will be removed, along with the `chrono` dependency itself. The `dates` crate feature is added to the list of default features.
+* Release 0.9.7: all date-related functionality is gated behind a new optional `dates` crate feature. The existing `chrono` dependency is only used if the consumer opts in to the `dates` feature.
+* Release 0.9.8: a new `PdfDate` type is introduced, with `From` and `Into` trait implementations for `chrono` and `jiff`. All date-related functionality will be rewritten terms of `PdfDate` instead of `chrono`-based types.
+* Release 0.9.9: the `From` and `Into` trait implementations on `PdfDate` for `chrono` are removed, along with the `chrono` dependency itself. The `dates` crate feature is added to the list of default features.
 
 The Minimum Supported Rust Version will bump to 1.70 as part of this migration.
 </em>
