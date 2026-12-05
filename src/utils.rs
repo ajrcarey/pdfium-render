@@ -450,38 +450,6 @@ pub(crate) mod files {
 }
 
 #[cfg(test)]
-pub(crate) mod test {
-    // Provides a function that binds to the correct Pdfium configuration during unit tests,
-    // depending on selected crate features.
-
-    use crate::error::PdfiumError;
-    use crate::pdfium::Pdfium;
-
-    #[inline]
-    #[cfg(feature = "static")]
-    pub(crate) fn test_bind_to_pdfium() -> Pdfium {
-        Pdfium::default()
-    }
-
-    #[inline]
-    #[cfg(not(feature = "static"))]
-    pub(crate) fn test_bind_to_pdfium() -> Pdfium {
-        match Pdfium::bind_to_library(Pdfium::pdfium_platform_library_name_at_path("./"))
-            .or_else(|_| Pdfium::bind_to_system_library())
-        {
-            Ok(bindings) => Pdfium::new(bindings), // Create new bindings
-            Err(PdfiumError::PdfiumLibraryBindingsAlreadyInitialized) => Pdfium {
-                custom_font_provider: None,
-
-                #[cfg(not(target_arch = "wasm32"))]
-                platform_default_font_provider: None,
-            }, // Re-use existing bindings
-            Err(e) => Err(e).unwrap(),             // Explicitly re-throw the error
-        }
-    }
-}
-
-#[cfg(test)]
 mod tests {
     #[cfg(feature = "dates")]
     use crate::utils::dates::*;

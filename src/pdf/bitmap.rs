@@ -450,11 +450,10 @@ unsafe impl<'a> Sync for PdfBitmap<'a> {}
 mod tests {
     use crate::prelude::*;
     use crate::utils::mem::create_sized_buffer;
-    use crate::utils::test::test_bind_to_pdfium;
 
     #[test]
     fn test_from_bytes() -> Result<(), PdfiumError> {
-        let pdfium = test_bind_to_pdfium();
+        let pdfium = Pdfium::default();
 
         let test_width = 157;
         let test_height = 300;
@@ -491,7 +490,7 @@ mod tests {
 
     #[test]
     fn test_from_bytes_errors() {
-        test_bind_to_pdfium();
+        let _pdfium = Pdfium::default();
 
         let mut buffer = create_sized_buffer(10);
 
@@ -515,7 +514,7 @@ mod tests {
 
     #[test]
     fn test_from_bytes_unchecked() -> Result<(), PdfiumError> {
-        let pdfium = test_bind_to_pdfium();
+        let pdfium = Pdfium::default();
 
         let test_width = 2000;
         let test_height = 4000;

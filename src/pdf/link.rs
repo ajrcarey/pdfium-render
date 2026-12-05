@@ -111,11 +111,10 @@ unsafe impl<'a> Sync for PdfLink<'a> {}
 #[cfg(test)]
 mod tests {
     use crate::prelude::*;
-    use crate::utils::test::test_bind_to_pdfium;
 
     #[test]
     fn test_link_rect() -> Result<(), PdfiumError> {
-        let pdfium = test_bind_to_pdfium();
+        let pdfium = Pdfium::default();
 
         // The document under test contains a single page with a single link.
 

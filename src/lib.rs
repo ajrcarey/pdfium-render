@@ -210,7 +210,6 @@ pub mod prelude {
 #[cfg(test)]
 mod tests {
     use crate::prelude::*;
-    use crate::utils::test::test_bind_to_pdfium;
     use image_025::ImageFormat;
     use std::fs::File;
     use std::path::Path;
@@ -298,7 +297,7 @@ mod tests {
         // Confirms that a reader given to Pdfium::load_pdf_from_reader() does not need
         // a lifetime longer than that of the PdfDocument it is used to create.
 
-        let pdfium = test_bind_to_pdfium();
+        let pdfium = Pdfium::default();
 
         let paths = ["test/form-test.pdf", "test/annotations-test.pdf"];
 

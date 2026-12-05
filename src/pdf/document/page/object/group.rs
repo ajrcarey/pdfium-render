@@ -787,11 +787,10 @@ impl<'a> Iterator for PdfPageGroupObjectIterator<'a> {
 #[cfg(test)]
 mod test {
     use crate::prelude::*;
-    use crate::utils::test::test_bind_to_pdfium;
 
     #[test]
     fn test_group_bounds() -> Result<(), PdfiumError> {
-        let pdfium = test_bind_to_pdfium();
+        let pdfium = Pdfium::default();
 
         let document = pdfium.load_pdf_from_file("./test/export-test.pdf", None)?;
 
@@ -826,7 +825,7 @@ mod test {
 
     #[test]
     fn test_group_text() -> Result<(), PdfiumError> {
-        let pdfium = test_bind_to_pdfium();
+        let pdfium = Pdfium::default();
 
         let document = pdfium.load_pdf_from_file("./test/export-test.pdf", None)?;
 
@@ -859,7 +858,7 @@ mod test {
         // Measure the bounds of a group of objects, translate the group, and confirm the
         // bounds have changed.
 
-        let pdfium = test_bind_to_pdfium();
+        let pdfium = Pdfium::default();
 
         let mut document = pdfium.create_new_pdf()?;
 

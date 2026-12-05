@@ -184,11 +184,10 @@ unsafe impl<'a> Sync for PdfMetadata<'a> {}
 #[cfg(test)]
 mod tests {
     use crate::prelude::*;
-    use crate::utils::test::test_bind_to_pdfium;
 
     #[test]
     fn test_modification_date() -> Result<(), PdfiumError> {
-        let pdfium = test_bind_to_pdfium();
+        let pdfium = Pdfium::default();
 
         let document = pdfium.load_pdf_from_file("./test/dimensions-test.pdf", None)?;
 

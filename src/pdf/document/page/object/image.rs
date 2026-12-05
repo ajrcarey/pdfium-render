@@ -1028,16 +1028,16 @@ impl<'a> Iterator for PdfPageImageObjectFiltersIterator<'a> {
 
 #[cfg(test)]
 mod tests {
-    use super::*;
+    use image_025::DynamicImage;
+
     use crate::prelude::*;
-    use crate::utils::test::test_bind_to_pdfium;
 
     #[test]
     fn test_page_image_object_retains_format() -> Result<(), PdfiumError> {
         // Make sure the format of the image we pass into a new PdfPageImageObject is the
         // same when we later retrieve it.
 
-        let pdfium = test_bind_to_pdfium();
+        let pdfium = Pdfium::default();
 
         let image = pdfium
             .load_pdf_from_file("./test/path-test.pdf", None)?
@@ -1111,7 +1111,7 @@ mod tests {
 
     #[test]
     fn test_image_scaling_keeps_aspect_ratio() -> Result<(), PdfiumError> {
-        let pdfium = test_bind_to_pdfium();
+        let pdfium = Pdfium::default();
 
         let mut document = pdfium.create_new_pdf()?;
 

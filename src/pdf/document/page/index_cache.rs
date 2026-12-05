@@ -206,7 +206,7 @@ impl PdfPageIndexCache {
             self.documents_by_maximum_index.remove(&document);
         }
     }
-
+    
     #[inline]
     fn lock() -> MutexGuard<'static, PdfPageIndexCache> {
         PAGE_INDEX_CACHE.lock().unwrap()
@@ -246,10 +246,6 @@ impl PdfPageIndexCache {
     /// handle. The [PAGE_INDEX_CACHE] is process-global and shared by every open document, so
     /// counting entries scoped to a single document is the only way a test can assert on cache
     /// contents without depending on what other, concurrently running tests happen to have cached.
-    ///
-    /// This is a guard-free accessor: it acquires the lock internally and returns a plain `usize`,
-    /// so a caller never holds a [MutexGuard] across an assertion made on the result. A failing
-    /// assertion therefore cannot poison [PAGE_INDEX_CACHE] while a guard is still live.
     #[cfg(test)]
     #[inline]
     fn count_for_document(document: FPDF_DOCUMENT) -> usize {
@@ -260,8 +256,8 @@ impl PdfPageIndexCache {
             .count()
     }
 
-    /// Returns the currently cached maximum [PdfPageIndex] for the given raw document handle, if
-    /// any. Guard-free accessor; see [PdfPageIndexCache::count_for_document].
+    /// Returns the currently cached maximum [PdfPageIndex] for the given raw document handle,
+    /// if any.
     #[cfg(test)]
     #[inline]
     fn maximum_index_for_document(document: FPDF_DOCUMENT) -> Option<PdfPageIndex> {
@@ -272,8 +268,7 @@ impl PdfPageIndexCache {
     }
 
     /// Returns the raw page handle cached in the reverse (`indices_by_page`) map for the given raw
-    /// document handle and [PdfPageIndex], if any. Guard-free accessor; see
-    /// [PdfPageIndexCache::count_for_document].
+    /// document handle and [PdfPageIndex], if any.
     #[cfg(test)]
     #[inline]
     fn page_for_index(document: FPDF_DOCUMENT, index: PdfPageIndex) -> Option<FPDF_PAGE> {
@@ -322,6 +317,16 @@ impl PdfPageIndexCache {
     ) {
         Self::lock().delete(document, index, count);
     }
+
+    /// Clears all cached [PdfPageIndex] values for all documents.
+    #[inline]
+    pub(crate) fn clear() {
+        let mut cache = Self::lock();
+
+        cache.pages_by_index.clear();
+        cache.indices_by_page.clear();
+        cache.documents_by_maximum_index.clear();
+    }
 }
 
 unsafe impl Send for PdfPageIndexCache {}
@@ -332,11 +337,10 @@ unsafe impl Sync for PdfPageIndexCache {}
 mod tests {
     use crate::pdf::document::page::index_cache::PdfPageIndexCache;
     use crate::prelude::*;
-    use crate::utils::test::test_bind_to_pdfium;
 
     #[test]
     fn test_cache_instantiation() -> Result<(), PdfiumError> {
-        let pdfium = test_bind_to_pdfium();
+        let pdfium = Pdfium::default();
 
         let mut document = pdfium.create_new_pdf()?;
 
@@ -371,7 +375,7 @@ mod tests {
 
     #[test]
     fn test_get_and_set_index_for_page() -> Result<(), PdfiumError> {
-        let pdfium = test_bind_to_pdfium();
+        let pdfium = Pdfium::default();
 
         let mut document_0 = pdfium.create_new_pdf()?;
 
@@ -615,7 +619,7 @@ mod tests {
 
     #[test]
     fn test_get_invalid_page() -> Result<(), PdfiumError> {
-        let pdfium = test_bind_to_pdfium();
+        let pdfium = Pdfium::default();
 
         let mut document = pdfium.create_new_pdf()?;
 
@@ -655,7 +659,7 @@ mod tests {
     fn test_insert_pages_at_index() -> Result<(), PdfiumError> {
         // Create a document with 100 pages, caching the index position of each page.
 
-        let pdfium = test_bind_to_pdfium();
+        let pdfium = Pdfium::default();
 
         let mut document = pdfium.create_new_pdf()?;
 
@@ -815,7 +819,7 @@ mod tests {
     fn test_delete_pages_at_index() -> Result<(), PdfiumError> {
         // Create a document with 100 pages, caching the index position of each page.
 
-        let pdfium = test_bind_to_pdfium();
+        let pdfium = Pdfium::default();
 
         let mut document = pdfium.create_new_pdf()?;
 
@@ -943,7 +947,7 @@ mod tests {
         // then delete all one hundred pages, testing the cached maximum page index
         // after each deletion.
 
-        let pdfium = test_bind_to_pdfium();
+        let pdfium = Pdfium::default();
 
         let mut document = pdfium.create_new_pdf()?;
 
@@ -1130,7 +1134,7 @@ mod tests {
         // shape the whole suite now uses, and it is correct no matter what other tests do to the
         // shared cache under the default multi-threaded `cargo test`.
 
-        let pdfium = test_bind_to_pdfium();
+        let pdfium = Pdfium::default();
 
         // Document A: two pages, both held live.
 
@@ -1195,7 +1199,7 @@ mod tests {
 
         for _ in 0..8 {
             let handle = thread::spawn(|| -> Result<(), PdfiumError> {
-                let pdfium = test_bind_to_pdfium();
+                let pdfium = Pdfium::default();
 
                 let mut document = pdfium.create_new_pdf()?;
 

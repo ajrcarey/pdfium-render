@@ -7,11 +7,20 @@ use crate::bindgen::{
 use crate::bindings::PdfiumLibraryBindings;
 use crate::config::PdfiumLibraryConfig;
 use crate::error::{PdfiumError, PdfiumInternalError};
+use crate::pdf::document::page::index_cache::PdfPageIndexCache;
 use crate::pdf::document::{PdfDocument, PdfDocumentVersion};
 use crate::pdf::font::provider::{PdfiumCustomFontProvider, PdfiumCustomFontProviderExt};
-use once_cell::sync::OnceCell;
 use std::fmt::{Debug, Formatter};
+use std::ops::Deref;
 use std::pin::Pin;
+
+use once_cell::sync::OnceCell;
+
+#[cfg(feature = "thread_safe")]
+use once_cell::sync::Lazy;
+
+#[cfg(feature = "thread_safe")]
+use std::{ops::DerefMut, sync::Mutex};
 
 #[cfg(all(not(target_arch = "wasm32"), not(feature = "static")))]
 use {
@@ -68,10 +77,48 @@ pub trait PdfiumReader: Read + Seek {}
 impl<R: Read + Seek> PdfiumReader for R {}
 
 // The first instantiation of a Pdfium object will promote a concrete PdfiumLibraryBindings
-// trait implementation into a global static OnceCell. This allows for thread-safe,
-// lifetime-free access to that PdfiumLibraryBindings instance from any object that
-// implements the PdfiumLibraryBindingsAccessor trait.
+// trait implementation into a global static OnceCell. This allows for lifetime-free access
+// to that PdfiumLibraryBindings instance from any object that implements the
+// PdfiumLibraryBindingsAccessor trait.
 static BINDINGS: OnceCell<Box<dyn PdfiumLibraryBindings>> = OnceCell::new();
+
+#[cfg(feature = "thread_safe")]
+static PDFIUM_THREAD_MARSHALL: Lazy<Mutex<PdfiumThreadMarshall>> =
+    Lazy::new(|| Mutex::new(PdfiumThreadMarshall::new()));
+
+#[cfg(feature = "thread_safe")]
+struct PdfiumThreadMarshall {
+    ref_count: u32,
+}
+
+#[cfg(feature = "thread_safe")]
+impl PdfiumThreadMarshall {
+    #[inline]
+    fn new() -> Self {
+        PdfiumThreadMarshall { ref_count: 0 }
+    }
+
+    /// Locks the global [PdfiumThreadMarshall] singleton, blocking this thread until the
+    /// lock is acquired, then runs the given function while holding the lock, blocking all
+    /// other threads until the function completes.
+    #[inline]
+    fn lock<F, T>(f: F) -> T
+    where
+        F: Fn(&mut PdfiumThreadMarshall) -> T,
+    {
+        match PDFIUM_THREAD_MARSHALL.lock() {
+            Ok(mut lock) => f(lock.deref_mut()),
+            Err(err) => {
+                log::error!(
+                    "PdfiumThreadMarshall::lock(): unable to acquire thread lock: {err:#?}"
+                );
+                log::error!("This may indicate a programming error in pdfium-render. Please file an issue: https://github.com/ajrcarey/pdfium-render/issues");
+
+                panic!()
+            }
+        }
+    }
+}
 
 #[cfg(feature = "thread_safe")]
 pub trait PdfiumLibraryBindingsAccessor<'a>: Send + Sync {
@@ -214,12 +261,19 @@ impl Pdfium {
     /// Creates a new [Pdfium] instance from the given external Pdfium library bindings.
     #[inline]
     pub fn new(bindings: Box<dyn PdfiumLibraryBindings>) -> Self {
-        BINDINGS.get_or_init(move || {
-            unsafe {
-                bindings.FPDF_InitLibrary();
+        let bindings = BINDINGS.get_or_init(move || bindings);
+
+        #[cfg(feature = "thread_safe")]
+        PdfiumThreadMarshall::lock(|lock| {
+            if lock.ref_count == 0 {
+                // Only initialize Pdfium once, on the first thread that attempts it.
+
+                unsafe {
+                    bindings.FPDF_InitLibrary();
+                }
             }
 
-            bindings
+            lock.ref_count += 1;
         });
 
         Self {
@@ -230,6 +284,13 @@ impl Pdfium {
         }
     }
 
+    #[cfg(not(feature = "thread_safe"))]
+    fn init(bindings: &dyn PdfiumLibraryBindings) {
+        unsafe {
+            bindings.FPDF_InitLibrary();
+        }
+    }
+
     /// Creates a new [Pdfium] instance from the given external Pdfium library bindings,
     /// using the custom library configuration in the given [PdfiumLibraryConfig].
     #[inline]
@@ -237,13 +298,24 @@ impl Pdfium {
         bindings: Box<dyn PdfiumLibraryBindings>,
         mut config: PdfiumLibraryConfig,
     ) -> Self {
-        BINDINGS.get_or_init(move || {
-            unsafe {
-                bindings.FPDF_InitLibraryWithConfig(&config.as_pdfium());
-            }
+        let bindings = BINDINGS.get_or_init(move || bindings);
 
-            bindings
-        });
+        #[cfg(feature = "thread_safe")]
+        {
+            let config = &config.as_pdfium();
+
+            PdfiumThreadMarshall::lock(|lock| {
+                if lock.ref_count == 0 {
+                    // Only initialize Pdfium once, on the first thread that attempts it.
+
+                    unsafe {
+                        bindings.FPDF_InitLibraryWithConfig(config);
+                    }
+                }
+
+                lock.ref_count += 1;
+            });
+        }
 
         Self {
             custom_font_provider: None,
@@ -541,6 +613,24 @@ impl Pdfium {
             Ok(PdfDocument::from_pdfium(handle))
         }
     }
+
+    /// Drops the library by calling `FPDF_DestroyLibrary()` and, if configured,
+    /// `FPDF_FreeDefaultSystemFontInfo()`, invalidating the Pdfium library.
+    #[inline]
+    fn drop_impl(&self) {
+        #[cfg(not(target_arch = "wasm32"))]
+        if let Some(ptr) = self.platform_default_font_provider {
+            unsafe {
+                self.bindings().FPDF_FreeDefaultSystemFontInfo(ptr);
+            }
+        }
+
+        unsafe {
+            self.bindings().FPDF_DestroyLibrary();
+        }
+
+        PdfPageIndexCache::clear();
+    }
 }
 
 impl Default for Pdfium {
@@ -566,10 +656,34 @@ impl Default for Pdfium {
 
         match Pdfium::bind_to_library(Pdfium::pdfium_platform_library_name_at_path("./")) {
             Ok(bindings) => Pdfium::new(bindings), // Create new bindings
-            Err(PdfiumError::PdfiumLibraryBindingsAlreadyInitialized) => Pdfium {
-                custom_font_provider: None,
-                platform_default_font_provider: None,
-            }, // Re-use the existing bindings
+            Err(PdfiumError::PdfiumLibraryBindingsAlreadyInitialized) => {
+                // Re-use the existing bindings...
+
+                let pdfium = Pdfium {
+                    custom_font_provider: None,
+                    platform_default_font_provider: None,
+                };
+
+                // ... and re-attach to the library if necessary.
+
+                #[cfg(feature = "thread_safe")]
+                PdfiumThreadMarshall::lock(|lock| {
+                    if lock.ref_count == 0 {
+                        unsafe {
+                            pdfium.bindings().FPDF_InitLibrary();
+                        }
+                    }
+
+                    lock.ref_count += 1;
+                });
+
+                #[cfg(not(feature = "thread_safe"))]
+                unsafe {
+                    pdfium.bindings().FPDF_InitLibrary();
+                }
+
+                pdfium
+            }
             Err(PdfiumError::LoadLibraryError(err)) => {
                 match err {
                     libloading::Error::DlOpen { .. } => {
@@ -604,14 +718,29 @@ impl Debug for Pdfium {
     }
 }
 
-#[cfg(not(target_arch = "wasm32"))]
 impl Drop for Pdfium {
+    #[cfg(feature = "thread_safe")]
+    #[inline]
+    /// Detaches from the Pdfium library, releasing held memory.
     fn drop(&mut self) {
-        if let Some(ptr) = self.platform_default_font_provider {
-            unsafe {
-                self.bindings().FPDF_FreeDefaultSystemFontInfo(ptr);
+        PdfiumThreadMarshall::lock(|lock| {
+            if lock.ref_count > 0 {
+                lock.ref_count -= 1;
+
+                if lock.ref_count == 0 {
+                    // Only detach from Pdfium once, on the last thread that attempts it.
+
+                    self.drop_impl();
+                }
             }
-        }
+        });
+    }
+
+    #[cfg(not(feature = "thread_safe"))]
+    #[inline]
+    /// Detaches from the Pdfium library, releasing held memory.
+    fn drop(&mut self) {
+        self.drop_impl();
     }
 }
 

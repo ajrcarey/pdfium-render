@@ -439,7 +439,6 @@ mod tests {
     use std::fs;
 
     use crate::prelude::*;
-    use crate::utils::test::test_bind_to_pdfium;
 
     #[test]
     fn test_overlapping_chars_results() -> Result<(), PdfiumError> {
@@ -447,7 +446,7 @@ mod tests {
         // correct results in the event of overlapping text objects.
         // For more details, see: https://github.com/ajrcarey/pdfium-render/issues/98
 
-        let pdfium = test_bind_to_pdfium();
+        let pdfium = Pdfium::default();
 
         // Create a new document with three overlapping text objects.
 
@@ -525,7 +524,7 @@ mod tests {
         // For all available test documents, check that the results of
         // PdfPageObjectText::text() and PdfPageObjectText::chars() match.
 
-        let pdfium = test_bind_to_pdfium();
+        let pdfium = Pdfium::default();
 
         let samples = fs::read_dir("./test/")
             .unwrap()
@@ -569,7 +568,7 @@ mod tests {
         // lifetime of page text, but not necessarily to one another. See:
         // https://github.com/ajrcarey/pdfium-render/pull/248
 
-        let pdfium = test_bind_to_pdfium();
+        let pdfium = Pdfium::default();
         let document = pdfium.load_pdf_from_file("./test/export-test.pdf", None)?;
         let page = document.pages().first()?;
         let text = page.text()?;

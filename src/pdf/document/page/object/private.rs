@@ -533,14 +533,13 @@ pub(crate) mod internal {
 #[cfg(test)]
 mod tests {
     use crate::prelude::*;
-    use crate::utils::test::test_bind_to_pdfium;
 
     #[test]
     fn test_object_get_translation() -> Result<(), PdfiumError> {
         // Tests to make sure we can retrieve the correct horizontal and vertical translation deltas
         // from an object after applying a translation transformation.
 
-        let pdfium = test_bind_to_pdfium();
+        let pdfium = Pdfium::default();
 
         let mut document = pdfium.create_new_pdf()?;
 
@@ -574,7 +573,7 @@ mod tests {
         // Tests to make sure we can retrieve the correct horizontal and vertical scale factors
         // from an object after applying a scale transformation.
 
-        let pdfium = test_bind_to_pdfium();
+        let pdfium = Pdfium::default();
 
         let mut document = pdfium.create_new_pdf()?;
 
@@ -608,7 +607,7 @@ mod tests {
         // Tests to make sure we can retrieve the correct clockwise rotation angle from an object
         // after applying a rotation transformation.
 
-        let pdfium = test_bind_to_pdfium();
+        let pdfium = Pdfium::default();
 
         let mut document = pdfium.create_new_pdf()?;
 
@@ -642,7 +641,7 @@ mod tests {
         // Tests to make sure we can retrieve the correct skew axes values from an object
         // after applying a skew transformation.
 
-        let pdfium = test_bind_to_pdfium();
+        let pdfium = Pdfium::default();
 
         let mut document = pdfium.create_new_pdf()?;
 

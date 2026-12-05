@@ -979,7 +979,6 @@ pub(crate) struct PdfPageRenderSettings {
 #[cfg(test)]
 mod tests {
     use crate::prelude::*;
-    use crate::utils::test::test_bind_to_pdfium; // Temporary until PdfParagraph is included in the prelude.
 
     #[test]
     fn test_set_origin_default_settings_zero() -> Result<(), PdfiumError> {
@@ -1018,8 +1017,7 @@ mod tests {
         // Compare a full page render of a sample page against a render assembled
         // from multiple stripped renders. The results should be identical.
 
-        let pdfium = test_bind_to_pdfium();
-
+        let pdfium = Pdfium::default();
         let document = pdfium.load_pdf_from_file("./test/image-test.pdf", None)?;
         let page = document.pages().first()?;
 
@@ -1145,7 +1143,7 @@ mod tests {
     fn get_render_settings_from_config(
         config: PdfRenderConfig,
     ) -> Result<PdfPageRenderSettings, PdfiumError> {
-        let pdfium = test_bind_to_pdfium();
+        let pdfium = Pdfium::default();
 
         let mut document = pdfium.create_new_pdf()?;
         let page = document
@@ -1219,7 +1217,7 @@ mod tests {
     /// path ignores `/Rotate` and pre-composed a rotation would fail this test.
     #[test]
     fn test_matrix_path_matches_form_path_for_each_intrinsic_rotation() -> Result<(), PdfiumError> {
-        let pdfium = test_bind_to_pdfium();
+        let pdfium = Pdfium::default();
         let mut document = create_asymmetric_a4(&pdfium)?;
         let mut page = document.pages_mut().first()?;
 
@@ -1289,7 +1287,7 @@ mod tests {
     /// form data on its own, so `render_form_data(false)` is required.
     #[test]
     fn test_matrix_path_strip_stitch_matches_full_render() -> Result<(), PdfiumError> {
-        let pdfium = test_bind_to_pdfium();
+        let pdfium = Pdfium::default();
         let mut document = create_asymmetric_a4(&pdfium)?;
         let mut page = document.pages_mut().first()?;
         page.set_rotation(PdfPageRenderRotation::Degrees90);

@@ -181,8 +181,7 @@ fn bitmap_buffer_len(stride: std::os::raw::c_int, height: std::os::raw::c_int) -
 /// * [PdfiumLibraryBindings::FPDFBitmap_GetBuffer]: this function is not available when compiling
 ///   to WASM. Use the globally-available [PdfiumLibraryBindings::FPDFBitmap_GetBuffer_as_vec]
 ///   or the WASM-specific [PdfiumLibraryBindings::FPDFBitmap_GetBuffer_as_array] functions instead.
-#[allow(drop_bounds)] // We want every bindings implementation to also provide a Drop implementation.
-pub trait PdfiumLibraryBindings: Send + Sync + Drop {
+pub trait PdfiumLibraryBindings: Send + Sync {
     /// Returns the canonical C-style boolean integer value 1, indicating `true`.
     #[inline]
     #[allow(non_snake_case)]
@@ -10715,11 +10714,10 @@ pub trait PdfiumLibraryBindings: Send + Sync + Drop {
 #[cfg(test)]
 mod tests {
     use crate::prelude::*;
-    use crate::utils::test::test_bind_to_pdfium;
 
     #[test]
     fn test_is_true() -> Result<(), PdfiumError> {
-        let pdfium = test_bind_to_pdfium();
+        let pdfium = Pdfium::default();
 
         assert!(!pdfium.bindings().is_true(0));
         assert!(pdfium.bindings().is_true(1));
@@ -10753,8 +10751,9 @@ mod tests {
         assert_eq!(bitmap_buffer_len(400, 300), 120_000);
     }
 
+    #[test]
     fn test_get_handle_from_form() -> Result<(), PdfiumError> {
-        let pdfium = test_bind_to_pdfium();
+        let pdfium = Pdfium::default();
 
         let document = pdfium.load_pdf_from_file("./test/form-test.pdf", None)?;
 

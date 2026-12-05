@@ -572,11 +572,11 @@ mod tests {
         PdfFormFieldFlags, PdfFormFieldPrivate,
     };
     use crate::prelude::*;
-    use crate::utils::test::test_bind_to_pdfium;
 
     #[test]
     fn test_get_form_field_flags() -> Result<(), PdfiumError> {
-        let pdfium = test_bind_to_pdfium();
+        let pdfium = Pdfium::default();
+
         let document = pdfium.load_pdf_from_file("test/form-test.pdf", None)?;
         let page = document.pages().first()?;
         let annotation = page
@@ -621,7 +621,8 @@ mod tests {
     ))]
     #[test]
     fn test_set_form_field_flags() -> Result<(), PdfiumError> {
-        let pdfium = test_bind_to_pdfium();
+        let pdfium = Pdfium::default();
+
         let mut document = pdfium.load_pdf_from_file("test/form-test.pdf", None)?;
         let mut page = document.pages_mut().first()?;
         let mut annotation = page
@@ -671,7 +672,8 @@ mod tests {
     ))]
     #[test]
     fn test_update_one_form_field_flag() -> Result<(), PdfiumError> {
-        let pdfium = test_bind_to_pdfium();
+        let pdfium = Pdfium::default();
+
         let mut document = pdfium.load_pdf_from_file("test/form-test.pdf", None)?;
         let mut page = document.pages_mut().first()?;
         let mut annotation = page

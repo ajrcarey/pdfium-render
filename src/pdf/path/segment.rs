@@ -123,11 +123,10 @@ unsafe impl<'a> Sync for PdfPathSegment<'a> {}
 #[cfg(test)]
 mod tests {
     use crate::prelude::*;
-    use crate::utils::test::test_bind_to_pdfium;
 
     #[test]
     fn test_point_transform() {
-        let pdfium = test_bind_to_pdfium();
+        let pdfium = Pdfium::default();
 
         let mut document = pdfium.create_new_pdf().unwrap();
 
@@ -180,7 +179,7 @@ mod tests {
 
     #[test]
     fn test_point_transform_during_iteration() {
-        let pdfium = test_bind_to_pdfium();
+        let pdfium = Pdfium::default();
 
         let mut document = pdfium.create_new_pdf().unwrap();
 

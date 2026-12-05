@@ -281,7 +281,6 @@ unsafe impl<'a> Sync for PdfBookmark<'a> {}
 #[cfg(test)]
 mod tests {
     use crate::prelude::*;
-    use crate::utils::test::test_bind_to_pdfium;
     use std::hash::{DefaultHasher, Hash, Hasher};
 
     #[test]
@@ -296,7 +295,7 @@ mod tests {
             s.finish()
         }
 
-        let pdfium = test_bind_to_pdfium();
+        let pdfium = Pdfium::default();
         let document = pdfium.load_pdf_from_file("./test/test-toc.pdf", None)?;
 
         // Should be able to find Sections 3 and 4

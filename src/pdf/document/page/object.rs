@@ -1299,11 +1299,10 @@ impl<'a> From<PdfPageUnsupportedObject<'a>> for PdfPageObject<'a> {
 #[cfg(test)]
 mod tests {
     use crate::prelude::*;
-    use crate::utils::test::test_bind_to_pdfium;
 
     #[test]
     fn test_apply_matrix() -> Result<(), PdfiumError> {
-        let pdfium = test_bind_to_pdfium();
+        let pdfium = Pdfium::default();
 
         let mut document = pdfium.create_new_pdf()?;
 
@@ -1341,7 +1340,7 @@ mod tests {
 
     #[test]
     fn test_reset_matrix_to_identity() -> Result<(), PdfiumError> {
-        let pdfium = test_bind_to_pdfium();
+        let pdfium = Pdfium::default();
 
         let mut document = pdfium.create_new_pdf()?;
 
@@ -1386,7 +1385,7 @@ mod tests {
         // In pdfium-render versions 0.8.27 and earlier, this was not reliably the case.
         // See: https://github.com/ajrcarey/pdfium-render/issues/168
 
-        let pdfium = test_bind_to_pdfium();
+        let pdfium = Pdfium::default();
 
         let mut document = pdfium.create_new_pdf()?;
 

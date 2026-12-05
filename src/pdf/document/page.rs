@@ -994,6 +994,7 @@ impl<'a> PdfPage<'a> {
 
     /// Drops the page by calling `FPDF_ClosePage()`, freeing held memory. This will invalidate
     /// this page's `FPDF_PAGE` handle. The page index cache will be updated.
+    #[inline]
     fn drop_impl(&mut self) {
         if self.regeneration_strategy != PdfPageContentRegenerationStrategy::Manual
             && self.is_content_regeneration_required
@@ -1032,7 +1033,6 @@ unsafe impl<'a> Sync for PdfPage<'a> {}
 #[cfg(test)]
 mod tests {
     use crate::prelude::*;
-    use crate::utils::test::test_bind_to_pdfium;
     use image_025::{GenericImageView, ImageFormat};
 
     #[test]
@@ -1040,7 +1040,7 @@ mod tests {
         // Renders each page in the given test PDF file to a separate JPEG file
         // by re-using the same bitmap buffer for each render.
 
-        let pdfium = test_bind_to_pdfium();
+        let pdfium = Pdfium::default();
 
         let document = pdfium.load_pdf_from_file("./test/export-test.pdf", None)?;
 
@@ -1069,7 +1069,7 @@ mod tests {
         // Checks that downscaled dimensions are rounded correctly during page rendering.
         // See: https://github.com/ajrcarey/pdfium-render/pull/87
 
-        let pdfium = test_bind_to_pdfium();
+        let pdfium = Pdfium::default();
 
         let document = pdfium.load_pdf_from_file("./test/dimensions-test.pdf", None)?;
 

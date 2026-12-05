@@ -617,13 +617,12 @@ impl<'a> Iterator for PdfPagesIterator<'a> {
 #[cfg(test)]
 mod tests {
     use crate::prelude::*;
-    use crate::utils::test::test_bind_to_pdfium;
 
     #[test]
     fn test_page_size() -> Result<(), PdfiumError> {
         // Tests the dimensions of each page in a sample file.
 
-        let pdfium = test_bind_to_pdfium();
+        let pdfium = Pdfium::default();
 
         let document = pdfium.load_pdf_from_file("./test/page-sizes-test.pdf", None)?;
 
@@ -641,7 +640,7 @@ mod tests {
     fn test_page_sizes() -> Result<(), PdfiumError> {
         // Tests the dimensions of all pages in a sample file.
 
-        let pdfium = test_bind_to_pdfium();
+        let pdfium = Pdfium::default();
 
         let document = pdfium.load_pdf_from_file("./test/page-sizes-test.pdf", None)?;
 
@@ -684,7 +683,7 @@ mod tests {
         // Tests that copy_page_range_from_document() copies the expected
         // number of pages.
 
-        let pdfium = test_bind_to_pdfium();
+        let pdfium = Pdfium::default();
 
         let max_page_count = 200;
 
