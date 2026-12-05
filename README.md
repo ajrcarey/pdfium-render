@@ -72,7 +72,7 @@ Short, commented examples that demonstrate all the major Pdfium document handlin
 * Release 0.9.8: a new `PdfDate` type is introduced, with `From` and `Into` trait implementations for `chrono` and `jiff`. All date-related functionality will be rewritten terms of `PdfDate` instead of `chrono`-based types.
 * Release 0.9.9: the `From` and `Into` trait implementations on `PdfDate` for `chrono` are removed, along with the `chrono` dependency itself. The `dates` crate feature is added to the list of default features.
 
-The Minimum Supported Rust Version will bump to 1.70 as part of this migration.
+The Minimum Supported Rust Version will increase to 1.70 as part of this migration.
 </em>
 
 Release 0.9.7 increments the `pdfium_latest` feature to `pdfium_8179` to match new Pdfium release 8179 at <https://github.com/bblanchon/pdfium-binaries>, adds new `PdfSignature::encoding()` and `PdfSignature::byte_range()` functions to support digest calculations for digital signatures, and begins the process of migrating away from the `chrono` dependency to `jiff` in response to advisory <https://rustsec.org/advisories/RUSTSEC-2026-0543.html> by introducing a new optional `dates` crate feature and gating all date-related functionality behind the feature, thanks to an excellent contribution from <https://github.com/fjtrujy>.
@@ -250,7 +250,7 @@ Release 0.8.24 introduced new features to explicitly control the version of the 
 
 * `pdfium_future`: binds `PdfiumLibraryBindings` to the latest published Pdfium API at <https://pdfium.googlesource.com/pdfium/+/refs/heads/main/public>, irrespective of whether those changes have been built into a release at <https://github.com/bblanchon/pdfium-binaries/releases>. Useful for testing unreleased changes.
 * `pdfium_latest`: binds `PdfiumLibraryBindings` to the latest released build of Pdfium at <https://github.com/bblanchon/pdfium-binaries/releases> supported by `pdfium-render`. This is currently `pdfium_8125`.
-* `pdfium_8125`, `pdfium_7881`, `pdfium_7763`, `pdfium_7543`, `pdfium_7350`, `pdfium_7215`, `pdfium_7123`, `pdfium_6996` (but see note below), `pdfium_6721`, `pdfium_6666`, `pdfium_6611`, `pdfium_6569`, `pdfium_6555`, `pdfium_6490`, `pdfium_6406`, `pdfium_6337`, `pdfium_6295`, `pdfium_6259`, `pdfium_6164`, `pdfium_6124`, `pdfium_6110`, `pdfium_6084`, `pdfium_6043`, `pdfium_6015`, `pdfium_5961`: binds `PdfiumLibraryBindings` to the specified version of the Pdfium API.
+* `pdfium_8179`, `pdfium_8125`, `pdfium_7881`, `pdfium_7763`, `pdfium_7543`, `pdfium_7350`, `pdfium_7215`, `pdfium_7123`, `pdfium_6996` (but see note below), `pdfium_6721`, `pdfium_6666`, `pdfium_6611`, `pdfium_6569`, `pdfium_6555`, `pdfium_6490`, `pdfium_6406`, `pdfium_6337`, `pdfium_6295`, `pdfium_6259`, `pdfium_6164`, `pdfium_6124`, `pdfium_6110`, `pdfium_6084`, `pdfium_6043`, `pdfium_6015`, `pdfium_5961`: binds `PdfiumLibraryBindings` to the specified version of the Pdfium API.
 
 Note that Pdfium build 6996 contains a known bug affecting macOS systems. For more information and workarounds, see <https://github.com/ajrcarey/pdfium-render/issues/192>.
 
