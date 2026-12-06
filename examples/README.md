@@ -86,11 +86,13 @@ The following additional functions are provided during rendering:
 
 ### Interface changes in the `PdfFonts` struct
 
-The `PdfFonts::load_type1_from_file()` and `PdfFonts::load_true_type_from_file()` functions are not available when running in the browser. The following additional functions are provided:
+The `PdfFonts::load_type1_from_file()`, `PdfFonts::load_type2_from_file()`, and `PdfFonts::load_true_type_from_file()` functions are not available when running in the browser. The following additional functions are provided:
 
 * The `PdfFonts::load_type1_from_fetch()` function uses the browser's built-in `fetch()` API to download a URL over the network and load it as a Type 1 font.
+* The `PdfFonts::load_type2_from_fetch()` function uses the browser's built-in `fetch()` API to download a URL over the network and load it as a Type 2 font.
 * The `PdfFonts::load_true_type_from_fetch()` function uses the browser's built-in `fetch()` API to download a URL over the network and load it as a TrueType font.
 * The `PdfFonts::load_type1_from_blob()` function loads a Type 1 font from the byte data in a Javascript `Blob` or `File` object, including `File` objects returned from an `<input type="file">` element.
+* The `PdfFonts::load_type2_from_blob()` function loads a Type 2 font from the byte data in a Javascript `Blob` or `File` object, including `File` objects returned from an `<input type="file">` element.
 * The `PdfFonts::load_true_type_from_blob()` function loads a TrueType font from the byte data in a Javascript `Blob` or `File` object, including `File` objects returned from an `<input type="file">` element.
 
 ### Interface changes in the `PdfAttachments` struct

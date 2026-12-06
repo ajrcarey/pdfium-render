@@ -13,8 +13,8 @@
     <script>
         // The Rust sample code that accompanies this file can be found in wasm.rs.
 
-        // We export two functions from our Rust code via #[wasm_bindgen] declarations.
-        // We'll call these two functions below from Javascript - but first, we need to get
+        // We export three functions from our Rust code via #[wasm_bindgen] declarations.
+        // We'll call these three functions below from Javascript - but first, we need to get
         // the WASM modules for Pdfium and pdfium-render talking to each other.
 
         // First, we initialize Pdfium's Emscripten-wrapped WASM module. The exact way in which
@@ -110,9 +110,7 @@
                 // The third function opens the same document through a reader over its bytes,
                 // so Pdfium reads only the blocks it needs, and returns each page's width.
 
-                const bytes = new Uint8Array(await (await fetch(targetDocument)).arrayBuffer());
-
-                console.log("Page widths read through a reader:", get_page_widths_from_reader(bytes));
+                console.log("Page widths read through a reader:", get_page_widths_from_reader(targetBytes));
             });
         });
     </script>
