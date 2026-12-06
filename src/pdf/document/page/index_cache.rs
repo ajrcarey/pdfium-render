@@ -206,7 +206,7 @@ impl PdfPageIndexCache {
             self.documents_by_maximum_index.remove(&document);
         }
     }
-    
+
     #[inline]
     fn lock() -> MutexGuard<'static, PdfPageIndexCache> {
         PAGE_INDEX_CACHE.lock().unwrap()
