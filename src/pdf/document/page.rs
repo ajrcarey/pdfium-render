@@ -11,7 +11,7 @@ pub mod object;
 pub mod objects;
 pub mod render_config;
 pub mod size;
-pub mod structure_tree;
+pub mod structure;
 pub mod text;
 
 #[cfg(feature = "paragraph")]
@@ -38,7 +38,7 @@ use crate::pdf::document::page::objects::common::PdfPageObjectsCommon;
 use crate::pdf::document::page::objects::PdfPageObjects;
 use crate::pdf::document::page::render_config::{PdfPageRenderSettings, PdfRenderConfig};
 use crate::pdf::document::page::size::PdfPagePaperSize;
-use crate::pdf::document::page::structure_tree::PdfPageStructureTree;
+use crate::pdf::document::page::structure::tree::PdfPageStructureTree;
 use crate::pdf::document::page::text::PdfPageText;
 use crate::pdf::font::PdfFont;
 use crate::pdf::matrix::{PdfMatrix, PdfMatrixValue};

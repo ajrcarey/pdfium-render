@@ -80,7 +80,7 @@ impl<'a> PdfClipPath<'a> {
         index: PdfClipPathSegmentIndex,
     ) -> Result<PdfClipPathSegments<'a>, PdfiumError> {
         if index >= self.len() {
-            return Err(PdfiumError::PdfClipPathSegmentIndexOutOfBounds);
+            return Err(PdfiumError::ClipPathSegmentIndexOutOfBounds);
         }
 
         Ok(PdfClipPathSegments::from_pdfium(self.handle(), index))

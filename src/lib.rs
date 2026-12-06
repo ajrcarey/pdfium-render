@@ -176,7 +176,7 @@ pub mod prelude {
         pdf::document::page::objects::*,
         pdf::document::page::render_config::*,
         pdf::document::page::size::*,
-        pdf::document::page::structure_tree::*,
+        pdf::document::page::structure::*,
         pdf::document::page::text::char::*,
         pdf::document::page::text::chars::*,
         pdf::document::page::text::search::*,
