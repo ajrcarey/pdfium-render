@@ -69,17 +69,17 @@ Short, commented examples that demonstrate all the major Pdfium document handlin
 
 <em>Note: in response to advisory <https://rustsec.org/advisories/RUSTSEC-2026-0543>, `pdfium-render` is migrating away from the `chrono` dependency to `jiff`. This will take place in three steps:
 * Release 0.9.7: all date-related functionality is gated behind a new optional `dates` crate feature. The existing `chrono` dependency is only used if the consumer opts in to the `dates` feature.
-* Release 0.9.8: a new `PdfDate` type is introduced, with `From` and `Into` trait implementations for `chrono` and `jiff`. All date-related functionality will be rewritten terms of `PdfDate` instead of `chrono`-based types.
+* Release 0.9.8: a new `PdfDate` type is introduced, with `From` and `Into` trait implementations for `chrono` and `jiff`. All date-related functionality is rewritten terms of `PdfDate` instead of `chrono`-based types.
 * Release 0.9.9: the `From` and `Into` trait implementations on `PdfDate` for `chrono` are removed, along with the `chrono` dependency itself. The `dates` crate feature is added to the list of default features.
 
 The Minimum Supported Rust Version will increase to 1.70 as part of this migration.
 </em>
 
+Release 0.9.8 adds new `Pdfium::load_pdf_from_handle()` function for uplifting a raw `FPDF_DOCUMENT` handle into a `PdfDocument` instance, thanks to an excellent contribution from <https://github.com/kossoy>.
+
 Release 0.9.7 increments the `pdfium_latest` feature to `pdfium_8179` to match new Pdfium release 8179 at <https://github.com/bblanchon/pdfium-binaries>, adds new `PdfSignature::encoding()` and `PdfSignature::byte_range()` functions to support digest calculations for digital signatures, and begins the process of migrating away from the `chrono` dependency to `jiff` in response to advisory <https://rustsec.org/advisories/RUSTSEC-2026-0543.html> by introducing a new optional `dates` crate feature and gating all date-related functionality behind the feature, thanks to an excellent contribution from <https://github.com/fjtrujy>.
 
 Release 0.9.6 adds support for the `Pdfium::load_pdf_from_reader()` function to the WASM bindings implementation thanks to an excellent contribution from <https://github.com/rriski>, adds new `PdfFont::load_cid_type2_from_bytes()`, `PdfPageTextObject::set_charcodes()`, and `PdfPageTextObject::set_positions()` functions and a new <https://github.com/ajrcarey/pdfium-render/blob/master/examples/shaped_text.rs> example demonstrating how to use the new functions to customize text shaping and kerning thanks to an excellent contribution from <https://github.com/kateinoigakukun>, and adds the new `PdfPageTextChar::has_unicode_map_error()` function for retrieving the status of a Unicode character lookup thanks to an excellent contribution from <https://github.com/GitPusher99>.
-
-Release 0.9.5 increments the `pdfium_latest` feature to `pdfium_8125` to match new Pdfium release 8125 at <https://github.com/bblanchon/pdfium-binaries>, updates the handling of page metadata so that the document modification date is read from the `ModDate` key thanks to an excellent contribution from <https://github.com/AbdullahHouso>, corrects a potential overflow bug in `PdfiumLibraryBindings::FPDFBitmap_GetBuffer_as_slice()` thanks to an excellent investigation by <https://github.com/spdrman>, adds a new `PdfiumLibraryBindings::get_handle_from_form()` function to allow retrieving a low-level handle to a document form thanks to an excellent contribution from <https://github.com/AbdullahHouso>, corrects an edge case in the page index cache thanks to an excellent contribution from <https://github.com/spdrman>, and avoids eager loading of page structure trees in response to an excellent performance analysis by <https://github.com/sanjay920>.
 
 ## Binding to Pdfium
 
@@ -249,7 +249,7 @@ Projects that do not require page or page object rendering can disable these fea
 Release 0.8.24 introduced new features to explicitly control the version of the Pdfium API used by `pdfium-render`:
 
 * `pdfium_future`: binds `PdfiumLibraryBindings` to the latest published Pdfium API at <https://pdfium.googlesource.com/pdfium/+/refs/heads/main/public>, irrespective of whether those changes have been built into a release at <https://github.com/bblanchon/pdfium-binaries/releases>. Useful for testing unreleased changes.
-* `pdfium_latest`: binds `PdfiumLibraryBindings` to the latest released build of Pdfium at <https://github.com/bblanchon/pdfium-binaries/releases> supported by `pdfium-render`. This is currently `pdfium_8125`.
+* `pdfium_latest`: binds `PdfiumLibraryBindings` to the latest released build of Pdfium at <https://github.com/bblanchon/pdfium-binaries/releases> supported by `pdfium-render`. This is currently `pdfium_8179`.
 * `pdfium_8179`, `pdfium_8125`, `pdfium_7881`, `pdfium_7763`, `pdfium_7543`, `pdfium_7350`, `pdfium_7215`, `pdfium_7123`, `pdfium_6996` (but see note below), `pdfium_6721`, `pdfium_6666`, `pdfium_6611`, `pdfium_6569`, `pdfium_6555`, `pdfium_6490`, `pdfium_6406`, `pdfium_6337`, `pdfium_6295`, `pdfium_6259`, `pdfium_6164`, `pdfium_6124`, `pdfium_6110`, `pdfium_6084`, `pdfium_6043`, `pdfium_6015`, `pdfium_5961`: binds `PdfiumLibraryBindings` to the specified version of the Pdfium API.
 
 Note that Pdfium build 6996 contains a known bug affecting macOS systems. For more information and workarounds, see <https://github.com/ajrcarey/pdfium-render/issues/192>.

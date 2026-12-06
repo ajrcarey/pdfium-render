@@ -11,7 +11,6 @@ use crate::pdf::document::page::index_cache::PdfPageIndexCache;
 use crate::pdf::document::{PdfDocument, PdfDocumentVersion};
 use crate::pdf::font::provider::{PdfiumCustomFontProvider, PdfiumCustomFontProviderExt};
 use std::fmt::{Debug, Formatter};
-use std::ops::Deref;
 use std::pin::Pin;
 
 use once_cell::sync::OnceCell;
@@ -383,30 +382,6 @@ impl Pdfium {
         Err(PdfiumError::NoPlatformDefaultFontProvider)
     }
 
-    /// Takes ownership of a raw `FPDF_DOCUMENT` handle and wraps it in a [PdfDocument].
-    /// The returned document closes the handle when dropped.
-    ///
-    /// A null handle is treated as a failed load. Pass it immediately after the failed
-    /// Pdfium call so the returned error reflects that call.
-    ///
-    /// # Safety
-    ///
-    /// A non-null handle must refer to an open document created by the same initialized
-    /// Pdfium library instance used by this [Pdfium]. The caller must transfer exclusive
-    /// ownership of the handle and must not use it or close it after this call.
-    ///
-    /// The caller must keep any backing data, readers, and callbacks required by Pdfium
-    /// valid until the returned document is dropped. For example, a buffer passed to
-    /// `FPDF_LoadMemDocument64` must remain allocated and unchanged until then.
-    /// With the `thread_safe` feature, those resources must also support access from
-    /// any thread on which the returned document is used or dropped.
-    pub unsafe fn load_pdf_from_raw(
-        &self,
-        handle: FPDF_DOCUMENT,
-    ) -> Result<PdfDocument<'_>, PdfiumError> {
-        Self::pdfium_document_handle_to_result(handle, self.bindings())
-    }
-
     /// Attempts to open a [PdfDocument] from the given static byte buffer.
     ///
     /// If the document is password protected, the given password will be used to unlock it.
@@ -585,6 +560,30 @@ impl Pdfium {
         let bytes: Vec<u8> = u8_array.to_vec();
 
         self.load_pdf_from_byte_vec(bytes, password)
+    }
+
+    /// Takes ownership of a raw `FPDF_DOCUMENT` handle and wraps it in a [PdfDocument].
+    /// The returned document closes the handle when dropped.
+    ///
+    /// A null handle is treated as a failed load. Pass it immediately after the failed
+    /// Pdfium call so the returned error reflects that call.
+    ///
+    /// # Safety
+    ///
+    /// A non-null handle must refer to an open document created by the same initialized
+    /// Pdfium library instance used by this [Pdfium]. The caller must transfer exclusive
+    /// ownership of the handle and must not use it or close it after this call.
+    ///
+    /// The caller must keep any backing data, readers, and callbacks required by Pdfium
+    /// valid until the returned document is dropped. For example, a buffer passed to
+    /// `FPDF_LoadMemDocument64` must remain allocated and unchanged until then.
+    /// With the `thread_safe` feature, those resources must also support access from
+    /// any thread on which the returned document is used or dropped.
+    pub unsafe fn load_pdf_from_handle(
+        &self,
+        handle: FPDF_DOCUMENT,
+    ) -> Result<PdfDocument<'_>, PdfiumError> {
+        Self::pdfium_document_handle_to_result(handle, self.bindings())
     }
 
     /// Creates a new, empty [PdfDocument] in memory.

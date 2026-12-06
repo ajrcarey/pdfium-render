@@ -210,6 +210,6 @@ jobs:
     - name: Check backward compatibility with pdfium_7881 and WASM bindings
       run: bash .github/scripts/wasm_api_compat_test.sh pdfium_7881
     - name: Check backward compatibility with pdfium_8125 and WASM bindings
-      run: bash .github/scripts/wasm_api_compat_test.sh pdfium_8179
-    - name: Check backward compatibility with pdfium_8125 and WASM bindings
+      run: bash .github/scripts/wasm_api_compat_test.sh pdfium_8125
+    - name: Check backward compatibility with pdfium_8179 and WASM bindings
       run: bash .github/scripts/wasm_api_compat_test.sh pdfium_8179
