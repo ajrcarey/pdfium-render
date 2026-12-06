@@ -2,21 +2,31 @@
 //! in a [PdfBookmarks] collection.
 
 use crate::bindgen::{FPDF_BOOKMARK, FPDF_DOCUMENT};
+use crate::error::PdfiumError;
 use crate::pdf::action::PdfAction;
+use crate::pdf::color::PdfColor;
 use crate::pdf::destination::PdfDestination;
 use crate::pdf::document::bookmarks::PdfBookmarksIterator;
 use crate::pdfium::PdfiumLibraryBindingsAccessor;
 use crate::utils::mem::create_byte_buffer;
 use crate::utils::utf16le::get_string_from_pdfium_utf16le_bytes;
+use bitflags::bitflags;
 use std::hash::{Hash, Hasher};
 use std::marker::PhantomData;
-use std::os::raw::c_void;
+use std::os::raw::{c_float, c_void};
 
 #[cfg(doc)]
 use {
     crate::pdf::action::PdfActionType, crate::pdf::document::bookmarks::PdfBookmarks,
     crate::pdf::document::PdfDocument,
 };
+
+bitflags! {
+    pub(crate) struct FpdfBookmarkStyleFlags: u32 {
+        const ITALIC_BIT_1 =  0b00000000000000000000000000000001;
+        const BOLD_BIT_2 =    0b00000000000000000000000000000010;
+    }
+}
 
 /// A single bookmark in a [PdfBookmarks] collection.
 #[derive(Clone)]
@@ -157,6 +167,68 @@ impl<'a> PdfBookmark<'a> {
         } else {
             Some(PdfDestination::from_pdfium(self.document_handle(), handle))
         }
+    }
+
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
+    /// Returns the color of this [PdfBookmark].
+    pub fn color(&self) -> Result<PdfColor, PdfiumError> {
+        let mut r: c_float = 0.0;
+        let mut g: c_float = 0.0;
+        let mut b: c_float = 0.0;
+
+        if self.bindings().is_true(unsafe {
+            self.bindings()
+                .FPDFBookmark_GetColor(self.bookmark_handle(), &mut r, &mut g, &mut b)
+        }) {
+            Ok(PdfColor::new(
+                (255.0 * r).clamp(0.0, 255.0) as u8,
+                (255.0 * g).clamp(0.0, 255.0) as u8,
+                (255.0 * b).clamp(0.0, 255.0) as u8,
+                255,
+            ))
+        } else {
+            Err(PdfiumError::NoColorDefinedForBookmark)
+        }
+    }
+
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
+    /// Returns the raw bookmark style bitflags for the containing [PdfBookmark].
+    #[inline]
+    fn get_style_bits(&self) -> FpdfBookmarkStyleFlags {
+        FpdfBookmarkStyleFlags::from_bits_truncate(unsafe {
+            self.bindings()
+                .FPDFBookmark_GetStyle(self.bookmark_handle())
+        } as u32)
+    }
+
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
+    /// Returns `true` if the text style of this [PdfBookmark] is italic.
+    pub fn is_italic(&self) -> bool {
+        self.get_style_bits()
+            .contains(FpdfBookmarkStyleFlags::ITALIC_BIT_1)
+    }
+
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
+    /// Returns `true` if the text style of this [PdfBookmark] is bold.
+    pub fn is_bold(&self) -> bool {
+        self.get_style_bits()
+            .contains(FpdfBookmarkStyleFlags::BOLD_BIT_2)
     }
 
     /// Returns this [PdfBookmark] object's direct parent, if available.

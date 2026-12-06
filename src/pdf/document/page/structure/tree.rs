@@ -1,4 +1,4 @@
-//! Defines the [PdfStructureTree] struct, the root element of a tree of elements that
+//! Defines the [PdfPageStructureTree] struct, the root element of a tree of elements that
 //! together describe the logical hierarchy of a single [PdfPage].
 
 use crate::bindgen::{FPDF_PAGE, FPDF_STRUCTTREE};
@@ -100,7 +100,7 @@ impl<'a> PdfPageStructureTree<'a> {
         }
     }
 
-    /// Returns an iterator over all the elements in this [PdfPageStructureTree] collection.
+    /// Returns an iterator over all the elements in this [PdfPageStructureTree].
     #[inline]
     pub fn iter(&self) -> PdfPageStructureTreeIterator<'_> {
         PdfPageStructureTreeIterator::new(self)

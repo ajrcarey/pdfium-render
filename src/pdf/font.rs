@@ -201,7 +201,7 @@ impl<'a> PdfFont<'a> {
 
         let buffer_length = unsafe {
             self.bindings()
-                .FPDFFont_GetBaseFontName(self.handle, std::ptr::null_mut(), 0)
+                .FPDFFont_GetBaseFontName(self.handle(), std::ptr::null_mut(), 0)
         };
 
         if buffer_length == 0 {
@@ -214,7 +214,7 @@ impl<'a> PdfFont<'a> {
 
         let result = unsafe {
             self.bindings().FPDFFont_GetBaseFontName(
-                self.handle,
+                self.handle(),
                 buffer.as_mut_ptr() as *mut c_char,
                 buffer_length,
             )
@@ -257,7 +257,7 @@ impl<'a> PdfFont<'a> {
         ))]
         let buffer_length = unsafe {
             self.bindings()
-                .FPDFFont_GetFamilyName(self.handle, std::ptr::null_mut(), 0)
+                .FPDFFont_GetFamilyName(self.handle(), std::ptr::null_mut(), 0)
         };
 
         #[cfg(any(
@@ -278,7 +278,7 @@ impl<'a> PdfFont<'a> {
         ))]
         let buffer_length = unsafe {
             self.bindings()
-                .FPDFFont_GetFontName(self.handle, std::ptr::null_mut(), 0)
+                .FPDFFont_GetFontName(self.handle(), std::ptr::null_mut(), 0)
         };
 
         if buffer_length == 0 {
@@ -349,7 +349,7 @@ impl<'a> PdfFont<'a> {
     ///
     /// Pdfium may not reliably return the correct value of this property for built-in fonts.
     pub fn weight(&self) -> Result<PdfFontWeight, PdfiumError> {
-        PdfFontWeight::from_pdfium(unsafe { self.bindings().FPDFFont_GetWeight(self.handle) })
+        PdfFontWeight::from_pdfium(unsafe { self.bindings().FPDFFont_GetWeight(self.handle()) })
             .ok_or(PdfiumError::PdfiumLibraryInternalError(
                 PdfiumInternalError::Unknown,
             ))
@@ -366,7 +366,7 @@ impl<'a> PdfFont<'a> {
 
         if self.bindings().is_true(unsafe {
             self.bindings()
-                .FPDFFont_GetItalicAngle(self.handle, &mut angle)
+                .FPDFFont_GetItalicAngle(self.handle(), &mut angle)
         }) {
             Ok(angle)
         } else {
@@ -384,7 +384,7 @@ impl<'a> PdfFont<'a> {
 
         if self.bindings().is_true(unsafe {
             self.bindings()
-                .FPDFFont_GetAscent(self.handle, font_size.value, &mut ascent)
+                .FPDFFont_GetAscent(self.handle(), font_size.value, &mut ascent)
         }) {
             Ok(PdfPoints::new(ascent))
         } else {
@@ -402,7 +402,7 @@ impl<'a> PdfFont<'a> {
 
         if self.bindings().is_true(unsafe {
             self.bindings()
-                .FPDFFont_GetDescent(self.handle, font_size.value, &mut descent)
+                .FPDFFont_GetDescent(self.handle(), font_size.value, &mut descent)
         }) {
             Ok(PdfPoints::new(descent))
         } else {
@@ -416,7 +416,7 @@ impl<'a> PdfFont<'a> {
     #[inline]
     fn get_flags_bits(&self) -> FpdfFontDescriptorFlags {
         FpdfFontDescriptorFlags::from_bits_truncate(unsafe {
-            self.bindings().FPDFFont_GetFlags(self.handle)
+            self.bindings().FPDFFont_GetFlags(self.handle())
         } as u32)
     }
 
@@ -554,7 +554,7 @@ impl<'a> PdfFont<'a> {
 
     /// Returns `true` if the data for this [PdfFont] is embedded in the containing [PdfDocument].
     pub fn is_embedded(&self) -> Result<bool, PdfiumError> {
-        let result = unsafe { self.bindings().FPDFFont_GetIsEmbedded(self.handle) };
+        let result = unsafe { self.bindings().FPDFFont_GetIsEmbedded(self.handle()) };
 
         match result {
             1 => Ok(true),
@@ -583,7 +583,7 @@ impl<'a> PdfFont<'a> {
 
         if self.bindings().is_true(unsafe {
             self.bindings().FPDFFont_GetFontData(
-                self.handle,
+                self.handle(),
                 std::ptr::null_mut(),
                 0,
                 &mut out_buflen,
@@ -597,7 +597,7 @@ impl<'a> PdfFont<'a> {
 
             let result = unsafe {
                 self.bindings().FPDFFont_GetFontData(
-                    self.handle,
+                    self.handle(),
                     buffer.as_mut_ptr(),
                     buffer_length,
                     &mut out_buflen,
@@ -645,7 +645,7 @@ impl<'a> Drop for PdfFont<'a> {
 
         if self.is_font_memory_loaded {
             unsafe {
-                self.bindings().FPDFFont_Close(self.handle);
+                self.bindings().FPDFFont_Close(self.handle());
             }
         }
     }

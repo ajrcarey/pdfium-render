@@ -1,6 +1,11 @@
-use std::marker::PhantomData;
+//! Defines the [PdfPageStructureElement] struct, a single element within a tree of elements
+//! that together describe the logical hierarchy of a single [PdfPage].
 
 use crate::{bindgen::FPDF_STRUCTELEMENT, pdfium::PdfiumLibraryBindingsAccessor};
+use std::marker::PhantomData;
+
+#[cfg(doc)]
+use crate::pdf::document::page::PdfPage;
 
 pub struct PdfPageStructureElement<'a> {
     handle: FPDF_STRUCTELEMENT,

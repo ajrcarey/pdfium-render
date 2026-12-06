@@ -136,6 +136,10 @@ pub enum PdfiumError {
     InvalidFontSize,
     NoLanguageSetInDocumentCatalog,
 
+    /// No color components were defined for the given bookmark, or at least one
+    /// of the defined red, green, or blue components were out of the permitted range.
+    NoColorDefinedForBookmark,
+
     /// Pdfium does not safely support moving page object ownership from one document to another.
     CannotMoveObjectAcrossDocuments,
 
