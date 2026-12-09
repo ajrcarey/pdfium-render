@@ -11,16 +11,13 @@ use std::time::{Duration, UNIX_EPOCH};
 ///
 /// * [std::time::SystemTime]
 /// * `jiff::Timestamp`
-/// * `chrono::DateTime`, when the `chrono` crate feature is enabled. This conversion exists to
-///   ease migration away from `chrono` and will be removed in a future release; after that,
-///   convert with `SystemTime::from(date_time)`.
 ///
-/// Other date and time types, such as `time::OffsetDateTime`, can be converted through
-/// [std::time::SystemTime].
+/// Other date and time types, such as `chrono::DateTime` and `time::OffsetDateTime`, can be
+/// converted through [std::time::SystemTime], for example `SystemTime::from(date_time)`.
 ///
 /// A [PdfDate] is always an instant in UTC; it carries no time zone. Converting a [PdfDate] to a
-/// `jiff::Timestamp` or a `chrono::DateTime` saturates: an instant outside the range the target
-/// type can hold becomes that type's earliest or latest value.
+/// `jiff::Timestamp` saturates: an instant outside the range a `jiff::Timestamp` can hold becomes
+/// its earliest or latest value.
 #[derive(Debug, Copy, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct PdfDate(pub(crate) SystemTime);
 
@@ -70,52 +67,6 @@ impl From<PdfDate> for jiff::Timestamp {
             jiff::Timestamp::MIN
         } else {
             jiff::Timestamp::MAX
-        })
-    }
-}
-
-/// Allows a `chrono::DateTime` to be passed directly to functions accepting a date. This
-/// conversion is provided by the `chrono` crate feature, which exists to ease migration away
-/// from `chrono` and will be removed in a future release.
-#[cfg(feature = "chrono")]
-impl<Tz: chrono::TimeZone> From<chrono::DateTime<Tz>> for PdfDate {
-    #[inline]
-    fn from(date_time: chrono::DateTime<Tz>) -> Self {
-        PdfDate(SystemTime::from(date_time))
-    }
-}
-
-/// Converts a [PdfDate] to a `chrono::DateTime<Utc>`, saturating at the earliest or latest
-/// value chrono can hold. This conversion is provided by the `chrono` crate feature, which
-/// exists to ease migration away from `chrono` and will be removed in a future release.
-#[cfg(feature = "chrono")]
-impl From<PdfDate> for chrono::DateTime<chrono::Utc> {
-    fn from(date: PdfDate) -> Self {
-        use std::time::UNIX_EPOCH;
-
-        let date_time = match date.0.duration_since(UNIX_EPOCH) {
-            Ok(after) => i64::try_from(after.as_secs()).ok().and_then(|seconds| {
-                chrono::DateTime::from_timestamp(seconds, after.subsec_nanos())
-            }),
-            Err(before) => {
-                let before = before.duration();
-
-                // Round down to whole seconds so the nanosecond part stays positive.
-                let (seconds, nanos) = match before.subsec_nanos() {
-                    0 => (before.as_secs(), 0),
-                    nanos => (before.as_secs().saturating_add(1), 1_000_000_000 - nanos),
-                };
-
-                i64::try_from(seconds)
-                    .ok()
-                    .and_then(|seconds| chrono::DateTime::from_timestamp(-seconds, nanos))
-            }
-        };
-
-        date_time.unwrap_or(if date.0 < UNIX_EPOCH {
-            chrono::DateTime::<chrono::Utc>::MIN_UTC
-        } else {
-            chrono::DateTime::<chrono::Utc>::MAX_UTC
         })
     }
 }
@@ -174,40 +125,5 @@ mod tests {
                 jiff::Timestamp::MIN
             );
         }
-    }
-
-    #[cfg(feature = "chrono")]
-    #[test]
-    fn test_chrono_date_time_converts_to_pdf_date() {
-        use chrono::{TimeZone, Utc};
-
-        let date_time = Utc.with_ymd_and_hms(1998, 12, 23, 19, 52, 0).unwrap();
-
-        assert_eq!(
-            PdfDate::from(date_time),
-            PdfDate::from(UNIX_EPOCH + Duration::from_secs(914_442_720))
-        );
-    }
-
-    #[cfg(feature = "chrono")]
-    #[test]
-    fn test_pdf_date_converts_to_chrono_date_time() {
-        use chrono::{DateTime, TimeZone, Utc};
-
-        let date_time = Utc.with_ymd_and_hms(1998, 12, 23, 19, 52, 0).unwrap()
-            + chrono::Duration::nanoseconds(123_456_789);
-
-        assert_eq!(DateTime::<Utc>::from(PdfDate::from(date_time)), date_time);
-
-        let before_epoch = DateTime::from_timestamp(-2, 750_000_000).unwrap();
-
-        assert_eq!(
-            DateTime::<Utc>::from(PdfDate::from(before_epoch)),
-            before_epoch
-        );
-
-        let far_future = PdfDate::from(UNIX_EPOCH + Duration::from_secs(1 << 50));
-
-        assert_eq!(DateTime::<Utc>::from(far_future), DateTime::<Utc>::MAX_UTC);
     }
 }

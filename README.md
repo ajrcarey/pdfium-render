@@ -225,8 +225,7 @@ An example of safely using `pdfium-render` as part of a multi-threaded parallel 
 This crate provides the following optional features:
 
 * `bindings`: uses `cbindgen` to generate Rust bindings to the Pdfium functions defined in the `include/*.h` files each time `cargo build` is run. If `cbindgen` or any of its dependencies are not available then the build will fail.
-* `dates`: includes annotation date-setting functions and automatic modification timestamps. Backed by the `chrono` dependency in crate release 0.9.7 and by `jiff` in release 0.9.8 onwards in response to advisory <https://rustsec.org/advisories/RUSTSEC-2026-0543>.
-* `chrono`: enables the `dates` feature and adds `From` conversions between `PdfDate` and `chrono::DateTime`, so that existing code passing a `chrono::DateTime` to the annotation date-setting functions keeps compiling. A temporary migration aid, to be removed in release 0.9.9.
+* `dates`: includes `PdfDate`, the annotation date-setting functions, and automatic modification timestamps. Backed by the `chrono` dependency in crate release 0.9.7 and by `jiff` in release 0.9.8 onwards in response to advisory <https://rustsec.org/advisories/RUSTSEC-2026-0543>. Enabled by default from release 0.9.9 onwards.
 * `console_log`: when compiling to WASM, instructs `pdfium-render` to initialize `console_log`-based logging to the browser console. This can be used if you do not initialize `console_log` in your application. See <https://github.com/ajrcarey/pdfium-render/tree/master/examples/README.md> for more details.
 * `libstdc++`: links against the GNU C++ standard library when compiling. Requires the `static` feature. See the "Static linking" section above.
 * `libc++`: links against the LLVM C++ standard library when compiling. Requires the `static` feature. See the "Static linking" section above.
@@ -265,7 +264,7 @@ A small number of functions in the Pdfium API are gated behind compile-time flag
 
 #### Default features
 
-The `pdfium_latest`, `image_latest`, and `thread_safe` features are enabled by default. All other features are disabled by default.
+The `pdfium_latest`, `image_latest`, `thread_safe`, and `dates` features are enabled by default. All other features are disabled by default.
 
 ## Minimum supported Rust version
 
@@ -316,6 +315,7 @@ Simultaneously using both the high-level interface provided by `pdfium-render` a
 
 ## Version history
 
+* 0.9.9: completes the migration away from the `chrono` dependency in response to advisory <https://rustsec.org/advisories/RUSTSEC-2026-0543.html>: removes the temporary `chrono` crate feature, its `From` conversions between `PdfDate` and `chrono::DateTime`, and the `chrono` dependency itself (convert a `chrono::DateTime` with `SystemTime::from(date_time)` instead); adds the `dates` crate feature to the list of default features (consumers using `default-features = false` must still enable `dates` explicitly).
 * *0.9.8: adds new `Pdfium::load_pdf_from_handle()` function for uplifting a raw `FPDF_DOCUMENT` handle into a `PdfDocument` instance, thanks to an excellent contribution from <https://github.com/kossoy>; continues the process of migrating away from the `chrono` dependency to `jiff` in response to advisory <https://rustsec.org/advisories/RUSTSEC-2026-0543.html> by introducing a new `PdfDate` struct and adding `From` trait implementations for both `chrono` and `jiff`, thanks to an excellent contribution from <https://github.com/fjtrujy>.
 * 0.9.7: adds a new, optional `dates` crate feature that gates all date-related functionality: `PdfPageAnnotationCommon::set_creation_date()`, `PdfPageAnnotationCommon::set_modification_date()`, and the automatic annotation and form field modification timestamps. **Breaking change for consumers of these functions: the feature is not enabled by default, so enable `dates` in your `Cargo.toml` to keep the current behaviour.** The `chrono` dependency is now only pulled in by this feature, in preparation for replacing `chrono` (flagged as unmaintained by RUSTSEC-2026-0543) in a future release.
 * 0.9.6: adds support for the `Pdfium::load_pdf_from_reader()` function to the WASM bindings implementation, thanks to an excellent contribution from <https://github.com/rriski>; adds new `PdfFont::load_cid_type2_from_bytes()`, `PdfPageTextObject::set_charcodes()`, and `PdfPageTextObject::set_positions()` functions, and a new <https://github.com/ajrcarey/pdfium-render/blob/master/examples/shaped_text.rs> example demonstrating how to use the new functions to customize text shaping and kerning, thanks to an excellent contribution from <https://github.com/kateinoigakukun>; adds the new `PdfPageTextChar::has_unicode_map_error()` function for retrieving the status of a Unicode character lookup, thanks to an excellent contribution from <https://github.com/GitPusher99>.
