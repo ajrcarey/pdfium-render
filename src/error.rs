@@ -134,6 +134,7 @@ pub enum PdfiumError {
     NoAttachmentPointsInPageAnnotation,
     CoordinateConversionFunctionIndicatedError,
     InvalidFontSize,
+    InvalidOrMissingTilingPattern,
     NoLanguageSetInDocumentCatalog,
 
     /// No color components were defined for the given bookmark, or at least one

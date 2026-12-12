@@ -283,13 +283,6 @@ impl Pdfium {
         }
     }
 
-    #[cfg(not(feature = "thread_safe"))]
-    fn init(bindings: &dyn PdfiumLibraryBindings) {
-        unsafe {
-            bindings.FPDF_InitLibrary();
-        }
-    }
-
     /// Creates a new [Pdfium] instance from the given external Pdfium library bindings,
     /// using the custom library configuration in the given [PdfiumLibraryConfig].
     #[inline]

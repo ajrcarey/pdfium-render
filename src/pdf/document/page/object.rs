@@ -19,6 +19,7 @@ use crate::bindgen::{
 };
 use crate::bindings::PdfiumLibraryBindings;
 use crate::error::PdfiumError;
+use crate::pdf::bitmap::PdfBitmap;
 use crate::pdf::color::PdfColor;
 use crate::pdf::document::page::annotation::objects::PdfPageAnnotationObjects;
 use crate::pdf::document::page::annotation::private::internal::PdfPageAnnotationPrivate;
@@ -32,6 +33,7 @@ use crate::pdf::document::page::object::unsupported::PdfPageUnsupportedObject;
 use crate::pdf::document::page::object::x_object_form::PdfPageXObjectFormObject;
 use crate::pdf::document::page::objects::PdfPageObjects;
 use crate::pdf::document::page::{PdfPage, PdfPageObjectOwnership};
+use crate::pdf::document::PdfDocument;
 use crate::pdf::matrix::{PdfMatrix, PdfMatrixValue};
 use crate::pdf::path::clip_path::PdfClipPath;
 use crate::pdf::points::PdfPoints;
@@ -730,6 +732,15 @@ pub trait PdfPageObjectCommon<'a> {
     /// Sets the color of any filled paths in this [PdfPageObject].
     fn set_fill_color(&mut self, fill_color: PdfColor) -> Result<(), PdfiumError>;
 
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
+    /// Returns the pattern of any filled paths in this [PdfPageObject]. The pattern is
+    /// retrieved from the given [PdfDocument], which must contain this object.
+    fn fill_pattern(&self, document: &PdfDocument<'_>) -> Result<PdfBitmap<'_>, PdfiumError>;
+
     /// Returns the color of any stroked paths in this [PdfPageObject].
     fn stroke_color(&self) -> Result<PdfColor, PdfiumError>;
 
@@ -752,6 +763,15 @@ pub trait PdfPageObjectCommon<'a> {
     /// Even if this object's path is set with a visible color and a non-zero stroke width,
     /// the object's stroke mode must be set in order for strokes to actually be visible.
     fn set_stroke_width(&mut self, stroke_width: PdfPoints) -> Result<(), PdfiumError>;
+
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
+    /// Returns the pattern of any stroked lines in this [PdfPageObject]. The pattern is
+    /// retrieved from the given [PdfDocument], which must contain this object.
+    fn stroke_pattern(&self, document: &PdfDocument<'_>) -> Result<PdfBitmap<'_>, PdfiumError>;
 
     /// Returns the line join style that will be used when painting stroked path segments
     /// in this [PdfPageObject].
@@ -942,6 +962,25 @@ where
         }
     }
 
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
+    #[inline]
+    fn fill_pattern(&self, document: &PdfDocument<'_>) -> Result<PdfBitmap<'_>, PdfiumError> {
+        let handle = unsafe {
+            self.bindings()
+                .FPDFPageObj_GetRenderedFillPattern(document.handle(), self.object_handle())
+        };
+
+        if handle.is_null() {
+            Err(PdfiumError::InvalidOrMissingTilingPattern)
+        } else {
+            Ok(PdfBitmap::from_pdfium(handle))
+        }
+    }
+
     #[inline]
     fn stroke_color(&self) -> Result<PdfColor, PdfiumError> {
         let mut r = 0;
@@ -1013,6 +1052,25 @@ where
             Ok(())
         } else {
             Err(PdfiumError::PdfiumFunctionReturnValueIndicatedFailure)
+        }
+    }
+
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
+    #[inline]
+    fn stroke_pattern(&self, document: &PdfDocument<'_>) -> Result<PdfBitmap<'_>, PdfiumError> {
+        let handle = unsafe {
+            self.bindings()
+                .FPDFPageObj_GetRenderedStrokePattern(document.handle(), self.object_handle())
+        };
+
+        if handle.is_null() {
+            Err(PdfiumError::InvalidOrMissingTilingPattern)
+        } else {
+            Ok(PdfBitmap::from_pdfium(handle))
         }
     }
 
