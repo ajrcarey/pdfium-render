@@ -17,9 +17,11 @@ use crate::bindgen::{
     FPDF_ANNOTATION, FPDF_FORMFIELD_CHECKBOX, FPDF_FORMFIELD_COMBOBOX, FPDF_FORMFIELD_LISTBOX,
     FPDF_FORMFIELD_PUSHBUTTON, FPDF_FORMFIELD_RADIOBUTTON, FPDF_FORMFIELD_SIGNATURE,
     FPDF_FORMFIELD_TEXTFIELD, FPDF_FORMFIELD_UNKNOWN, FPDF_FORMHANDLE,
+    FPDF_TEXT_DIRECTION_FPDF_TEXTDIR_AUTO, FPDF_TEXT_DIRECTION_FPDF_TEXTDIR_LTR,
+    FPDF_TEXT_DIRECTION_FPDF_TEXTDIR_RTL, FPDF_TEXT_DIRECTION_FPDF_TEXTDIR_UNKNOWN,
 };
 use crate::bindings::PdfiumLibraryBindings;
-use crate::error::PdfiumError;
+use crate::error::{PdfiumError, PdfiumInternalError};
 use crate::pdf::appearance_mode::PdfAppearanceMode;
 use crate::pdf::document::page::field::button::PdfFormPushButtonField;
 use crate::pdf::document::page::field::checkbox::PdfFormCheckboxField;
@@ -35,8 +37,59 @@ use crate::pdf::document::page::field::unknown::PdfFormUnknownField;
 use crate::pdfium::PdfiumLibraryBindingsAccessor;
 use std::os::raw::c_int;
 
+#[cfg(any(
+    feature = "pdfium_future",
+    feature = "pdfium_8179",
+    feature = "pdfium_8125",
+))]
+use std::os::raw::c_uint;
+
 #[cfg(doc)]
 use crate::pdf::document::form::PdfForm;
+
+#[cfg(any(
+    feature = "pdfium_future",
+    feature = "pdfium_8179",
+    feature = "pdfium_8125",
+))]
+/// The direction of text within a single interactive form field in a [PdfForm].
+#[derive(Debug, Copy, Clone, PartialOrd, PartialEq)]
+pub enum PdfFormFieldTextDirection {
+    Unknown,
+    LeftToRight,
+    RightToLeft,
+
+    /// The text direction is automatically determined by the Unicode Bidi Algorithm.
+    Bidi,
+}
+
+#[cfg(any(
+    feature = "pdfium_future",
+    feature = "pdfium_8179",
+    feature = "pdfium_8125",
+))]
+impl PdfFormFieldTextDirection {
+    #[inline]
+    pub(crate) fn from_pdfium(value: c_uint) -> PdfFormFieldTextDirection {
+        match value {
+            FPDF_TEXT_DIRECTION_FPDF_TEXTDIR_UNKNOWN => PdfFormFieldTextDirection::Unknown,
+            FPDF_TEXT_DIRECTION_FPDF_TEXTDIR_AUTO => PdfFormFieldTextDirection::Bidi,
+            FPDF_TEXT_DIRECTION_FPDF_TEXTDIR_LTR => PdfFormFieldTextDirection::LeftToRight,
+            FPDF_TEXT_DIRECTION_FPDF_TEXTDIR_RTL => PdfFormFieldTextDirection::RightToLeft,
+            _ => PdfFormFieldTextDirection::Unknown,
+        }
+    }
+
+    #[inline]
+    pub(crate) fn as_pdfium(&self) -> c_uint {
+        match self {
+            PdfFormFieldTextDirection::Bidi => FPDF_TEXT_DIRECTION_FPDF_TEXTDIR_AUTO,
+            PdfFormFieldTextDirection::LeftToRight => FPDF_TEXT_DIRECTION_FPDF_TEXTDIR_LTR,
+            PdfFormFieldTextDirection::RightToLeft => FPDF_TEXT_DIRECTION_FPDF_TEXTDIR_RTL,
+            _ => FPDF_TEXT_DIRECTION_FPDF_TEXTDIR_UNKNOWN,
+        }
+    }
+}
 
 /// The widget display type of a single interactive form field in a [PdfForm].
 #[derive(Debug, Copy, Clone, PartialOrd, PartialEq)]
@@ -55,7 +108,6 @@ pub enum PdfFormFieldType {
 
 impl PdfFormFieldType {
     #[inline]
-    #[allow(dead_code)]
     pub(crate) fn from_pdfium(value: c_int) -> Result<PdfFormFieldType, PdfiumError> {
         match value as u32 {
             FPDF_FORMFIELD_UNKNOWN => Ok(PdfFormFieldType::Unknown),
@@ -360,6 +412,22 @@ pub trait PdfFormFieldCommon {
     /// For more information on "submit form" actions, refer to Section 8.6.4 of
     /// The PDF Reference Manual, version 1.7, starting on page 702.
     fn set_is_exported_on_submit(&mut self, is_exported: bool) -> Result<(), PdfiumError>;
+
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125",
+    ))]
+    /// Returns the text direction of this [PdfFormField].
+    fn text_direction(&self) -> PdfFormFieldTextDirection;
+
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125",
+    ))]
+    /// Sets the text direction of this [PdfFormField].
+    fn set_text_direction(&self, direction: PdfFormFieldTextDirection) -> Result<(), PdfiumError>;
 }
 
 // Blanket implementation for all PdfFormFieldCommon types.
@@ -438,6 +506,41 @@ where
     #[inline]
     fn set_is_exported_on_submit(&mut self, is_exported: bool) -> Result<(), PdfiumError> {
         self.update_one_flag_impl(PdfFormFieldFlags::NoExport, !is_exported)
+    }
+
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125",
+    ))]
+    #[inline]
+    fn text_direction(&self) -> PdfFormFieldTextDirection {
+        PdfFormFieldTextDirection::from_pdfium(unsafe {
+            self.bindings()
+                .FORM_GetTextDirection(self.form_handle(), self.annotation_handle())
+        })
+    }
+
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125",
+    ))]
+    #[inline]
+    fn set_text_direction(&self, direction: PdfFormFieldTextDirection) -> Result<(), PdfiumError> {
+        if self.bindings().is_true(unsafe {
+            self.bindings().FORM_SetTextDirection(
+                self.form_handle(),
+                self.annotation_handle(),
+                direction.as_pdfium(),
+            )
+        }) {
+            Ok(())
+        } else {
+            Err(PdfiumError::PdfiumLibraryInternalError(
+                PdfiumInternalError::Unknown,
+            ))
+        }
     }
 }
 
