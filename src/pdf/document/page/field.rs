@@ -17,8 +17,6 @@ use crate::bindgen::{
     FPDF_ANNOTATION, FPDF_FORMFIELD_CHECKBOX, FPDF_FORMFIELD_COMBOBOX, FPDF_FORMFIELD_LISTBOX,
     FPDF_FORMFIELD_PUSHBUTTON, FPDF_FORMFIELD_RADIOBUTTON, FPDF_FORMFIELD_SIGNATURE,
     FPDF_FORMFIELD_TEXTFIELD, FPDF_FORMFIELD_UNKNOWN, FPDF_FORMHANDLE,
-    FPDF_TEXT_DIRECTION_FPDF_TEXTDIR_AUTO, FPDF_TEXT_DIRECTION_FPDF_TEXTDIR_LTR,
-    FPDF_TEXT_DIRECTION_FPDF_TEXTDIR_RTL, FPDF_TEXT_DIRECTION_FPDF_TEXTDIR_UNKNOWN,
 };
 use crate::bindings::PdfiumLibraryBindings;
 use crate::error::{PdfiumError, PdfiumInternalError};
@@ -36,6 +34,16 @@ use crate::pdf::document::page::field::text::PdfFormTextField;
 use crate::pdf::document::page::field::unknown::PdfFormUnknownField;
 use crate::pdfium::PdfiumLibraryBindingsAccessor;
 use std::os::raw::c_int;
+
+#[cfg(any(
+    feature = "pdfium_future",
+    feature = "pdfium_8179",
+    feature = "pdfium_8125",
+))]
+use crate::bindgen::{
+    FPDF_TEXT_DIRECTION_FPDF_TEXTDIR_AUTO, FPDF_TEXT_DIRECTION_FPDF_TEXTDIR_LTR,
+    FPDF_TEXT_DIRECTION_FPDF_TEXTDIR_RTL, FPDF_TEXT_DIRECTION_FPDF_TEXTDIR_UNKNOWN,
+};
 
 #[cfg(any(
     feature = "pdfium_future",
