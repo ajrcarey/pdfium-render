@@ -3,7 +3,7 @@
 
 use crate::bindgen::{
     FPDF_PAGEOBJECT, FPDF_PATHSEGMENT, FPDF_SEGMENT_BEZIERTO, FPDF_SEGMENT_LINETO,
-    FPDF_SEGMENT_MOVETO, FPDF_SEGMENT_UNKNOWN,
+    FPDF_SEGMENT_MOVETO, FPDF_SEGMENT_UNKNOWN, FS_POINTF,
 };
 use crate::error::PdfiumError;
 use crate::pdf::matrix::PdfMatrix;
@@ -12,13 +12,6 @@ use crate::pdf::points::PdfPoints;
 use crate::pdfium::PdfiumLibraryBindingsAccessor;
 use std::marker::PhantomData;
 use std::os::raw::c_float;
-
-#[cfg(any(
-    feature = "pdfium_future",
-    feature = "pdfium_8179",
-    feature = "pdfium_8125"
-))]
-use crate::bindgen::FS_POINTF;
 
 /// The type of a single [PdfPathSegment].
 #[derive(Debug, Copy, Clone, PartialOrd, PartialEq)]
