@@ -2,6 +2,7 @@
 //! [PdfPageAnnotationCommon](crate::pdf::document::page::annotation::PdfPageAnnotationCommon).
 
 use std::time::SystemTime;
+
 #[cfg(all(target_arch = "wasm32", target_os = "unknown"))]
 use std::time::{Duration, UNIX_EPOCH};
 
@@ -57,7 +58,7 @@ impl From<PdfDate> for SystemTime {
 impl From<jiff::Timestamp> for PdfDate {
     #[inline]
     fn from(timestamp: jiff::Timestamp) -> Self {
-        PdfDate(SystemTime::from(timestamp))
+        PdfDate(SystemTime::try_from(timestamp).unwrap_or_else(|_| PdfDate::now().0))
     }
 }
 
