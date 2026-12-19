@@ -1,4 +1,5 @@
 use pdfium_render::prelude::*;
+use skrifa::prelude::*;
 use std::fmt::Write;
 
 // Writes text that has already been shaped as real, selectable text.
@@ -22,25 +23,25 @@ fn main() -> Result<(), PdfiumError> {
 
     let font_data = std::fs::read("test/Lato-Regular.ttf").unwrap();
 
-    let face = ttf_parser::Face::parse(&font_data, 0).unwrap();
+    let face = FontRef::from_index(font_data.as_slice(), 0).expect("valid font data");
 
     // The shaped text: "office" with its "fi" drawn as the font's ligature glyph. Each entry
-    // is one glyph and the text it stands for. A real application would take these from a
-    // text shaper such as HarfBuzz.
+    // is one glyph and the text it stands for.
 
     let fi_ligature = face
-        .glyph_index_by_name("fi")
-        .or_else(|| face.glyph_index_by_name("f_i"))
+        .glyph_names()
+        .iter()
+        .find_map(|(id, name)| matches!(name.as_str(), "fi" | "f_i").then_some(id))
         .expect("Lato has an fi ligature glyph");
 
-    let glyph = |c: char| face.glyph_index(c).unwrap();
+    let glpyh = |c: char| face.charmap().map(c).expect("mapped char");
 
     let shaped = [
-        (glyph('o'), "o"),
-        (glyph('f'), "f"),
+        (glpyh('o'), "o"),
+        (glpyh('f'), "f"),
         (fi_ligature, "fi"),
-        (glyph('c'), "c"),
-        (glyph('e'), "e"),
+        (glpyh('c'), "c"),
+        (glpyh('e'), "e"),
     ];
 
     // Give each glyph a CID. CID 0 is reserved for the .notdef glyph.
@@ -54,7 +55,12 @@ fn main() -> Result<(), PdfiumError> {
     for (index, (glyph_id, text)) in shaped.iter().enumerate() {
         let cid = index as u32 + 1;
 
-        cid_to_gid_map.extend_from_slice(&glyph_id.0.to_be_bytes());
+        cid_to_gid_map.extend_from_slice(
+            u16::try_from(glyph_id.to_u32())
+                .unwrap()
+                .to_be_bytes()
+                .as_slice(),
+        );
 
         let utf16: String = text
             .encode_utf16()
@@ -98,7 +104,7 @@ fn main() -> Result<(), PdfiumError> {
 
     let font_size = 36.0;
 
-    let scale = font_size / face.units_per_em() as f32;
+    let metrics = face.glyph_metrics(Size::new(font_size), LocationRef::default());
 
     let tracking = 2.0;
 
@@ -107,7 +113,7 @@ fn main() -> Result<(), PdfiumError> {
     let mut x = 0.0;
 
     for (glyph_id, _) in shaped.iter().take(shaped.len() - 1) {
-        x += face.glyph_hor_advance(*glyph_id).unwrap() as f32 * scale + tracking;
+        x += metrics.advance_width(*glyph_id).unwrap_or_default() + tracking;
 
         positions.push(x);
     }
