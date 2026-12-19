@@ -943,19 +943,25 @@ unsafe impl<'a> Sync for PdfPagePathObject<'a> {}
 /// [PdfPagePathObjectSegments::transform()] function to apply a [PdfMatrix] transformation matrix
 /// to the coordinates of each segment as it is returned.
 pub struct PdfPagePathObjectSegments<'a> {
-    handle: FPDF_PAGEOBJECT,
+    object_handle: FPDF_PAGEOBJECT,
     matrix: Option<PdfMatrix>,
     lifetime: PhantomData<&'a FPDF_PAGEOBJECT>,
 }
 
 impl<'a> PdfPagePathObjectSegments<'a> {
     #[inline]
-    pub(crate) fn from_pdfium(handle: FPDF_PAGEOBJECT) -> Self {
+    pub(crate) fn from_pdfium(object_handle: FPDF_PAGEOBJECT) -> Self {
         Self {
-            handle,
+            object_handle,
             matrix: None,
             lifetime: PhantomData,
         }
+    }
+
+    /// Returns the internal `FPDF_PAGEOBJECT` handle for this [PdfPagePathObjectSegments] collection.
+    #[inline]
+    pub(crate) fn object_handle(&self) -> FPDF_PAGEOBJECT {
+        self.object_handle
     }
 
     /// Returns a new iterator over this collection of [PdfPathSegment] objects that applies
@@ -963,7 +969,7 @@ impl<'a> PdfPagePathObjectSegments<'a> {
     #[inline]
     pub fn transform(&self, matrix: PdfMatrix) -> PdfPagePathObjectSegments<'a> {
         Self {
-            handle: self.handle,
+            object_handle: self.object_handle(),
             matrix: Some(matrix),
             lifetime: PhantomData,
         }
@@ -974,7 +980,7 @@ impl<'a> PdfPagePathObjectSegments<'a> {
     #[inline]
     pub fn raw(&self) -> PdfPagePathObjectSegments<'a> {
         Self {
-            handle: self.handle,
+            object_handle: self.object_handle(),
             matrix: None,
             lifetime: PhantomData,
         }
@@ -986,24 +992,29 @@ impl<'a> PdfPathSegments<'a> for PdfPagePathObjectSegments<'a> {
     fn len(&self) -> PdfPathSegmentIndex {
         unsafe {
             self.bindings()
-                .FPDFPath_CountSegments(self.handle)
+                .FPDFPath_CountSegments(self.object_handle())
                 .try_into()
                 .unwrap_or(0)
         }
     }
 
     fn get(&self, index: PdfPathSegmentIndex) -> Result<PdfPathSegment<'a>, PdfiumError> {
-        let handle = unsafe {
+        let segment_handle = unsafe {
             self.bindings()
-                .FPDFPath_GetPathSegment(self.handle, index as c_int)
+                .FPDFPath_GetPathSegment(self.object_handle(), index as c_int)
         };
 
-        if handle.is_null() {
+        if segment_handle.is_null() {
             Err(PdfiumError::PdfiumLibraryInternalError(
                 PdfiumInternalError::Unknown,
             ))
         } else {
-            Ok(PdfPathSegment::from_pdfium(handle, self.matrix))
+            Ok(PdfPathSegment::from_pdfium(
+                Some(self.object_handle()),
+                segment_handle,
+                index,
+                self.matrix,
+            ))
         }
     }
 

@@ -6,7 +6,7 @@ use crate::pdf::path::segment::PdfPathSegment;
 use std::ops::{Range, RangeInclusive};
 
 /// The zero-based index of a single [PdfPathSegment] inside its containing [PdfPathSegments] collection.
-pub type PdfPathSegmentIndex = u32;
+pub type PdfPathSegmentIndex = usize;
 
 /// The collection of [PdfPathSegment] objects inside a path page object, a font glyph path,
 /// or a clip path.

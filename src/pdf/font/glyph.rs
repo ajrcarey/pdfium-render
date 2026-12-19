@@ -115,7 +115,7 @@ impl<'a> PdfPathSegments<'a> for PdfFontGlyphPath<'a> {
                 PdfiumInternalError::Unknown,
             ))
         } else {
-            Ok(PdfPathSegment::from_pdfium(handle, None))
+            Ok(PdfPathSegment::from_pdfium(None, handle, index, None))
         }
     }
 

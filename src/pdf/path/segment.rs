@@ -2,15 +2,23 @@
 //! path segment in a `PdfPathSegments` collection.
 
 use crate::bindgen::{
-    FPDF_PATHSEGMENT, FPDF_SEGMENT_BEZIERTO, FPDF_SEGMENT_LINETO, FPDF_SEGMENT_MOVETO,
-    FPDF_SEGMENT_UNKNOWN,
+    FPDF_PAGEOBJECT, FPDF_PATHSEGMENT, FPDF_SEGMENT_BEZIERTO, FPDF_SEGMENT_LINETO,
+    FPDF_SEGMENT_MOVETO, FPDF_SEGMENT_UNKNOWN,
 };
 use crate::error::PdfiumError;
 use crate::pdf::matrix::PdfMatrix;
+use crate::pdf::path::segments::PdfPathSegmentIndex;
 use crate::pdf::points::PdfPoints;
 use crate::pdfium::PdfiumLibraryBindingsAccessor;
 use std::marker::PhantomData;
 use std::os::raw::c_float;
+
+#[cfg(any(
+    feature = "pdfium_future",
+    feature = "pdfium_8179",
+    feature = "pdfium_8125"
+))]
+use crate::bindgen::FS_POINTF;
 
 /// The type of a single [PdfPathSegment].
 #[derive(Debug, Copy, Clone, PartialOrd, PartialEq)]
@@ -19,6 +27,48 @@ pub enum PdfPathSegmentType {
     LineTo = FPDF_SEGMENT_LINETO as isize,
     BezierTo = FPDF_SEGMENT_BEZIERTO as isize,
     MoveTo = FPDF_SEGMENT_MOVETO as isize,
+}
+
+/// The Bézier control points for a cubic Bézier curve [PdfPathSegment].
+pub struct PdfPathSegmentBezierControlPoints {
+    x1: PdfPoints,
+    y1: PdfPoints,
+    x2: PdfPoints,
+    y2: PdfPoints,
+}
+
+impl PdfPathSegmentBezierControlPoints {
+    pub(crate) fn from_pdfium(
+        first_control_point: FS_POINTF,
+        second_control_point: FS_POINTF,
+    ) -> Self {
+        PdfPathSegmentBezierControlPoints {
+            x1: PdfPoints::new(first_control_point.x),
+            y1: PdfPoints::new(first_control_point.y),
+            x2: PdfPoints::new(second_control_point.x),
+            y2: PdfPoints::new(second_control_point.y),
+        }
+    }
+
+    /// Returns the x coordinate of the first Bézier control point.
+    pub fn x1(&self) -> PdfPoints {
+        self.x1
+    }
+
+    /// Returns the y coordinate of the first Bézier control point.
+    pub fn y1(&self) -> PdfPoints {
+        self.y1
+    }
+
+    /// Returns the x coordinate of the second Bézier control point.
+    pub fn x2(&self) -> PdfPoints {
+        self.x2
+    }
+
+    /// Returns the y coordinate of the second Bézier control point.
+    pub fn y2(&self) -> PdfPoints {
+        self.y2
+    }
 }
 
 impl PdfPathSegmentType {
@@ -39,16 +89,25 @@ impl PdfPathSegmentType {
 
 /// A single [PdfPathSegment] in a `PdfPathSegments` collection.
 pub struct PdfPathSegment<'a> {
-    handle: FPDF_PATHSEGMENT,
+    path_handle: Option<FPDF_PAGEOBJECT>,
+    segment_handle: FPDF_PATHSEGMENT,
+    segment_index_in_path: PdfPathSegmentIndex,
     matrix: Option<PdfMatrix>,
     lifetime: PhantomData<&'a FPDF_PATHSEGMENT>,
 }
 
 impl<'a> PdfPathSegment<'a> {
     #[inline]
-    pub(crate) fn from_pdfium(handle: FPDF_PATHSEGMENT, matrix: Option<PdfMatrix>) -> Self {
+    pub(crate) fn from_pdfium(
+        path_handle: Option<FPDF_PAGEOBJECT>,
+        segment_handle: FPDF_PATHSEGMENT,
+        segment_index_in_path: PdfPathSegmentIndex,
+        matrix: Option<PdfMatrix>,
+    ) -> Self {
         Self {
-            handle,
+            path_handle,
+            segment_handle,
+            segment_index_in_path,
             matrix,
             lifetime: PhantomData,
         }
@@ -56,15 +115,22 @@ impl<'a> PdfPathSegment<'a> {
 
     /// Returns the internal `FPDF_PATHSEGMENT` handle for this [PdfPathSegment].
     #[inline]
-    pub(crate) fn handle(&self) -> FPDF_PATHSEGMENT {
-        self.handle
+    pub(crate) fn segment_handle(&self) -> FPDF_PATHSEGMENT {
+        self.segment_handle
+    }
+
+    /// Returns the index of this [PdfPathSegment] in its containing path object.
+    #[inline]
+    pub(crate) fn segment_index_in_path(&self) -> PdfPathSegmentIndex {
+        self.segment_index_in_path
     }
 
     /// Returns the [PdfPathSegmentType] of this [PdfPathSegment].
     #[inline]
     pub fn segment_type(&self) -> PdfPathSegmentType {
         PdfPathSegmentType::from_pdfium(unsafe {
-            self.bindings().FPDFPathSegment_GetType(self.handle)
+            self.bindings()
+                .FPDFPathSegment_GetType(self.segment_handle())
         })
         .unwrap_or(PdfPathSegmentType::Unknown)
     }
@@ -72,8 +138,10 @@ impl<'a> PdfPathSegment<'a> {
     /// Returns `true` if this [PdfPathSegment] closes the current sub-path.
     #[inline]
     pub fn is_close(&self) -> bool {
-        self.bindings()
-            .is_true(unsafe { self.bindings().FPDFPathSegment_GetClose(self.handle()) })
+        self.bindings().is_true(unsafe {
+            self.bindings()
+                .FPDFPathSegment_GetClose(self.segment_handle())
+        })
     }
 
     /// Returns the horizontal and vertical destination positions of this [PdfPathSegment].
@@ -84,7 +152,7 @@ impl<'a> PdfPathSegment<'a> {
 
         if self.bindings().is_true(unsafe {
             self.bindings()
-                .FPDFPathSegment_GetPoint(self.handle(), &mut x, &mut y)
+                .FPDFPathSegment_GetPoint(self.segment_handle(), &mut x, &mut y)
         }) {
             let x = PdfPoints::new(x as f32);
 
@@ -109,6 +177,43 @@ impl<'a> PdfPathSegment<'a> {
     #[inline]
     pub fn y(&self) -> PdfPoints {
         self.point().1
+    }
+
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
+    /// Returns the Bézier control points for this [PdfPathSegment], assuming this segment
+    /// is a cubic Bézier curve segment.
+    pub fn bezier_control_points(&self) -> Result<PdfPathSegmentBezierControlPoints, PdfiumError> {
+        match self.path_handle.as_ref() {
+            Some(path_handle) => {
+                let mut first_control_point = FS_POINTF { x: 0.0, y: 0.0 };
+                let mut second_control_point = FS_POINTF { x: 0.0, y: 0.0 };
+
+                if self.bindings().is_true(unsafe {
+                    self.bindings().FPDFPath_GetBezierControlPoints(
+                        *path_handle,
+                        self.segment_index_in_path(),
+                        &mut first_control_point,
+                        &mut second_control_point,
+                    )
+                }) {
+                    Ok(PdfPathSegmentBezierControlPoints::from_pdfium(
+                        first_control_point,
+                        second_control_point,
+                    ))
+                } else {
+                    Err(PdfiumError::NoBezierControlPointsInPathSegment)
+                }
+            }
+            _ => {
+                // Control points are only available segments within a page path object.
+
+                Err(PdfiumError::NoBezierControlPointsInPathSegment)
+            }
+        }
     }
 }
 
