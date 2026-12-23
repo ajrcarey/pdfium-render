@@ -563,6 +563,22 @@ mod tests {
     }
 
     #[test]
+    fn test_chars_with_valid_unicode_mappings_have_no_map_error() -> Result<(), PdfiumError> {
+        let pdfium = Pdfium::default();
+        let document = pdfium.load_pdf_from_file("./test/text-test.pdf", None)?;
+        let page = document.pages().first()?;
+        let text = page.text()?;
+
+        assert!(!text.chars().is_empty());
+
+        for char in text.chars().iter() {
+            assert!(!char.has_unicode_map_error()?);
+        }
+
+        Ok(())
+    }
+
+    #[test]
     fn test_text_segment_chars_char_lifetimes() -> Result<(), PdfiumError> {
         // Lifetimes of segments, text chars, and text char should be bound to the
         // lifetime of page text, but not necessarily to one another. See:

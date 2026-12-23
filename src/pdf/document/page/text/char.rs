@@ -133,8 +133,8 @@ impl<'a> PdfPageTextChar<'a> {
                 .bindings()
                 .FPDFText_HasUnicodeMapError(self.text_page_handle, self.index)
             {
-                1 => Ok(false), // Character has an invalid Unicode mapping
-                0 => Ok(true),  // Character has no known Unicode mapping issue
+                1 => Ok(true),  // Character has an invalid Unicode mapping
+                0 => Ok(false), // Character has no known Unicode mapping issue
                 _ => Err(PdfiumError::PdfiumLibraryInternalError(
                     PdfiumInternalError::Unknown,
                 )),
