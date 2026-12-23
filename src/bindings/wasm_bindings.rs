@@ -605,11 +605,18 @@ impl PdfiumRenderWasmState {
     /// therefore copy buffers from our own memory heap across into Pdfium's memory heap, and vice versa.
     #[inline]
     fn copy_ptr_with_len_to_pdfium<T>(&self, ptr: *const T, len: usize) -> usize {
-        self.copy_bytes_to_pdfium(
-            unsafe { Uint8Array::view_mut_raw(ptr as *mut u8, len) }
-                .to_vec()
-                .as_slice(),
-        )
+        // Read the bytes in place rather than through a view of our memory that is
+        // then copied into a new Vec: allocating the Vec can grow our WASM memory,
+        // which detaches the view, and the copy then fails with "Cannot perform
+        // %TypedArray%.prototype.set on a detached ArrayBuffer". copy_bytes_to_pdfium()
+        // copies the slice without allocating in our memory first.
+        let bytes = if ptr.is_null() || len == 0 {
+            &[][..]
+        } else {
+            unsafe { std::slice::from_raw_parts(ptr as *const u8, len) }
+        };
+
+        self.copy_bytes_to_pdfium(bytes)
     }
 
     /// Copies the raw bytes at the given pointer into Pdfium's WASM memory heap, returning a
@@ -12297,9 +12304,9 @@ impl PdfiumLibraryBindings for WasmPdfiumBindings {
                     Self::js_value_from_text_page(text_page),
                     JsValue::from_f64(index as f64),
                     Self::js_value_from_offset(ptr_left),
-                    Self::js_value_from_offset(ptr_top),
                     Self::js_value_from_offset(ptr_right),
                     Self::js_value_from_offset(ptr_bottom),
+                    Self::js_value_from_offset(ptr_top),
                 ]))),
             )
             .as_f64()
