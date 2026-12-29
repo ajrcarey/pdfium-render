@@ -89,23 +89,20 @@ pub trait PdfPageObjectsCommon<'a> {
     fn iter(&'a self) -> PdfPageObjectsIterator<'a>;
 
     /// Returns the smallest bounding box that contains all the [PdfPageObject] objects in this
-    /// page objects collection.
+    /// page objects collection. An empty collection has an empty bounding box.
     fn bounds(&'a self) -> PdfRect {
-        let mut bottom: f32 = 0.0;
-        let mut top: f32 = 0.0;
-        let mut left: f32 = 0.0;
-        let mut right: f32 = 0.0;
-
-        for object in self.iter() {
-            if let Ok(bounds) = object.bounds() {
-                bottom = bottom.min(bounds.bottom().value);
-                top = top.max(bounds.top().value);
-                left = left.min(bounds.left().value);
-                right = right.max(bounds.right().value);
-            }
-        }
-
-        PdfRect::new_from_values(bottom, left, top, right)
+        self.iter()
+            .filter_map(|object| object.bounds().ok())
+            .map(|bounds| bounds.to_rect())
+            .reduce(|a, b| {
+                PdfRect::new(
+                    a.bottom().min(b.bottom()),
+                    a.left().min(b.left()),
+                    a.top().max(b.top()),
+                    a.right().max(b.right()),
+                )
+            })
+            .unwrap_or(PdfRect::ZERO)
     }
 
     /// Adds the given [PdfPageObject] to this page objects collection. The object's
@@ -704,5 +701,38 @@ impl<'a> Iterator for PdfPageObjectsIterator<'a> {
         self.next_index += 1;
 
         next.ok()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use crate::prelude::*;
+
+    #[test]
+    fn test_bounds_do_not_include_page_origin() -> Result<(), PdfiumError> {
+        let pdfium = Pdfium::default();
+
+        let mut document = pdfium.create_new_pdf()?;
+
+        let mut page = document
+            .pages_mut()
+            .create_page_at_start(PdfPagePaperSize::a4())?;
+
+        assert_eq!(page.objects().bounds(), PdfRect::ZERO);
+
+        for rect in [
+            PdfRect::new_from_values(100.0, 150.0, 200.0, 250.0),
+            PdfRect::new_from_values(300.0, 120.0, 400.0, 220.0),
+        ] {
+            page.objects_mut()
+                .create_path_object_rect(rect, None, None, Some(PdfColor::RED))?;
+        }
+
+        assert_eq!(
+            page.objects().bounds(),
+            PdfRect::new_from_values(100.0, 120.0, 400.0, 250.0)
+        );
+
+        Ok(())
     }
 }
