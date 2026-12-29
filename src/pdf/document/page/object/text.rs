@@ -304,7 +304,7 @@ impl<'a> PdfPageTextObject<'a> {
             self.bindings()
                 .FPDFTextObj_SetFontSize(self.object_handle(), points.value)
         }) {
-            Ok(())
+            self.regenerate_content_after_mutation()
         } else {
             Err(PdfiumError::InvalidFontSize)
         }
@@ -424,7 +424,7 @@ impl<'a> PdfPageTextObject<'a> {
                 charcodes.len(),
             )
         }) {
-            Ok(())
+            self.regenerate_content_after_mutation()
         } else {
             Err(PdfiumError::PdfiumLibraryInternalError(
                 PdfiumInternalError::Unknown,
@@ -456,7 +456,7 @@ impl<'a> PdfPageTextObject<'a> {
                 positions.len(),
             )
         }) {
-            Ok(())
+            self.regenerate_content_after_mutation()
         } else {
             Err(PdfiumError::PdfiumLibraryInternalError(
                 PdfiumInternalError::Unknown,
@@ -477,7 +477,7 @@ impl<'a> PdfPageTextObject<'a> {
             self.bindings()
                 .FPDFText_SetText_str(self.object_handle(), text)
         }) {
-            Ok(())
+            self.regenerate_content_after_mutation()
         } else {
             Err(PdfiumError::PdfiumLibraryInternalError(
                 PdfiumInternalError::Unknown,
@@ -494,7 +494,7 @@ impl<'a> PdfPageTextObject<'a> {
             self.bindings()
                 .FPDFTextObj_SetTextRenderMode(self.object_handle(), render_mode.as_pdfium())
         }) {
-            Ok(())
+            self.regenerate_content_after_mutation()
         } else {
             Err(PdfiumError::PdfiumLibraryInternalError(
                 PdfiumInternalError::Unknown,

@@ -563,7 +563,7 @@ impl<'a> PdfPageObject<'a> {
             self.bindings()
                 .FPDFPageObj_SetIsActive(self.object_handle(), self.bindings().TRUE())
         }) {
-            Ok(())
+            self.regenerate_content_after_mutation()
         } else {
             Err(PdfiumError::PdfiumLibraryInternalError(
                 PdfiumInternalError::Unknown,
@@ -616,7 +616,7 @@ impl<'a> PdfPageObject<'a> {
             self.bindings()
                 .FPDFPageObj_SetIsActive(self.object_handle(), self.bindings().FALSE())
         }) {
-            Ok(())
+            self.regenerate_content_after_mutation()
         } else {
             Err(PdfiumError::PdfiumLibraryInternalError(
                 PdfiumInternalError::Unknown,
@@ -908,7 +908,7 @@ where
                 .FPDFPageObj_SetBlendMode(self.object_handle(), blend_mode.as_pdfium());
         }
 
-        Ok(())
+        self.regenerate_content_after_mutation()
     }
 
     #[inline]
@@ -953,7 +953,7 @@ where
                 fill_color.alpha() as c_uint,
             )
         }) {
-            Ok(())
+            self.regenerate_content_after_mutation()
         } else {
             Err(PdfiumError::PdfiumFunctionReturnValueIndicatedFailure)
         }
@@ -1020,7 +1020,7 @@ where
                 stroke_color.alpha() as c_uint,
             )
         }) {
-            Ok(())
+            self.regenerate_content_after_mutation()
         } else {
             Err(PdfiumError::PdfiumFunctionReturnValueIndicatedFailure)
         }
@@ -1046,7 +1046,7 @@ where
             self.bindings()
                 .FPDFPageObj_SetStrokeWidth(self.object_handle(), stroke_width.value)
         }) {
-            Ok(())
+            self.regenerate_content_after_mutation()
         } else {
             Err(PdfiumError::PdfiumFunctionReturnValueIndicatedFailure)
         }
@@ -1086,7 +1086,7 @@ where
             self.bindings()
                 .FPDFPageObj_SetLineJoin(self.object_handle(), line_join.as_pdfium() as c_int)
         }) {
-            Ok(())
+            self.regenerate_content_after_mutation()
         } else {
             Err(PdfiumError::PdfiumFunctionReturnValueIndicatedFailure)
         }
@@ -1106,7 +1106,7 @@ where
             self.bindings()
                 .FPDFPageObj_SetLineCap(self.object_handle(), line_cap.as_pdfium() as c_int)
         }) {
-            Ok(())
+            self.regenerate_content_after_mutation()
         } else {
             Err(PdfiumError::PdfiumFunctionReturnValueIndicatedFailure)
         }
@@ -1132,7 +1132,7 @@ where
             self.bindings()
                 .FPDFPageObj_SetDashPhase(self.object_handle(), dash_phase.value)
         }) {
-            Ok(())
+            self.regenerate_content_after_mutation()
         } else {
             Err(PdfiumError::PdfiumFunctionReturnValueIndicatedFailure)
         }
@@ -1174,7 +1174,7 @@ where
                 phase.value,
             )
         }) {
-            Ok(())
+            self.regenerate_content_after_mutation()
         } else {
             Err(PdfiumError::PdfiumFunctionReturnValueIndicatedFailure)
         }

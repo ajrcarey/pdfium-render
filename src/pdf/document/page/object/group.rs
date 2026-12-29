@@ -690,6 +690,27 @@ impl<'a> PdfPageGroupObject<'a> {
     where
         F: FnMut(&mut PdfPageObject<'a>) -> Result<T, PdfiumError>,
     {
+        // Hold off regenerating page content until all objects have been processed.
+
+        let page_index = match PdfPageIndexCache::get_content_regeneration_strategy_for_page(
+            self.document_handle(),
+            self.page_handle(),
+        ) {
+            Some(PdfPageContentRegenerationStrategy::AutomaticOnEveryChange) => {
+                PdfPageIndexCache::get_index_for_page(self.document_handle(), self.page_handle())
+            }
+            _ => None,
+        };
+
+        if let Some(page_index) = page_index {
+            PdfPageIndexCache::cache_props_for_page(
+                self.document_handle(),
+                self.page_handle(),
+                page_index,
+                PdfPageContentRegenerationStrategy::Manual,
+            );
+        }
+
         let mut error = None;
 
         self.object_handles.iter().for_each(|handle| {
@@ -697,6 +718,19 @@ impl<'a> PdfPageGroupObject<'a> {
                 error = Some(err)
             }
         });
+
+        // Regenerate page content now, if necessary.
+
+        if let Some(page_index) = page_index {
+            PdfPageIndexCache::cache_props_for_page(
+                self.document_handle(),
+                self.page_handle(),
+                page_index,
+                PdfPageContentRegenerationStrategy::AutomaticOnEveryChange,
+            );
+
+            PdfPage::regenerate_content_immut_for_handle(self.page_handle(), self.bindings())?;
+        }
 
         match error {
             Some(err) => Err(err),
@@ -786,6 +820,7 @@ impl<'a> Iterator for PdfPageGroupObjectIterator<'a> {
 
 #[cfg(test)]
 mod test {
+    use crate::pdf::document::page::index_cache::PdfPageIndexCache;
     use crate::prelude::*;
 
     #[test]
@@ -819,6 +854,58 @@ mod test {
         assert_eq!(bounds.left().value, 62.60526);
         assert_eq!(bounds.top().value, 807.8812);
         assert_eq!(bounds.right().value, 544.48096);
+
+        Ok(())
+    }
+
+    #[test]
+    fn test_group_changes_are_saved() -> Result<(), PdfiumError> {
+        // Changes made to a group of attached objects must not be lost when the page is closed.
+
+        let pdfium = Pdfium::default();
+
+        let mut document = pdfium.create_new_pdf()?;
+
+        {
+            let mut page = document
+                .pages_mut()
+                .create_page_at_start(PdfPagePaperSize::a4())?;
+
+            for i in 0..3 {
+                page.objects_mut().create_path_object_rect(
+                    PdfRect::new_from_values(100.0, 100.0 * i as f32, 150.0, 200.0),
+                    None,
+                    None,
+                    Some(PdfColor::RED),
+                )?;
+            }
+        }
+
+        {
+            let page = document.pages().get(0)?;
+
+            let mut group = page.objects().create_group(|_| true)?;
+
+            group.set_fill_color(PdfColor::BLUE)?;
+
+            // The content regeneration strategy of the page must be left as it was.
+
+            assert_eq!(
+                PdfPageIndexCache::get_content_regeneration_strategy_for_page(
+                    page.document_handle(),
+                    page.page_handle()
+                ),
+                Some(PdfPageContentRegenerationStrategy::AutomaticOnEveryChange)
+            );
+        }
+
+        let page = document.pages().get(0)?;
+
+        assert_eq!(page.objects().len(), 3);
+
+        for object in page.objects().iter() {
+            assert_eq!(object.fill_color()?.to_hex(), PdfColor::BLUE.to_hex());
+        }
 
         Ok(())
     }

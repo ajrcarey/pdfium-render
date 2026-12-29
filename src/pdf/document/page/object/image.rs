@@ -730,7 +730,7 @@ impl<'a> PdfPageImageObject<'a> {
                 bitmap.handle(),
             )
         }) {
-            Ok(())
+            self.regenerate_content_after_mutation()
         } else {
             Err(PdfiumError::PdfiumLibraryInternalError(
                 PdfiumInternalError::Unknown,

@@ -633,7 +633,7 @@ impl<'a> PdfPagePathObject<'a> {
             self.current_point_x = x;
             self.current_point_y = y;
 
-            Ok(())
+            self.regenerate_content_after_mutation()
         } else {
             Err(PdfiumError::PdfiumLibraryInternalError(
                 PdfiumInternalError::Unknown,
@@ -651,7 +651,7 @@ impl<'a> PdfPagePathObject<'a> {
             self.current_point_x = x;
             self.current_point_y = y;
 
-            Ok(())
+            self.regenerate_content_after_mutation()
         } else {
             Err(PdfiumError::PdfiumLibraryInternalError(
                 PdfiumInternalError::Unknown,
@@ -685,7 +685,7 @@ impl<'a> PdfPagePathObject<'a> {
             self.current_point_x = x;
             self.current_point_y = y;
 
-            Ok(())
+            self.regenerate_content_after_mutation()
         } else {
             Err(PdfiumError::PdfiumLibraryInternalError(
                 PdfiumInternalError::Unknown,
@@ -797,7 +797,7 @@ impl<'a> PdfPagePathObject<'a> {
             .bindings()
             .is_true(unsafe { self.bindings().FPDFPath_Close(self.object_handle) })
         {
-            Ok(())
+            self.regenerate_content_after_mutation()
         } else {
             Err(PdfiumError::PdfiumLibraryInternalError(
                 PdfiumInternalError::Unknown,
@@ -869,7 +869,7 @@ impl<'a> PdfPagePathObject<'a> {
                 self.bindings().bool_to_pdfium(do_stroke),
             )
         }) {
-            Ok(())
+            self.regenerate_content_after_mutation()
         } else {
             Err(PdfiumError::PdfiumLibraryInternalError(
                 PdfiumInternalError::Unknown,
