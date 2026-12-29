@@ -180,7 +180,6 @@ pub struct PdfPage<'a> {
     form_handle: Option<FPDF_FORMHANDLE>,
     label: Option<String>,
     regeneration_strategy: PdfPageContentRegenerationStrategy,
-    is_content_regeneration_required: bool,
     annotations: PdfPageAnnotations<'a>,
     boundaries: PdfPageBoundaries<'a>,
     links: PdfPageLinks<'a>,
@@ -208,7 +207,6 @@ impl<'a> PdfPage<'a> {
             form_handle,
             label,
             regeneration_strategy: PdfPageContentRegenerationStrategy::Manual,
-            is_content_regeneration_required: false,
             annotations: PdfPageAnnotations::from_pdfium(document_handle, page_handle, form_handle),
             boundaries: PdfPageBoundaries::from_pdfium(page_handle),
             links: PdfPageLinks::from_pdfium(page_handle, document_handle),
@@ -996,10 +994,9 @@ impl<'a> PdfPage<'a> {
     /// this page's `FPDF_PAGE` handle. The page index cache will be updated.
     #[inline]
     fn drop_impl(&mut self) {
-        if self.regeneration_strategy != PdfPageContentRegenerationStrategy::Manual
-            && self.is_content_regeneration_required
-        {
-            // Regenerate page content now if necessary, before the PdfPage moves out of scope.
+        if self.regeneration_strategy == PdfPageContentRegenerationStrategy::AutomaticOnDrop {
+            // Regenerate page content now, before the PdfPage moves out of scope. Pdfium keeps
+            // track of which objects on the page were changed, if any.
 
             let result = self.regenerate_content();
 
@@ -1034,6 +1031,45 @@ unsafe impl<'a> Sync for PdfPage<'a> {}
 mod tests {
     use crate::prelude::*;
     use image_025::{GenericImageView, ImageFormat};
+
+    #[test]
+    fn test_automatic_on_drop_content_regeneration_strategy() -> Result<(), PdfiumError> {
+        let pdfium = Pdfium::default();
+
+        let mut document = pdfium.create_new_pdf()?;
+
+        for (strategy, expected) in [
+            (
+                PdfPageContentRegenerationStrategy::AutomaticOnEveryChange,
+                1,
+            ),
+            (PdfPageContentRegenerationStrategy::AutomaticOnDrop, 1),
+            (PdfPageContentRegenerationStrategy::Manual, 0),
+        ] {
+            {
+                let mut page = document
+                    .pages_mut()
+                    .create_page_at_start(PdfPagePaperSize::a4())?;
+
+                page.set_content_regeneration_strategy(strategy);
+
+                page.objects_mut().create_path_object_rect(
+                    PdfRect::new_from_values(100.0, 100.0, 200.0, 200.0),
+                    None,
+                    None,
+                    Some(PdfColor::RED),
+                )?;
+            }
+
+            assert_eq!(
+                document.pages().get(0)?.objects().len(),
+                expected,
+                "{strategy:?}"
+            );
+        }
+
+        Ok(())
+    }
 
     #[test]
     fn test_page_rendering_reusing_bitmap() -> Result<(), PdfiumError> {
