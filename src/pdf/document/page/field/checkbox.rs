@@ -66,16 +66,18 @@ impl<'a> PdfFormCheckboxField<'a> {
     #[inline]
     pub fn is_checked(&self) -> Result<bool, PdfiumError> {
         // The PDF Reference manual, version 1.7, states that an appearance stream of "Yes"
-        // can be used to indicate a selected checkbox. Pdfium's FPDFAnnot_IsChecked()
+        // can be used to indicate a selected checkbox. This is only a recommendation; the
+        // name of the selected state can be chosen freely, whereas the name of the unselected
+        // state is always "Off". Pdfium's FPDFAnnot_IsChecked()
         // function doesn't account for appearance streams, so we check the currently set
         // appearance stream ourselves.
 
         match self.appearance_stream_impl().as_ref() {
             Some(appearance_stream) => {
-                // Appearance streams are in use. An appearance stream of "Yes" indicates
-                // a selected checkbox.
+                // Appearance streams are in use. Any appearance stream other than "Off"
+                // indicates a selected checkbox.
 
-                Ok(appearance_stream == "Yes" || appearance_stream == "/Yes")
+                Ok(appearance_stream != "Off" && appearance_stream != "/Off")
             }
             None => {
                 // Appearance streams are not in use. We can fall back to using Pdfium's
@@ -138,3 +140,38 @@ unsafe impl<'a> Send for PdfFormCheckboxField<'a> {}
 
 #[cfg(feature = "thread_safe")]
 unsafe impl<'a> Sync for PdfFormCheckboxField<'a> {}
+
+#[cfg(test)]
+mod tests {
+    use crate::prelude::*;
+
+    // Three checkboxes. The "on" state of the first two is named "On" rather than "Yes".
+    const CHECKBOXES: &str = "%PDF-1.7
+1 0 obj <</Type/Catalog/Pages 2 0 R/AcroForm<</Fields[4 0 R 5 0 R 6 0 R]>>>> endobj
+2 0 obj <</Type/Pages/Kids[3 0 R]/Count 1>> endobj
+3 0 obj <</Type/Page/Parent 2 0 R/MediaBox[0 0 200 200]/Annots[4 0 R 5 0 R 6 0 R]>> endobj
+4 0 obj <</Type/Annot/Subtype/Widget/FT/Btn/T(on)/V/On/AS/On/Rect[10 10 20 20]/AP<</N<</On 7 0 R/Off 7 0 R>>>>>> endobj
+5 0 obj <</Type/Annot/Subtype/Widget/FT/Btn/T(off)/V/Off/AS/Off/Rect[10 30 20 40]/AP<</N<</On 7 0 R/Off 7 0 R>>>>>> endobj
+6 0 obj <</Type/Annot/Subtype/Widget/FT/Btn/T(yes)/V/Yes/AS/Yes/Rect[10 50 20 60]/AP<</N<</Yes 7 0 R/Off 7 0 R>>>>>> endobj
+7 0 obj <</Type/XObject/Subtype/Form/BBox[0 0 10 10]/Length 0>>
+stream
+
+endstream endobj
+trailer <</Size 8/Root 1 0 R>>
+%%EOF";
+
+    #[test]
+    fn test_is_checked_with_custom_on_state_name() -> Result<(), PdfiumError> {
+        let pdfium = Pdfium::default();
+
+        let document = pdfium.load_pdf_from_byte_slice(CHECKBOXES.as_bytes(), None)?;
+
+        let values = document.form().unwrap().field_values(document.pages());
+
+        assert_eq!(values["on"].as_deref(), Some("true"));
+        assert_eq!(values["off"].as_deref(), Some("false"));
+        assert_eq!(values["yes"].as_deref(), Some("true"));
+
+        Ok(())
+    }
+}
