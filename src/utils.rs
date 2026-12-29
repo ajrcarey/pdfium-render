@@ -376,14 +376,18 @@ pub(crate) mod files {
 
             #[allow(clippy::unnecessary_cast)]
             // c_ulong isn't guaranteed to be u64 on all platforms
-            let result = match reader.seek(SeekFrom::Start(position as u64)) {
-                Ok(_) => reader
-                    .read(slice::from_raw_parts_mut(buf, size as usize))
-                    .unwrap_or(0),
-                Err(_) => 0,
-            };
+            let result = reader.seek(SeekFrom::Start(position as u64));
 
-            result as c_int
+            // Pdfium treats any non-zero return value as success, and assumes that the entire
+            // buffer has been filled. A single call to read() is allowed to return fewer bytes than
+            // requested, so read_exact() must be used instead.
+
+            match result
+                .and_then(|_| reader.read_exact(slice::from_raw_parts_mut(buf, size as usize)))
+            {
+                Ok(()) => 1,
+                Err(_) => 0,
+            }
         }
     }
 
@@ -644,6 +648,50 @@ mod tests {
         assert_eq!(
             get_string_from_pdfium_utf16le_bytes(get_pdfium_utf16le_bytes_from_str(emoji)).unwrap(),
             emoji
+        );
+    }
+
+    // Tests of reading from user-provided readers.
+
+    #[cfg(not(target_arch = "wasm32"))]
+    #[test]
+    fn test_reader_returning_fewer_bytes_than_requested() {
+        use crate::prelude::*;
+        use std::io::{Cursor, Read, Result, Seek, SeekFrom};
+
+        // Readers are allowed to return fewer bytes than requested. Readers that retrieve data in
+        // chunks, for instance from a network, an archive, or a cache, commonly do so.
+
+        struct ChunkedReader(Cursor<Vec<u8>>);
+
+        impl Read for ChunkedReader {
+            fn read(&mut self, buf: &mut [u8]) -> Result<usize> {
+                let len = buf.len().min(100);
+
+                self.0.read(&mut buf[..len])
+            }
+        }
+
+        impl Seek for ChunkedReader {
+            fn seek(&mut self, pos: SeekFrom) -> Result<u64> {
+                self.0.seek(pos)
+            }
+        }
+
+        let pdfium = Pdfium::default();
+
+        let bytes = std::fs::read("./test/text-test.pdf").unwrap();
+
+        let expected = pdfium.load_pdf_from_byte_slice(&bytes, None).unwrap();
+
+        let actual = pdfium
+            .load_pdf_from_reader(ChunkedReader(Cursor::new(bytes.clone())), None)
+            .unwrap();
+
+        assert_eq!(actual.pages().len(), expected.pages().len());
+        assert_eq!(
+            actual.pages().get(0).unwrap().text().unwrap().all(),
+            expected.pages().get(0).unwrap().text().unwrap().all()
         );
     }
 }
