@@ -680,4 +680,131 @@ mod tests {
 
         Ok(())
     }
+
+    #[test]
+    fn test_changes_to_attached_objects_are_saved() -> Result<(), PdfiumError> {
+        // With the default content regeneration strategy, changes made to an object that is
+        // already attached to a page must not be lost when the page is closed.
+
+        let pdfium = Pdfium::default();
+
+        let mut document = pdfium.create_new_pdf()?;
+
+        let font = document.fonts_mut().helvetica();
+
+        {
+            let mut page = document
+                .pages_mut()
+                .create_page_at_start(PdfPagePaperSize::a4())?;
+
+            page.objects_mut().create_path_object_rect(
+                PdfRect::new_from_values(100.0, 100.0, 200.0, 200.0),
+                Some(PdfColor::RED),
+                Some(PdfPoints::new(1.0)),
+                Some(PdfColor::RED),
+            )?;
+
+            page.objects_mut().create_text_object(
+                PdfPoints::new(100.0),
+                PdfPoints::new(300.0),
+                "before",
+                font,
+                PdfPoints::new(12.0),
+            )?;
+        }
+
+        // Change a single property at a time, so that no change is saved as a side effect of
+        // another change.
+
+        fn change(
+            document: &PdfDocument,
+            index: PdfPageObjectIndex,
+            f: impl Fn(&mut PdfPageObject) -> Result<(), PdfiumError>,
+        ) -> Result<(), PdfiumError> {
+            f(&mut document.pages().get(0)?.objects().get(index)?)
+        }
+
+        change(&document, 0, |object| object.set_fill_color(PdfColor::BLUE))?;
+        assert_eq!(
+            document
+                .pages()
+                .get(0)?
+                .objects()
+                .get(0)?
+                .fill_color()?
+                .to_hex(),
+            PdfColor::BLUE.to_hex()
+        );
+
+        change(&document, 0, |object| {
+            object.set_stroke_color(PdfColor::LIME)
+        })?;
+        assert_eq!(
+            document
+                .pages()
+                .get(0)?
+                .objects()
+                .get(0)?
+                .stroke_color()?
+                .to_hex(),
+            PdfColor::LIME.to_hex()
+        );
+
+        change(&document, 0, |object| {
+            object.set_stroke_width(PdfPoints::new(5.0))
+        })?;
+        assert_eq!(
+            document
+                .pages()
+                .get(0)?
+                .objects()
+                .get(0)?
+                .stroke_width()?
+                .value,
+            5.0
+        );
+
+        change(&document, 0, |object| {
+            object.set_line_join(PdfPageObjectLineJoin::Round)
+        })?;
+        assert_eq!(
+            document.pages().get(0)?.objects().get(0)?.line_join()?,
+            PdfPageObjectLineJoin::Round
+        );
+
+        change(&document, 0, |object| {
+            object
+                .as_path_object_mut()
+                .unwrap()
+                .set_fill_and_stroke_mode(PdfPathFillMode::None, true)
+        })?;
+        assert_eq!(
+            document
+                .pages()
+                .get(0)?
+                .objects()
+                .get(0)?
+                .as_path_object()
+                .unwrap()
+                .fill_mode()?,
+            PdfPathFillMode::None
+        );
+
+        change(&document, 1, |object| {
+            object.as_text_object_mut().unwrap().set_text("after")
+        })?;
+        assert_eq!(
+            document
+                .pages()
+                .get(0)?
+                .objects()
+                .get(1)?
+                .as_text_object()
+                .unwrap()
+                .text(),
+            "after"
+        );
+
+        Ok(())
+    }
 }
