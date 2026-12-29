@@ -193,10 +193,19 @@ impl<'a> PdfPathSegment<'a> {
                         &mut second_control_point,
                     )
                 }) {
-                    Ok(PdfPathSegmentBezierControlPoints::from_pdfium(
+                    let mut control_points = PdfPathSegmentBezierControlPoints::from_pdfium(
                         first_control_point,
                         second_control_point,
-                    ))
+                    );
+
+                    if let Some(matrix) = self.matrix.as_ref() {
+                        (control_points.x1, control_points.y1) =
+                            matrix.apply_to_points(control_points.x1, control_points.y1);
+                        (control_points.x2, control_points.y2) =
+                            matrix.apply_to_points(control_points.x2, control_points.y2);
+                    }
+
+                    Ok(control_points)
                 } else {
                     Err(PdfiumError::NoBezierControlPointsInPathSegment)
                 }
@@ -324,5 +333,75 @@ mod tests {
             assert_eq!(transformed.0, raw.0 + delta_x);
             assert_eq!(transformed.1, raw.1 + delta_y);
         }
+    }
+
+    #[cfg(any(
+        feature = "pdfium_future",
+        feature = "pdfium_8179",
+        feature = "pdfium_8125"
+    ))]
+    #[test]
+    fn test_bezier_control_points_transform() -> Result<(), PdfiumError> {
+        let pdfium = Pdfium::default();
+
+        let mut document = pdfium.create_new_pdf()?;
+
+        let mut page = document
+            .pages_mut()
+            .create_page_at_start(PdfPagePaperSize::a4())?;
+
+        let object = page.objects_mut().create_path_object_bezier(
+            PdfPoints::new(0.0),
+            PdfPoints::new(0.0),
+            PdfPoints::new(30.0),
+            PdfPoints::new(0.0),
+            PdfPoints::new(10.0),
+            PdfPoints::new(15.0),
+            PdfPoints::new(20.0),
+            PdfPoints::new(25.0),
+            PdfColor::BLACK,
+            PdfPoints::new(1.0),
+        )?;
+
+        let segments = object.as_path_object().unwrap().segments();
+
+        let bezier = segments
+            .as_range()
+            .find(|index| {
+                segments
+                    .get(*index)
+                    .unwrap()
+                    .bezier_control_points()
+                    .is_ok()
+            })
+            .unwrap();
+
+        let matrix = PdfMatrix::identity()
+            .scale(2.0, 3.0)?
+            .translate(PdfPoints::new(100.0), PdfPoints::new(200.0))?;
+
+        let raw = segments.get(bezier)?.bezier_control_points()?;
+
+        assert_eq!((raw.x1().value, raw.y1().value), (10.0, 15.0));
+        assert_eq!((raw.x2().value, raw.y2().value), (20.0, 25.0));
+
+        let segments = segments.transform(matrix);
+
+        let segment = segments.get(bezier)?;
+
+        assert_eq!((segment.x().value, segment.y().value), (160.0, 200.0));
+
+        let transformed = segment.bezier_control_points()?;
+
+        assert_eq!(
+            (transformed.x1().value, transformed.y1().value),
+            (120.0, 245.0)
+        );
+        assert_eq!(
+            (transformed.x2().value, transformed.y2().value),
+            (140.0, 275.0)
+        );
+
+        Ok(())
     }
 }
