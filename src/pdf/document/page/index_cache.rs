@@ -107,7 +107,7 @@ impl PdfPageIndexCache {
     fn insert(&mut self, document: FPDF_DOCUMENT, index: PdfPageIndex, count: PdfPageIndex) {
         match self.documents_by_maximum_index.get(&document).copied() {
             Some(maximum_index_for_document) => {
-                if maximum_index_for_document > index {
+                if maximum_index_for_document >= index {
                     // Shuffle down all page indices in the document after the given index position.
 
                     for index in (index..=maximum_index_for_document).rev() {
@@ -1339,5 +1339,41 @@ mod tests {
         );
 
         PdfPageIndexCache::remove_index_for_page(document_b, b_page_0);
+    }
+
+    #[test]
+    fn test_insert_page_at_maximum_cached_index() -> Result<(), PdfiumError> {
+        // Inserting a page at the position of the last cached page must move that cached page
+        // down by one.
+
+        let pdfium = Pdfium::default();
+
+        let mut document = pdfium.create_new_pdf()?;
+
+        let first = document
+            .pages_mut()
+            .create_page_at_start(PdfPagePaperSize::a4())?;
+
+        let second = document
+            .pages_mut()
+            .create_page_at_start(PdfPagePaperSize::a3())?;
+
+        assert_eq!(
+            PdfPageIndexCache::get_index_for_page(document.handle(), first.page_handle()),
+            Some(1)
+        );
+        assert_eq!(
+            PdfPageIndexCache::get_index_for_page(document.handle(), second.page_handle()),
+            Some(0)
+        );
+
+        // The position in the cache determines which page is deleted.
+
+        first.delete()?;
+
+        assert_eq!(document.pages().len(), 1);
+        assert_eq!(document.pages().get(0)?.paper_size(), second.paper_size());
+
+        Ok(())
     }
 }
