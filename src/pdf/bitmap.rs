@@ -7,7 +7,9 @@ use crate::bindgen::{
 use crate::error::{PdfiumError, PdfiumInternalError};
 use crate::pdf::document::page::render_config::PdfPageRenderSettings;
 use crate::pdfium::PdfiumLibraryBindingsAccessor;
-use crate::utils::pixels::{aligned_bgr_to_rgba, aligned_rgb_to_rgba, bgra_to_rgba};
+use crate::utils::pixels::{
+    aligned_bgr_to_rgba, aligned_grayscale_to_unaligned, aligned_rgb_to_rgba, bgra_to_rgba,
+};
 use std::marker::PhantomData;
 use std::os::raw::c_int;
 
@@ -311,13 +313,17 @@ impl<'a> PdfBitmap<'a> {
                     bytes
                 }
                 PdfBitmapFormat::BGR => aligned_rgb_to_rgba(bytes.as_slice(), width, stride),
-                PdfBitmapFormat::Gray => bytes,
+                PdfBitmapFormat::Gray => {
+                    aligned_grayscale_to_unaligned(bytes.as_slice(), width, stride)
+                }
             }
         } else {
             match format {
                 PdfBitmapFormat::BGRA | PdfBitmapFormat::BGRx => bgra_to_rgba(bytes.as_slice()),
                 PdfBitmapFormat::BGR => aligned_bgr_to_rgba(bytes.as_slice(), width, stride),
-                PdfBitmapFormat::Gray => bytes,
+                PdfBitmapFormat::Gray => {
+                    aligned_grayscale_to_unaligned(bytes.as_slice(), width, stride)
+                }
             }
         }
     }
@@ -683,5 +689,51 @@ mod tests {
             PdfBitmap::bytes_required_for_size_and_format(1 << 30, 50, PdfBitmapFormat::BGRA),
             (1 << 30 as usize) * 50 * 4,
         );
+    }
+
+    #[test]
+    fn test_grayscale_bitmap_rows_are_not_padded() -> Result<(), PdfiumError> {
+        // Pdfium aligns each row of a bitmap to a four-byte boundary. For a grayscale bitmap with
+        // a width that is not a multiple of four, that padding must not end up in the pixel data.
+
+        let pdfium = Pdfium::default();
+
+        let mut document = pdfium.create_new_pdf()?;
+
+        let mut page = document
+            .pages_mut()
+            .create_page_at_start(PdfPagePaperSize::Custom(
+                PdfPoints::new(101.0),
+                PdfPoints::new(50.0),
+            ))?;
+
+        // Fill the left half of the page.
+
+        page.objects_mut().create_path_object_rect(
+            PdfRect::new_from_values(0.0, 0.0, 50.0, 50.0),
+            None,
+            None,
+            Some(PdfColor::BLACK),
+        )?;
+
+        let bitmap = page.render_with_config(
+            &PdfRenderConfig::new()
+                .set_target_width(101)
+                .set_format(PdfBitmapFormat::Gray),
+        )?;
+
+        assert_eq!(bitmap.format()?, PdfBitmapFormat::Gray);
+        assert_eq!((bitmap.width(), bitmap.height()), (101, 50));
+
+        let bytes = bitmap.as_rgba_bytes();
+
+        assert_eq!(bytes.len(), 101 * 50);
+
+        for row in bytes.chunks_exact(101) {
+            assert_eq!(row[10], 0);
+            assert_eq!(row[90], 255);
+        }
+
+        Ok(())
     }
 }
