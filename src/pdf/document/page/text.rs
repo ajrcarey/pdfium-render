@@ -246,7 +246,28 @@ impl<'a> PdfPageText<'a> {
     /// and the order in which they appear visually during rendering (and thus the order in
     /// which they are read by a user) may not necessarily match.
     pub fn all(&self) -> String {
-        self.inside_rect(self.page.page_size())
+        let count = self.len();
+
+        if count == 0 {
+            return String::new();
+        }
+
+        // Read the entire text page directly. Bounding via page_size() and
+        // FPDFText_GetBoundedText() uses a rectangle at the origin in displayed
+        // dimensions, which does not match unrotated or offset MediaBox coordinates.
+        let mut buffer = create_sized_buffer(count as usize + 1);
+
+        let written = unsafe {
+            self.bindings()
+                .FPDFText_GetText(self.text_page_handle(), 0, count, buffer.as_mut_ptr())
+        };
+
+        if written <= 0 {
+            return String::new();
+        }
+
+        get_string_from_pdfium_utf16le_bytes(cast_slice(buffer.as_slice()).to_vec())
+            .unwrap_or_default()
     }
 
     /// Returns all characters that lie within the bounds of the given [PdfRect] in the
@@ -582,6 +603,112 @@ mod tests {
 
             chars.first()?
         }; // PdfPageTextChars object is dropped here
+
+        Ok(())
+    }
+
+    fn issue_298_pdf(page_entries: &str, x: u32, y: u32) -> Vec<u8> {
+        let content = format!("BT /F1 12 Tf {x} {y} Td (Hello) Tj ET");
+        let objects = [
+            "<< /Type /Catalog /Pages 2 0 R >>".to_string(),
+            "<< /Type /Pages /Kids [3 0 R] /Count 1 >>".to_string(),
+            format!(
+                "<< /Type /Page /Parent 2 0 R {page_entries} /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>"
+            ),
+            format!(
+                "<< /Length {} >>\nstream\n{content}\nendstream",
+                content.len()
+            ),
+            "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>".to_string(),
+        ];
+        let mut out = String::from("%PDF-1.4\n");
+        let mut offsets = vec![];
+        for (i, o) in objects.iter().enumerate() {
+            offsets.push(out.len());
+            out.push_str(&format!("{} 0 obj\n{o}\nendobj\n", i + 1));
+        }
+        let xref = out.len();
+        out.push_str("xref\n0 6\n0000000000 65535 f \n");
+        for o in offsets {
+            out.push_str(&format!("{o:010} 00000 n \n"));
+        }
+        out.push_str(&format!(
+            "trailer << /Size 6 /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n"
+        ));
+        out.into_bytes()
+    }
+
+    fn issue_298_empty_pdf(page_entries: &str) -> Vec<u8> {
+        let content = "";
+        let objects = [
+            "<< /Type /Catalog /Pages 2 0 R >>".to_string(),
+            "<< /Type /Pages /Kids [3 0 R] /Count 1 >>".to_string(),
+            format!(
+                "<< /Type /Page /Parent 2 0 R {page_entries} /Contents 4 0 R /Resources << >> >>"
+            ),
+            format!(
+                "<< /Length {} >>\nstream\n{content}\nendstream",
+                content.len()
+            ),
+        ];
+        let mut out = String::from("%PDF-1.4\n");
+        let mut offsets = vec![];
+        for (i, o) in objects.iter().enumerate() {
+            offsets.push(out.len());
+            out.push_str(&format!("{} 0 obj\n{o}\nendobj\n", i + 1));
+        }
+        let xref = out.len();
+        out.push_str("xref\n0 5\n0000000000 65535 f \n");
+        for o in offsets {
+            out.push_str(&format!("{o:010} 00000 n \n"));
+        }
+        out.push_str(&format!(
+            "trailer << /Size 5 /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n"
+        ));
+        out.into_bytes()
+    }
+
+    #[test]
+    fn test_all_returns_text_on_rotated_and_offset_pages() -> Result<(), PdfiumError> {
+        // https://github.com/ajrcarey/pdfium-render/issues/298
+        let pdfium = Pdfium::default();
+
+        for (name, entries, x, y, expected) in [
+            ("plain", "/MediaBox [0 0 612 792]", 72_u32, 720_u32, "Hello"),
+            (
+                "rotated",
+                "/MediaBox [0 0 612 792] /Rotate 90",
+                72,
+                720,
+                "Hello",
+            ),
+            (
+                "offset box",
+                "/MediaBox [1000 1000 1612 1792]",
+                1072,
+                1720,
+                "Hello",
+            ),
+        ] {
+            let document = pdfium.load_pdf_from_byte_vec(issue_298_pdf(entries, x, y), None)?;
+            let page = document.pages().get(0)?;
+            let text = page.text()?;
+            let chars: String = text
+                .chars()
+                .iter()
+                .filter_map(|c| c.unicode_char())
+                .collect();
+
+            assert_eq!(text.all(), expected, "{name}: all() mismatch");
+            assert_eq!(chars, expected, "{name}: chars() mismatch");
+        }
+
+        let empty_document =
+            pdfium.load_pdf_from_byte_vec(issue_298_empty_pdf("/MediaBox [0 0 612 792]"), None)?;
+        let empty_page = empty_document.pages().get(0)?;
+        let empty_text = empty_page.text()?;
+        assert!(empty_text.is_empty());
+        assert_eq!(empty_text.all(), "");
 
         Ok(())
     }
