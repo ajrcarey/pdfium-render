@@ -13,7 +13,7 @@ pub(crate) mod internal {
         FPDF_ANNOT_FLAG_HIDDEN, FPDF_ANNOT_FLAG_INVISIBLE, FPDF_ANNOT_FLAG_LOCKED,
         FPDF_ANNOT_FLAG_NONE, FPDF_ANNOT_FLAG_NOROTATE, FPDF_ANNOT_FLAG_NOVIEW,
         FPDF_ANNOT_FLAG_NOZOOM, FPDF_ANNOT_FLAG_PRINT, FPDF_ANNOT_FLAG_READONLY,
-        FPDF_ANNOT_FLAG_TOGGLENOVIEW, FPDF_OBJECT_STRING, FPDF_PAGEOBJECT, FPDF_WCHAR, FS_RECTF,
+        FPDF_ANNOT_FLAG_TOGGLENOVIEW, FPDF_OBJECT_STRING, FPDF_WCHAR, FS_RECTF,
     };
     use crate::error::{PdfiumError, PdfiumInternalError};
     use crate::pdf::color::PdfColor;
@@ -414,26 +414,16 @@ pub(crate) mod internal {
             }) {
                 Ok(PdfColor::new(r as u8, g as u8, b as u8, a as u8))
             } else {
-                // The FPDFAnnot_GetColor() function returns false if the annotation
-                // is using appearance streams. In this case, the Pdfium documentation
-                // states that we must use FPDFPath_GetFillColor() instead; that function
-                // is deprecated, and says to use FPDFPageObj_GetFillColor().
+                // The FPDFAnnot_GetColor() function returns false if the annotation has no color of
+                // this type, or if it is using appearance streams. In the latter case the color lives
+                // on the annotation's appearance page objects, which must be read through
+                // FPDFAnnot_GetObject(). The annotation handle itself is an FPDF_ANNOTATION, not
+                // a page object handle, so it cannot be passed to the page object color functions.
+                // See https://github.com/ajrcarey/pdfium-render/issues/302.
 
-                if self.bindings().is_true(unsafe {
-                    self.bindings().FPDFPageObj_GetFillColor(
-                        self.handle() as FPDF_PAGEOBJECT,
-                        &mut r,
-                        &mut g,
-                        &mut b,
-                        &mut a,
-                    )
-                }) {
-                    Ok(PdfColor::new(r as u8, g as u8, b as u8, a as u8))
-                } else {
-                    Err(PdfiumError::PdfiumLibraryInternalError(
-                        PdfiumInternalError::Unknown,
-                    ))
-                }
+                Err(PdfiumError::PdfiumLibraryInternalError(
+                    PdfiumInternalError::Unknown,
+                ))
             }
         }
 
@@ -452,26 +442,16 @@ pub(crate) mod internal {
             }) {
                 Ok(())
             } else {
-                // The FPDFAnnot_SetColor() function returns false if the annotation
-                // is using appearance streams. In this case, the Pdfium documentation
-                // states that we must use FPDFPath_SetFillColor() instead; that function
-                // is deprecated, and says to use FPDFPageObj_SetFillColor().
+                // The FPDFAnnot_SetColor() function returns false if the annotation has no color of
+                // this type, or if it is using appearance streams. In the latter case the color lives
+                // on the annotation's appearance page objects, which must be read through
+                // FPDFAnnot_GetObject(). The annotation handle itself is an FPDF_ANNOTATION, not
+                // a page object handle, so it cannot be passed to the page object color functions.
+                // See https://github.com/ajrcarey/pdfium-render/issues/302.
 
-                if self.bindings().is_true(unsafe {
-                    self.bindings().FPDFPageObj_SetFillColor(
-                        self.handle() as FPDF_PAGEOBJECT,
-                        fill_color.red() as c_uint,
-                        fill_color.green() as c_uint,
-                        fill_color.blue() as c_uint,
-                        fill_color.alpha() as c_uint,
-                    )
-                }) {
-                    Ok(())
-                } else {
-                    Err(PdfiumError::PdfiumLibraryInternalError(
-                        PdfiumInternalError::Unknown,
-                    ))
-                }
+                Err(PdfiumError::PdfiumLibraryInternalError(
+                    PdfiumInternalError::Unknown,
+                ))
             }
         }
 
@@ -498,26 +478,16 @@ pub(crate) mod internal {
             }) {
                 Ok(PdfColor::new(r as u8, g as u8, b as u8, a as u8))
             } else {
-                // The FPDFAnnot_GetColor() function returns false if the annotation
-                // is using appearance streams. In this case, the Pdfium documentation
-                // states that we must use FPDFPath_GetStrokeColor() instead; that function
-                // is deprecated, and says to use FPDFPageObj_GetStrokeColor().
+                // The FPDFAnnot_GetColor() function returns false if the annotation has no color of
+                // this type, or if it is using appearance streams. In the latter case the color lives
+                // on the annotation's appearance page objects, which must be read through
+                // FPDFAnnot_GetObject(). The annotation handle itself is an FPDF_ANNOTATION, not
+                // a page object handle, so it cannot be passed to the page object color functions.
+                // See https://github.com/ajrcarey/pdfium-render/issues/302.
 
-                if self.bindings().is_true(unsafe {
-                    self.bindings().FPDFPageObj_GetStrokeColor(
-                        self.handle() as FPDF_PAGEOBJECT,
-                        &mut r,
-                        &mut g,
-                        &mut b,
-                        &mut a,
-                    )
-                }) {
-                    Ok(PdfColor::new(r as u8, g as u8, b as u8, a as u8))
-                } else {
-                    Err(PdfiumError::PdfiumLibraryInternalError(
-                        PdfiumInternalError::Unknown,
-                    ))
-                }
+                Err(PdfiumError::PdfiumLibraryInternalError(
+                    PdfiumInternalError::Unknown,
+                ))
             }
         }
 
@@ -536,26 +506,16 @@ pub(crate) mod internal {
             }) {
                 Ok(())
             } else {
-                // The FPDFAnnot_SetColor() function returns false if the annotation
-                // is using appearance streams. In this case, the Pdfium documentation
-                // states that we must use FPDFPath_SetStrokeColor() instead; that function
-                // is deprecated, and says to use FPDFPageObj_SetStrokeColor().
+                // The FPDFAnnot_SetColor() function returns false if the annotation has no color of
+                // this type, or if it is using appearance streams. In the latter case the color lives
+                // on the annotation's appearance page objects, which must be read through
+                // FPDFAnnot_GetObject(). The annotation handle itself is an FPDF_ANNOTATION, not
+                // a page object handle, so it cannot be passed to the page object color functions.
+                // See https://github.com/ajrcarey/pdfium-render/issues/302.
 
-                if self.bindings().is_true(unsafe {
-                    self.bindings().FPDFPageObj_SetStrokeColor(
-                        self.handle() as FPDF_PAGEOBJECT,
-                        stroke_color.red() as c_uint,
-                        stroke_color.green() as c_uint,
-                        stroke_color.blue() as c_uint,
-                        stroke_color.alpha() as c_uint,
-                    )
-                }) {
-                    Ok(())
-                } else {
-                    Err(PdfiumError::PdfiumLibraryInternalError(
-                        PdfiumInternalError::Unknown,
-                    ))
-                }
+                Err(PdfiumError::PdfiumLibraryInternalError(
+                    PdfiumInternalError::Unknown,
+                ))
             }
         }
 
@@ -731,6 +691,40 @@ mod tests {
         assert_eq!(widget.is_printed(), false);
         assert_eq!(widget.is_hidden(), true);
         assert_eq!(widget.is_invisible_if_unsupported(), true);
+
+        Ok(())
+    }
+
+    #[test]
+    fn test_annotation_colors_do_not_crash_when_color_is_unavailable() -> Result<(), PdfiumError> {
+        // Regression test for https://github.com/ajrcarey/pdfium-render/issues/302:
+        // when FPDFAnnot_GetColor() / FPDFAnnot_SetColor() returned false, the annotation handle
+        // was cast to an FPDF_PAGEOBJECT and passed to the page object color functions, which
+        // crashed the process. Those calls should return an error instead.
+
+        let pdfium = Pdfium::default();
+
+        let document = pdfium.load_pdf_from_file("./test/annotations-test.pdf", None)?;
+
+        let page = document.pages().first()?;
+
+        let mut unavailable = 0;
+
+        for mut annotation in page.annotations().iter() {
+            if annotation.fill_color().is_err() {
+                unavailable += 1;
+            }
+
+            if annotation.stroke_color().is_err() {
+                unavailable += 1;
+            }
+
+            let _ = annotation.set_fill_color(PdfColor::RED);
+
+            let _ = annotation.set_stroke_color(PdfColor::BLUE);
+        }
+
+        assert!(unavailable > 0);
 
         Ok(())
     }
