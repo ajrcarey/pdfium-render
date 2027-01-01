@@ -1088,3 +1088,114 @@ mod tests {
         Ok(())
     }
 }
+
+#[cfg(test)]
+mod issue_315_tests {
+    use crate::prelude::*;
+
+    fn widths(document: &PdfDocument) -> Vec<f32> {
+        document
+            .pages()
+            .iter()
+            .map(|page| page.width().value)
+            .collect()
+    }
+
+    fn document_with_pages(pdfium: &Pdfium) -> Result<PdfDocument<'_>, PdfiumError> {
+        let mut document = pdfium.create_new_pdf()?;
+
+        for width in [100.0, 200.0, 300.0, 400.0, 500.0] {
+            document
+                .pages_mut()
+                .create_page_at_end(PdfPagePaperSize::new_custom(
+                    PdfPoints::new(width),
+                    PdfPoints::new(100.0),
+                ))?;
+        }
+
+        Ok(document)
+    }
+
+    #[test]
+    fn test_delete_after_page_opened_twice_and_page_inserted() -> Result<(), PdfiumError> {
+        // Regression test for https://github.com/ajrcarey/pdfium-render/issues/315:
+        // opening the same page a second time replaced the first handle in the reverse index
+        // cache, so inserting a page left the first copy with a stale index and delete()
+        // removed the wrong page.
+
+        let pdfium = Pdfium::default();
+
+        let mut document = document_with_pages(&pdfium)?;
+
+        let page = document.pages().get(3)?;
+
+        drop(document.pages().get(3)?);
+
+        document
+            .pages_mut()
+            .create_page_at_start(PdfPagePaperSize::new_custom(
+                PdfPoints::new(50.0),
+                PdfPoints::new(100.0),
+            ))?;
+
+        assert_eq!(
+            widths(&document),
+            vec![50.0, 100.0, 200.0, 300.0, 400.0, 500.0]
+        );
+
+        page.delete()?;
+
+        assert_eq!(widths(&document), vec![50.0, 100.0, 200.0, 300.0, 500.0]);
+
+        Ok(())
+    }
+
+    #[test]
+    fn test_delete_while_second_copy_of_page_still_open() -> Result<(), PdfiumError> {
+        // Same issue, with both copies of the page kept open while a page is inserted.
+
+        let pdfium = Pdfium::default();
+
+        let mut document = document_with_pages(&pdfium)?;
+
+        let page = document.pages().get(3)?;
+
+        let _again = document.pages().get(3)?;
+
+        document
+            .pages_mut()
+            .create_page_at_start(PdfPagePaperSize::new_custom(
+                PdfPoints::new(50.0),
+                PdfPoints::new(100.0),
+            ))?;
+
+        page.delete()?;
+
+        assert_eq!(widths(&document), vec![50.0, 100.0, 200.0, 300.0, 500.0]);
+
+        Ok(())
+    }
+
+    #[test]
+    fn test_delete_after_page_opened_twice_and_earlier_page_deleted() -> Result<(), PdfiumError> {
+        // Same issue, but an earlier page is deleted instead of a new page being inserted.
+
+        let pdfium = Pdfium::default();
+
+        let document = document_with_pages(&pdfium)?;
+
+        let page = document.pages().get(3)?;
+
+        drop(document.pages().get(3)?);
+
+        document.pages().get(0)?.delete()?;
+
+        assert_eq!(widths(&document), vec![200.0, 300.0, 400.0, 500.0]);
+
+        page.delete()?;
+
+        assert_eq!(widths(&document), vec![200.0, 300.0, 500.0]);
+
+        Ok(())
+    }
+}

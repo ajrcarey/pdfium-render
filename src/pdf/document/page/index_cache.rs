@@ -19,7 +19,11 @@ struct PdfPageCachedProperties {
 
 pub(crate) struct PdfPageIndexCache {
     pages_by_index: HashMap<(FPDF_DOCUMENT, FPDF_PAGE), PdfPageCachedProperties>,
-    indices_by_page: HashMap<(FPDF_DOCUMENT, PdfPageIndex), FPDF_PAGE>,
+    // The same page can be open more than once at the same time, and each open returns its own
+    // `FPDF_PAGE` handle, so one index can map to several handles. Every one of them has to be
+    // moved when pages are inserted or deleted, otherwise the copies that are not listed here
+    // keep a stale index. See https://github.com/ajrcarey/pdfium-render/issues/315.
+    indices_by_page: HashMap<(FPDF_DOCUMENT, PdfPageIndex), Vec<FPDF_PAGE>>,
     documents_by_maximum_index: HashMap<FPDF_DOCUMENT, PdfPageIndex>,
 }
 
@@ -58,7 +62,23 @@ impl PdfPageIndexCache {
             }
         }
 
-        self.indices_by_page.insert((document, props.index), page);
+        // If this handle was already cached at a different index, drop it from that index first.
+        if let Some(previous) = self.pages_by_index.get(&(document, page)) {
+            if previous.index != props.index {
+                let previous_index = previous.index;
+                self.remove_from_index(document, previous_index, page);
+            }
+        }
+
+        let handles = self
+            .indices_by_page
+            .entry((document, props.index))
+            .or_default();
+
+        if !handles.contains(&page) {
+            handles.push(page);
+        }
+
         self.pages_by_index.insert((document, page), props);
     }
 
@@ -72,7 +92,7 @@ impl PdfPageIndexCache {
         let props = self.pages_by_index.remove(&(document, page));
 
         if let Some(props) = props.as_ref() {
-            self.indices_by_page.remove(&(document, props.index));
+            self.remove_from_index(document, props.index, page);
 
             if self.documents_by_maximum_index.get(&document).copied() == Some(props.index) {
                 // This page had the maximum page index for this document. Now that it's been removed
@@ -101,6 +121,51 @@ impl PdfPageIndexCache {
         props
     }
 
+    /// Removes one page handle from the list of handles cached for the given index, dropping the
+    /// index entry entirely once no handles remain for it.
+    #[inline]
+    fn remove_from_index(&mut self, document: FPDF_DOCUMENT, index: PdfPageIndex, page: FPDF_PAGE) {
+        if let Some(handles) = self.indices_by_page.get_mut(&(document, index)) {
+            handles.retain(|cached_page| *cached_page != page);
+
+            if handles.is_empty() {
+                self.indices_by_page.remove(&(document, index));
+            }
+        }
+    }
+
+    /// Returns every page handle currently cached for the given document and index.
+    #[inline]
+    fn pages_for_index(&self, document: FPDF_DOCUMENT, index: PdfPageIndex) -> Vec<FPDF_PAGE> {
+        self.indices_by_page
+            .get(&(document, index))
+            .cloned()
+            .unwrap_or_default()
+    }
+
+    /// Moves every cached handle for the given document from one index to another.
+    #[inline]
+    fn move_index(&mut self, document: FPDF_DOCUMENT, from: PdfPageIndex, to: PdfPageIndex) {
+        for page in self.pages_for_index(document, from) {
+            let props = self.remove(document, page);
+
+            let content_regeneration_strategy = if let Some(props) = props {
+                props.content_regeneration_strategy
+            } else {
+                PdfPageContentRegenerationStrategy::AutomaticOnEveryChange
+            };
+
+            self.set(
+                document,
+                page,
+                PdfPageCachedProperties {
+                    index: to,
+                    content_regeneration_strategy,
+                },
+            );
+        }
+    }
+
     /// Adjusts all cached [PdfPageIndex] values for the given document as necessary to accommodate
     /// an insertion of the given number of pages at the given index position.
     #[inline]
@@ -111,26 +176,7 @@ impl PdfPageIndexCache {
                     // Shuffle down all page indices in the document after the given index position.
 
                     for index in (index..=maximum_index_for_document).rev() {
-                        if let Some(page) = self.indices_by_page.get(&(document, index)).copied() {
-                            // Update the indices of this page.
-
-                            let props = self.remove(document, page);
-
-                            let content_regeneration_strategy = if let Some(props) = props {
-                                props.content_regeneration_strategy
-                            } else {
-                                PdfPageContentRegenerationStrategy::AutomaticOnEveryChange
-                            };
-
-                            self.set(
-                                document,
-                                page,
-                                PdfPageCachedProperties {
-                                    index: index + count,
-                                    content_regeneration_strategy,
-                                },
-                            );
-                        }
+                        self.move_index(document, index, index + count);
                     }
                 }
 
@@ -161,7 +207,7 @@ impl PdfPageIndexCache {
         // Remove the deleted pages from the cache.
 
         for index in index..index + count {
-            if let Some(page) = self.indices_by_page.get(&(document, index)).copied() {
+            for page in self.pages_for_index(document, index) {
                 self.remove(document, page);
             }
         }
@@ -170,26 +216,7 @@ impl PdfPageIndexCache {
             // Shuffle up all page indices in the document after the given index position.
 
             for index in index + 1..=maximum_index_for_document {
-                if let Some(page) = self.indices_by_page.get(&(document, index)).copied() {
-                    // Update the indices of this page.
-
-                    let props = self.remove(document, page);
-
-                    let content_regeneration_strategy = if let Some(props) = props {
-                        props.content_regeneration_strategy
-                    } else {
-                        PdfPageContentRegenerationStrategy::AutomaticOnEveryChange
-                    };
-
-                    self.set(
-                        document,
-                        page,
-                        PdfPageCachedProperties {
-                            index: index - count,
-                            content_regeneration_strategy,
-                        },
-                    );
-                }
+                self.move_index(document, index, index - count);
             }
         } else {
             maximum_index_for_document = index;
@@ -275,6 +302,7 @@ impl PdfPageIndexCache {
         Self::lock()
             .indices_by_page
             .get(&(document, index))
+            .and_then(|handles| handles.first())
             .copied()
     }
 
